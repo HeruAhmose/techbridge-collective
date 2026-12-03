@@ -88,7 +88,7 @@ pnpm install
 | Script              | Purpose                                                                |
 | ------------------- | ---------------------------------------------------------------------- |
 | `pnpm dev`          | Start the Vite dev server (`vite --host`)                              |
-| `pnpm build`        | Build the client with Vite, then bundle `server/index.ts` with esbuild |
+| `pnpm build`        | Build the client with Vite, then bundle server via `scripts/build-server.mjs` |
 | `pnpm start`        | Run the production build (`NODE_ENV=production node dist/index.js`)    |
 | `pnpm preview`      | Preview the built client (`vite preview --host`)                       |
 | `pnpm check`        | Type-check with `tsc --noEmit`                                         |
