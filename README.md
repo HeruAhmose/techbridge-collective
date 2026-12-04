@@ -87,13 +87,13 @@ pnpm install
 
 ## Scripts
 
-| Script              | Purpose                                                                |
-| ------------------- | ---------------------------------------------------------------------- |
-| `pnpm dev`          | Start the Vite dev server (`vite --host`)                              |
-| `pnpm build`        | Build client with Vite; bundle server via `scripts/build-server.mjs`   |
-| `pnpm start`        | Run the production build (`NODE_ENV=production node dist/index.js`)    |
-| `pnpm preview`      | Preview the built client (`vite preview --host`)                       |
-| `pnpm check`        | Type-check with `tsc --noEmit`                                         |
-| `pnpm format`       | Format the repo with Prettier                                          |
-| `pnpm format:check` | Check formatting without writing                                       |
-| `pnpm ci`           | `pnpm check && pnpm format:check && pnpm build`                        |
+| Script              | Purpose                                                              |
+| ------------------- | -------------------------------------------------------------------- |
+| `pnpm dev`          | Start the Vite dev server (`vite --host`)                            |
+| `pnpm build`        | Build client with Vite; bundle server via `scripts/build-server.mjs` |
+| `pnpm start`        | Run the production build (`NODE_ENV=production node dist/index.js`)  |
+| `pnpm preview`      | Preview the built client (`vite preview --host`)                     |
+| `pnpm check`        | Type-check with `tsc --noEmit`                                       |
+| `pnpm format`       | Format the repo with Prettier                                        |
+| `pnpm format:check` | Check formatting without writing                                     |
+| `pnpm ci`           | `pnpm check && pnpm format:check && pnpm build`                      |
