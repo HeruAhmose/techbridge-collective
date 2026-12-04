@@ -1,5 +1,7 @@
 # TechBridge Collective
 
+**Public experience:** [techbridge-collective.org](https://techbridge-collective.org/)
+
 [![CI](https://github.com/HeruAhmose/techbridge-collective/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HeruAhmose/techbridge-collective/actions/workflows/ci.yml)
 
 **Proprietary:** This repository is not open source. See [`LICENSE`](LICENSE) and [`PROPRIETARY.md`](PROPRIETARY.md).
@@ -47,7 +49,7 @@ organs of one organism. A visitor typically arrives through the gate
 | ------ | ------------------------------- | ------------------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 01     | Skeleton — material sovereignty | Tamerian Materials        | U.S. provisional filed           | own repo: [tamerian-materials](https://github.com/HeruAhmose/tamerian-materials) → [tamerian-materials.com](https://tamerian-materials.com/)                                              |
 | 02     | Heart — biological sovereignty  | True Mélange Φ            | Formulation set · entity pending | own repo: [blue-gold-daily](https://github.com/HeruAhmose/blue-gold-daily) → [heruahmose.github.io/blue-gold-daily/layers.html](https://heruahmose.github.io/blue-gold-daily/layers.html) |
-| 03     | Brain — cognitive sovereignty   | Queen Califia             | Demo standing                    | own repo: [QueenCalifia-CyberAI](https://github.com/HeruAhmose/QueenCalifia-CyberAI) → [queencalifia-cyberai.web.app](https://queencalifia-cyberai.web.app/)                              |
+| 03     | Brain — cognitive sovereignty   | Queen Califia             | Demo standing                    | own repo: [QueenCalifia-CyberAI](https://github.com/HeruAhmose/QueenCalifia-CyberAI) → [GitHub Pages](https://heruahmose.github.io/QueenCalifia-CyberAI/)                                 |
 | 04     | Vessels — mobility sovereignty  | Mela Nation               | EIN filed · early development    | a page inside [`trai-portfolio`](https://github.com/HeruAhmose/trai-portfolio) (the estate) — no separate repo                                                                            |
 | 05     | Skin — identity sovereignty     | MeLaNiNa                  | EIN filed · early development    | a page inside [`trai-portfolio`](https://github.com/HeruAhmose/trai-portfolio) (the estate) — no separate repo                                                                            |
 | **06** | **Hands — community reach**     | **TechBridge Collective** | **Designed · not yet operating** | **you are here** · also linked from the gate: [`peoples-portfolio`](https://github.com/HeruAhmose/peoples-portfolio) at `/community`                                                      |
@@ -57,7 +59,7 @@ organs of one organism. A visitor typically arrives through the gate
 
 ## Tech stack
 
-- **React 19** (`react` / `react-dom` `^19.2.8`) + **Vite 7** (`vite` `7.3.6`, `@vitejs/plugin-react`)
+- **React 19** (`react` / `react-dom` `^19.2.8`) + **Vite 8** (`vite` `8.2.4`, `@vitejs/plugin-react`)
 - **wouter** `^3.10.0` for client-side routing
 - **Tailwind CSS 4** (`tailwindcss` `^4.3.3`, `@tailwindcss/vite`) with Radix UI primitives, `framer-motion`, `gsap`
 - **Express** `^5.2.1` server (`server/index.ts`) — serves the built static site and an SPA fallback only; no database, no real backend routes
