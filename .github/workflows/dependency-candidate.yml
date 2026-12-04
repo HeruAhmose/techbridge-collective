@@ -29,6 +29,16 @@ jobs:
           pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm audit --audit-level=low
+      - name: Export audited public dependency files for exact-byte promotion
+        run: |
+          python - <<'PY'
+          import base64
+          from pathlib import Path
+          for name in ('package.json', 'pnpm-workspace.yaml', 'pnpm-lock.yaml'):
+              data = base64.b64encode(Path(name).read_bytes()).decode('ascii')
+              for i in range(0, len(data), 4096):
+                  print(f'PROMOTE_DATA {name} {i//4096:04d} {data[i:i+4096]}')
+          PY
       - name: Upload candidate manifests and lockfile
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
