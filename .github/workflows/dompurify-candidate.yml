@@ -1,0 +1,60 @@
+name: DOMPurify candidate resolution
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  resolve-and-audit:
+    if: github.head_ref == 'security/ignore-vercel-env-export-20261203'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@0977fd99725f1db4007ccb2928dbb4e90d06cc86
+        with:
+          version: 11.22.0
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: "22"
+      - name: Resolve only the patched DOMPurify pin
+        run: |
+          node <<'NODE'
+          const fs = require("fs");
+          const p = "pnpm-workspace.yaml";
+          const before = fs.readFileSync(p, "utf8");
+          const after = before.replace(/("dompurify":\s*)"3\.4\.(?:17|18)"/, '$1"3.5.0"');
+          if (before === after) throw new Error("Expected vulnerable pin missing");
+          fs.writeFileSync(p, after);
+          NODE
+          pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm audit --audit-level=low
+      - name: Verify patched dependency and export exact candidate bytes
+        run: |
+          python - <<'PY'
+          import base64, hashlib, pathlib, re
+          files = ("pnpm-workspace.yaml", "pnpm-lock.yaml")
+          lock = pathlib.Path(files[1]).read_text()
+          versions = set(re.findall(r"(?:dompurify@|dompurify:\s+)(\d+\.\d+\.\d+)", lock))
+          assert versions == {"3.5.0"}, versions
+          for name in files:
+              data = pathlib.Path(name).read_bytes()
+              print("CANDIDATE_SHA256", name, hashlib.sha256(data).hexdigest())
+              encoded = base64.b64encode(data).decode("ascii")
+              for i in range(0,len(encoded),4096):
+                  print("CANDIDATE_DATA",name,f"{i//4096:04d}",encoded[i:i+4096])
+          PY
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: dompurify-audited-candidate
+          path: |
+            pnpm-workspace.yaml
+            pnpm-lock.yaml
+          retention-days: 1
