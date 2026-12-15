@@ -119,49 +119,50 @@ function CircuitBg({ opacity = 0.05 }: { opacity?: number }) {
 export default function About() {
   return (
     <div style={{ background: "var(--tb-forest)", color: "var(--tb-cream)" }}>
-      {/* HERO */}
-      <section className="relative min-h-[75vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={CDN.horaceKing}
-            alt="Horace King tribute"
-            className="w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(10,31,20,0.65) 0%, rgba(10,31,20,0.85) 60%, rgba(10,31,20,0.95) 100%)",
-            }}
-          />
-        </div>
-        <CircuitBg opacity={0.03} />
-        <div className="container relative z-10 pt-32 pb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div
-              className="holo-badge inline-block mb-6"
-              style={{ color: "#00D4AA" }}
-            >
-              Our Story
-            </div>
-            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-6 max-w-4xl">
+      {/* THE CROSSING — imagined pilot, not operational photography */}
+      <section className="relative isolate overflow-hidden bg-[#08170f] lg:grid">
+        <div className="container relative z-10 py-14 lg:col-start-1 lg:row-start-1 lg:flex lg:items-center lg:py-24">
+          <div className="max-w-xl lg:max-w-[40%]">
+            <p className="mb-6 text-xs font-semibold uppercase tracking-[.24em] text-[#b9d4c5]">
+              Our Story · The Crossing
+            </p>
+            <h1 className="mb-6 font-display text-4xl font-bold leading-[1.02] md:text-5xl lg:text-6xl">
               The human bridge to{" "}
               <span className="text-glow-gold">digital access.</span>
             </h1>
-            <p
-              className="text-lg md:text-xl max-w-2xl"
-              style={{ color: "rgba(253, 248, 240, 0.75)" }}
-            >
+            <p className="max-w-lg text-lg leading-relaxed text-[#fdf8f0]/90">
               TechBridge Collective exists because the digital divide isn't
               about devices — it's about access, dignity, and the human
               connection that makes technology useful.
             </p>
-          </motion.div>
+          </div>
         </div>
+        <figure
+          data-tb-crossing="r19"
+          className="relative m-0 lg:col-start-1 lg:row-start-1 lg:self-start"
+        >
+          <img
+            src="/images/techbridge/techbridge-crossing-r19.webp"
+            alt="Imagined digital navigator guiding an older resident at a laptop in a timber-and-brick community room with a bridge visible outside"
+            width={1672}
+            height={941}
+            fetchPriority="high"
+            decoding="async"
+            className="block h-auto w-full"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 hidden lg:block"
+            style={{
+              background:
+                "linear-gradient(90deg,#08170f 0%,rgba(8,23,15,.93) 19%,rgba(8,23,15,.72) 35%,rgba(8,23,15,.15) 52%,transparent 68%)",
+            }}
+          />
+          <figcaption className="relative border-t border-white/15 bg-[#08170f] px-6 py-4 text-xs leading-relaxed text-[#fdf8f0]/90 lg:absolute lg:left-8 lg:top-6 lg:z-20 lg:max-w-[29rem] lg:border lg:bg-[#08170f]/95">
+            AI-generated imagined pilot scene · Not actual participants,
+            facilities or measured impact.
+          </figcaption>
+        </figure>
       </section>
 
       {/* HORACE KING TRIBUTE */}
