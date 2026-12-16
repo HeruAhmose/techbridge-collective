@@ -20,9 +20,7 @@ export function Photo({ name, mode = "still", lazy = false }: Props) {
         alt=""
         src={file(1920)}
         srcSet={[960, 1920, 3840].map(w => file(w) + " " + w + "w").join(", ")}
-        sizes={
-          mode === "backdrop" ? "100vw" : "(min-width: 1024px) 60vw, 100vw"
-        }
+        sizes={mode === "backdrop" ? "max(100vw, 178vh, 1100px)" : "100vw"}
         loading={lazy ? "lazy" : "eager"}
         fetchPriority={lazy ? "auto" : "high"}
         decoding="async"
