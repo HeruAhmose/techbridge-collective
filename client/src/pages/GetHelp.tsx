@@ -1,4 +1,4 @@
-import { Photo } from "@/components/Photo";
+import { Photo, StudioPlate } from "@/components/Photo";
 /**
  * TechBridge Collective — Get Help Page
  * Tech-Forward Dark Design System — Glassmorphism, Neon Glow, Circuit Patterns
@@ -330,7 +330,7 @@ export default function GetHelp() {
           ============================================ */}
       <section
         data-editorial-hero
-        className="relative min-h-[85vh] flex items-center overflow-hidden"
+        className="studio-row min-h-[85vh] overflow-hidden"
       >
         <div className="absolute inset-0">
           <Photo name="access" mode="backdrop" />
@@ -360,7 +360,7 @@ export default function GetHelp() {
             </p>
             <p
               className="text-sm italic font-mono"
-              style={{ color: "rgba(232, 185, 49, 0.45)" }}
+              style={{ color: "rgba(248, 219, 166, 0.94)" }}
             >
               Named for Horace King (1807–1885), who built bridges connecting
               communities across the American South.
@@ -398,6 +398,7 @@ export default function GetHelp() {
             </a>
           </motion.div>
         </div>
+        <StudioPlate id="bridge" />
       </section>
 
       {/* ============================================
@@ -629,7 +630,7 @@ export default function GetHelp() {
                           </p>
                           <p
                             className="text-xs mt-3 italic"
-                            style={{ color: "rgba(232, 185, 49, 0.45)" }}
+                            style={{ color: "rgba(248, 219, 166, 0.94)" }}
                           >
                             The resident sees one visit. The funder sees
                             systemic change.
