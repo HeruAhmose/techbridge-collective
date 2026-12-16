@@ -1,0 +1,132 @@
+{
+  "viaduct": {
+    "subject": "Linn Cove Viaduct, North Carolina",
+    "source": "https://commons.wikimedia.org/wiki/File:Linville_Viaduct.jpg",
+    "credit": "Adam Chivers",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "sourcePixels": [6016, 4000],
+    "sourceSha256": "20a8382613f13f4a4f48d79e0faf39ed04af779874d47bf4333c734325282ac4",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 137846,
+        "sha256": "6ca946045e00c936364eeed705d84209104049fb27427f846adbb6e0ef38860a"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 527758,
+        "sha256": "2fd4d436369f1411ed6d8de4bea64d0e6962a19fb0debcfa4d4d41c42a25d373"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 2021188,
+        "sha256": "e198a316817775109aa6a15f2680ebd66070e52481dc0e2a20faeaf20d4b174b"
+      }
+    }
+  },
+  "access": {
+    "subject": "Hands at a laptop keyboard",
+    "source": "https://www.pexels.com/photo/close-up-of-hands-typing-on-a-laptop-keyboard-37771535/",
+    "credit": "Pexels · 37771535",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [6000, 4000],
+    "sourceSha256": "afc466e53416e4ae9797eebe2955f09f842f746634440b843be5edab1c59090f",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 30274,
+        "sha256": "c3812dd95eda2a0030136aac4d51467437a6ddc97500b356ab775c8ea033070d"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 72164,
+        "sha256": "57a75a085d99b1162e39dde6f01f64af250d625ecb81bf1db0e0b6809cbe74a2"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 210668,
+        "sha256": "808559040a7403de05e95afebf161d4d6a0806b7a418fbc9ec2ca3968d1c205e"
+      }
+    }
+  },
+  "study": {
+    "subject": "A reading room in natural light",
+    "source": "https://www.pexels.com/photo/bookcases-in-a-library-22717408/",
+    "credit": "Pexels · 22717408",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [4240, 2832],
+    "sourceSha256": "03bc765a8d7f942d40318a6aa8f5c6e96700651de71183c166ef2f280937feba",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 65676,
+        "sha256": "68dfa07e6430040c4aa529fced54998824673514e877561ba6359254fc904f3f"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 174398,
+        "sha256": "9c673ca0a79a2871e35452c9aed295edfa5ea369f9b96a9f743c1d820c38f2ed"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 496968,
+        "sha256": "48dfa8fa09f73e7afcc21712f2bc6e2df552c56a3d0bb8b5221e6cc03826135e"
+      }
+    }
+  },
+  "stacks": {
+    "subject": "A library reading room",
+    "source": "https://www.pexels.com/photo/collection-of-books-in-library-9572619/",
+    "credit": "Pexels · 9572619",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [5704, 3803],
+    "sourceSha256": "59644847210e98f4b8fa29df69bcea56a22afedb70ccb945a4a00dccae57c490",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 116444,
+        "sha256": "77518aeca090b7752f377cf6b1d14032f81d8990ea9ef203d96d9a1fdfe91206"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 343494,
+        "sha256": "bb5ba4638efb356c075b221ebf7e5609f02065fe99d81a52caa65cda594bcd80"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 1174526,
+        "sha256": "5699e0ef1c6a1728f2e4d004f74218e7033e9ea705ff3cf62d71fa7c3c8b9ba2"
+      }
+    }
+  },
+  "daybreak": {
+    "subject": "Sunrise colors above a forested ridge",
+    "source": "https://www.pexels.com/photo/golden-sunset-over-blue-ridge-mountains-35390103/",
+    "credit": "Pexels · 35390103",
+    "license": "Pexels",
+    "terms": "https://www.pexels.com/license/",
+    "sourcePixels": [6000, 4000],
+    "sourceSha256": "17546bc6d4be6e12f99579053e4dd27b097a37c537e803acdfa825e481344c6d",
+    "delivery": {
+      "960": {
+        "height": 540,
+        "bytes": 15804,
+        "sha256": "81c78e3b6d598d0be9bb9bd28ece2bc1a9b63f17e31e807756303f10380a312b"
+      },
+      "1920": {
+        "height": 1080,
+        "bytes": 40838,
+        "sha256": "4c850dc2017c53ac69d47582c053d99abb5b542adcca1875991bb7f770603358"
+      },
+      "3840": {
+        "height": 2160,
+        "bytes": 114856,
+        "sha256": "50cb433e8b596ad6212d525b571550e34c23aef86dd6ccff71d7ef7813648456"
+      }
+    }
+  }
+}

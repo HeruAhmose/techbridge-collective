@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 /**
  * TechBridge Collective — Home / Landing Page
  * FULLY INTERACTIVE — every card, tile, and button does something meaningful
@@ -150,90 +151,6 @@ function AnimatedCounter({
 
 /* ============================================
    HERO PARTICLE CANVAS
-   ============================================ */
-function ParticleCanvas() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    let animId = 0;
-    const particles: Array<{
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      size: number;
-      alpha: number;
-      decay: number;
-      color: string;
-    }> = [];
-    const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
-    const colors = [
-      "rgba(232, 185, 49,",
-      "rgba(0, 212, 170,",
-      "rgba(253, 248, 240,",
-    ];
-    const addParticle = () => {
-      if (particles.length > 80) return;
-      const color = colors[Math.floor(Math.random() * colors.length)];
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: canvas.height + 10,
-        vx: (Math.random() - 0.5) * 0.8,
-        vy: -0.4 - Math.random() * 1.0,
-        size: 1 + Math.random() * 2.5,
-        alpha: 0.3 + Math.random() * 0.5,
-        decay: 0.002 + Math.random() * 0.003,
-        color,
-      });
-    };
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (Math.random() < 0.2) addParticle();
-      for (let i = particles.length - 1; i >= 0; i--) {
-        const p = particles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.alpha -= p.decay;
-        if (p.alpha <= 0) {
-          particles.splice(i, 1);
-          continue;
-        }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color} ${p.alpha})`;
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
-        ctx.fillStyle = `${p.color} ${p.alpha * 0.15})`;
-        ctx.fill();
-      }
-      animId = requestAnimationFrame(animate);
-    };
-    animate();
-    return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      style={{ opacity: 0.7 }}
-    />
-  );
-}
-
-/* ============================================
-   DATA
    ============================================ */
 const PILLARS = [
   {
@@ -697,36 +614,15 @@ export default function Home() {
           HERO
           ============================================ */}
       <section
+        data-editorial-hero
         ref={heroRef}
         className="relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden"
       >
         <motion.div className="absolute inset-0" style={{ y: heroY }}>
-          <img
-            src={CDN.bridgeHero}
-            alt=""
-            className="w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(135deg, rgba(10, 31, 20, 0.85) 0%, rgba(10, 31, 20, 0.7) 40%, rgba(10, 31, 20, 0.92) 100%)",
-            }}
-          />
+          <Photo name="viaduct" mode="backdrop" />
         </motion.div>
-        <ParticleCanvas />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            opacity: 0.06,
-            backgroundImage:
-              "linear-gradient(rgba(0, 212, 170, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 212, 170, 0.5) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-
         <motion.div
-          className="container relative z-10 py-32"
+          className="container relative z-10 py-24"
           style={{ opacity: heroOpacity }}
         >
           <motion.div
@@ -750,14 +646,14 @@ export default function Home() {
             </h1>
             <p
               className="text-base md:text-lg mt-6 max-w-2xl leading-relaxed"
-              style={{ color: "rgba(253, 248, 240, 0.7)" }}
+              style={{ color: "rgba(253, 248, 240, 0.95)" }}
             >
               Free, human-centered digital help at community sites across the
               Triangle. Walk in. Get help. Cross the bridge.
             </p>
             <p
               className="text-sm mt-3 italic"
-              style={{ color: "rgba(0, 212, 170, 0.5)" }}
+              style={{ color: "rgb(147, 229, 200)" }}
             >
               "Because the best technology in the world doesn't matter if no one
               shows you how to use it."
@@ -940,7 +836,7 @@ export default function Home() {
                     style={{
                       borderColor: isExpanded
                         ? pillar.color === "teal"
-                          ? "rgba(0, 212, 170, 0.5)"
+                          ? "rgb(147, 229, 200)"
                           : "rgba(232, 185, 49, 0.5)"
                         : undefined,
                       boxShadow: isExpanded
@@ -1013,7 +909,7 @@ export default function Home() {
                       style={{
                         color:
                           pillar.color === "teal"
-                            ? "rgba(0, 212, 170, 0.5)"
+                            ? "rgb(147, 229, 200)"
                             : "rgba(232, 185, 49, 0.5)",
                       }}
                     >
@@ -1060,7 +956,7 @@ export default function Home() {
                                 <motion.li
                                   key={j}
                                   className="text-sm flex items-start gap-2"
-                                  style={{ color: "rgba(253, 248, 240, 0.7)" }}
+                                  style={{ color: "rgba(253, 248, 240, 0.95)" }}
                                   initial={{ opacity: 0, x: -10 }}
                                   animate={{ opacity: 1, x: 0 }}
                                   transition={{ delay: j * 0.08 }}
@@ -1072,7 +968,7 @@ export default function Home() {
                                         pillar.color === "teal"
                                           ? "var(--tb-teal)"
                                           : "var(--tb-gold)",
-                                      boxShadow: `0 0 6px ${pillar.color === "teal" ? "rgba(0, 212, 170, 0.5)" : "rgba(232, 185, 49, 0.5)"}`,
+                                      boxShadow: `0 0 6px ${pillar.color === "teal" ? "rgb(147, 229, 200)" : "rgba(232, 185, 49, 0.5)"}`,
                                     }}
                                   />
                                   <span>{detail}</span>
@@ -1084,7 +980,7 @@ export default function Home() {
                               style={{
                                 color:
                                   pillar.color === "teal"
-                                    ? "rgba(0, 212, 170, 0.5)"
+                                    ? "rgb(147, 229, 200)"
                                     : "rgba(232, 185, 49, 0.5)",
                               }}
                             >
@@ -1174,7 +1070,7 @@ export default function Home() {
               </p>
               <p
                 className="text-sm italic"
-                style={{ color: "rgba(0, 212, 170, 0.5)" }}
+                style={{ color: "rgb(147, 229, 200)" }}
               >
                 — SPAN Document §5.1: Navigator Training
               </p>
@@ -1415,7 +1311,7 @@ export default function Home() {
                       }}
                       whileHover={{
                         scale: 1.05,
-                        borderColor: "rgba(0, 212, 170, 0.5)",
+                        borderColor: "rgb(147, 229, 200)",
                         boxShadow: "0 0 15px rgba(0, 212, 170, 0.2)",
                       }}
                     >
@@ -1452,7 +1348,7 @@ export default function Home() {
                 </h2>
                 <p
                   className="text-base mb-4 leading-relaxed"
-                  style={{ color: "rgba(253, 248, 240, 0.7)" }}
+                  style={{ color: "rgba(253, 248, 240, 0.95)" }}
                 >
                   H.K. is TechBridge's male Help Desk Architect, inspired by the
                   bridge-building legacy of{" "}
@@ -1851,7 +1747,7 @@ export default function Home() {
                     transition={{ delay: 0.5 + i * 0.15, duration: 0.3 }}
                     viewport={{ once: true }}
                     style={{
-                      filter: "drop-shadow(0 0 6px rgba(0, 212, 170, 0.5))",
+                      filter: "drop-shadow(0 0 6px rgb(147, 229, 200))",
                     }}
                   />
                 ))}
@@ -1949,7 +1845,7 @@ export default function Home() {
                               <motion.li
                                 key={j}
                                 className="text-sm leading-relaxed flex items-start gap-2"
-                                style={{ color: "rgba(253, 248, 240, 0.7)" }}
+                                style={{ color: "rgba(253, 248, 240, 0.95)" }}
                                 initial={{ opacity: 0, x: -10 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: j * 0.06 }}
@@ -1958,7 +1854,7 @@ export default function Home() {
                                   className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
                                   style={{
                                     background: "var(--tb-teal)",
-                                    boxShadow: "0 0 6px rgba(0, 212, 170, 0.5)",
+                                    boxShadow: "0 0 6px rgb(147, 229, 200)",
                                   }}
                                 />
                                 <span>{item}</span>
@@ -2431,7 +2327,7 @@ export default function Home() {
               </p>
               <p
                 className="text-sm italic mb-6"
-                style={{ color: "rgba(0, 212, 170, 0.5)" }}
+                style={{ color: "rgb(147, 229, 200)" }}
               >
                 {"—"} From SPAN §5.3: Dorothy's Scenario
               </p>
