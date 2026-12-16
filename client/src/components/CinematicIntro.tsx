@@ -36,8 +36,7 @@ const PHASE_TEXT = [
   },
 ];
 
-const INTRO_BRIDGE_IMAGE =
-  "/images/techbridge/bridge-hero-3L5v75UNyLV5wZc3BXy2gE.webp";
+const INTRO_BRIDGE_IMAGE = "/photography/viaduct-1920.webp";
 
 export default function CinematicIntro({
   onComplete,
@@ -231,6 +230,8 @@ export default function CinematicIntro({
         {/* Recovered bridge image keeps the first frame visually meaningful. */}
         <motion.img
           src={INTRO_BRIDGE_IMAGE}
+          srcSet="/photography/viaduct-960.webp 960w, /photography/viaduct-1920.webp 1920w, /photography/viaduct-3840.webp 3840w"
+          sizes="100vw"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover pointer-events-none"
@@ -250,7 +251,7 @@ export default function CinematicIntro({
         <canvas
           ref={canvasRef}
           className="absolute inset-0 pointer-events-none"
-          style={{ opacity: 0.7 }}
+          style={{ opacity: 0.14 }}
         />
 
         {/* Radial glow — grows with each phase */}

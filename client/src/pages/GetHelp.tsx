@@ -1,3 +1,4 @@
+import { Photo } from "@/components/Photo";
 /**
  * TechBridge Collective — Get Help Page
  * Tech-Forward Dark Design System — Glassmorphism, Neon Glow, Circuit Patterns
@@ -327,22 +328,13 @@ export default function GetHelp() {
       {/* ============================================
           HERO — "The technology is live."
           ============================================ */}
-      <section className="relative min-h-[85vh] flex items-center overflow-hidden">
+      <section
+        data-editorial-hero
+        className="relative min-h-[85vh] flex items-center overflow-hidden"
+      >
         <div className="absolute inset-0">
-          <img
-            src={IMAGES.heroBridge}
-            alt=""
-            className="w-full h-full object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(10,31,20,0.65) 0%, rgba(10,31,20,0.8) 50%, rgba(10,31,20,0.95) 100%)",
-            }}
-          />
+          <Photo name="access" mode="backdrop" />
         </div>
-        <CircuitBg opacity={0.03} />
 
         <div className="container relative z-10 pt-32 pb-20">
           <motion.div
