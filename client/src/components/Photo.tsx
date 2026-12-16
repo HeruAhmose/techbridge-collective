@@ -34,6 +34,17 @@ export function Photo({ name, mode = "still", lazy = false }: Props) {
         >
           Photo credit
         </a>
+        {" · "}
+        <a
+          href={
+            "https://heruahmose.github.io/trai-portfolio/photography/story.html#" +
+            name
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          4K story
+        </a>
       </figcaption>
     </figure>
   );
