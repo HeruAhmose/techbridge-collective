@@ -33,6 +33,17 @@ export function StudioPlate({
       <img
         src={import.meta.env.BASE_URL + "studio/" + id + ".webp"}
         data-studio={id}
+        sizes="100vw"
+        srcSet={
+          import.meta.env.BASE_URL +
+          "studio/" +
+          id +
+          ".webp 1672w, " +
+          import.meta.env.BASE_URL +
+          "studio/" +
+          id +
+          "-uhd.webp 3840w"
+        }
         width={1672}
         height={941}
         loading={lazy ? "lazy" : "eager"}

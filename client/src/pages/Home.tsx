@@ -616,13 +616,39 @@ export default function Home() {
       <section
         data-editorial-hero
         ref={heroRef}
-        className="relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden"
+        className="overture relative min-h-[calc(100vh-4rem)] flex items-center overflow-hidden"
       >
-        <motion.div className="absolute inset-0" style={{ y: heroY }}>
+        <div className="illumination" aria-hidden="true">
+          <img
+            alt=""
+            fetchPriority="high"
+            sizes="100vw"
+            src={import.meta.env.BASE_URL + "studio/bridge.webp"}
+            srcSet={
+              import.meta.env.BASE_URL +
+              "studio/bridge.webp 1672w, " +
+              import.meta.env.BASE_URL +
+              "studio/bridge-uhd.webp 3840w"
+            }
+          />
+          <svg
+            viewBox="0 0 1600 300"
+            preserveAspectRatio="none"
+            fill="none"
+            stroke="#ffda8c"
+          >
+            <path opacity=".56" d="M-30 220C520 465 974 -58 1630 240" />
+            <path opacity=".32" d="M-30 229C500 451 983 -88 1630 239" />
+            <path opacity=".23" d="M-30 234C510 414 1004 -147 1630 238" />
+            <path opacity=".19" d="M-30 226C510 493 960 25 1630 238" />
+          </svg>
+          <span>A navigator at work · Concept art</span>
+        </div>
+        <motion.div className="bridge-study" style={{ y: heroY }}>
           <Photo name="viaduct" mode="backdrop" />
         </motion.div>
         <motion.div
-          className="container relative z-10 py-24"
+          className="lead-text container relative z-10 py-24"
           style={{ opacity: heroOpacity }}
         >
           <motion.div
@@ -640,23 +666,17 @@ export default function Home() {
               className="font-display text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.1] max-w-4xl"
               style={{ color: "var(--tb-cream)" }}
             >
-              Building bridges of <span className="text-glow-gold">access</span>
-              , <span className="text-glow-teal">dignity</span>, and{" "}
-              <span className="text-glow-gold">opportunity</span>
+              Your hands.
+              <br />
+              <em>Your keyboard.</em>
             </h1>
             <p
               className="text-base md:text-lg mt-6 max-w-2xl leading-relaxed"
               style={{ color: "rgba(253, 248, 240, 0.95)" }}
             >
-              Free, human-centered digital help at community sites across the
-              Triangle. Walk in. Get help. Cross the bridge.
-            </p>
-            <p
-              className="text-sm mt-3 italic"
-              style={{ color: "rgb(147, 229, 200)" }}
-            >
-              "Because the best technology in the world doesn't matter if no one
-              shows you how to use it."
+              A job application stalls at the upload button. A neighbor pulls up
+              a chair. In the proposed TechBridge pilot, you keep the keyboard
+              while a Digital Navigator talks you through the next step.
             </p>
           </motion.div>
 
@@ -730,6 +750,79 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </section>
+      <nav className="thread" aria-label="Choose your path">
+        <div className="thread-head">
+          <p>Choose your path</p>
+          <a href="https://heruahmose.github.io/trai-portfolio/studio/index.html#bridge">
+            Studio artwork ↗
+          </a>
+        </div>
+        <div className="thread-cut">
+          <a
+            className="thread-link"
+            href={import.meta.env.BASE_URL + "get-help"}
+          >
+            <img
+              alt=""
+              loading="lazy"
+              sizes="(max-width:900px) 100vw, 52vw"
+              src={import.meta.env.BASE_URL + "studio/bridge.webp"}
+              srcSet={
+                import.meta.env.BASE_URL +
+                "studio/bridge.webp 1672w, " +
+                import.meta.env.BASE_URL +
+                "studio/bridge-uhd.webp 3840w"
+              }
+            />
+            <span>
+              <small>For residents</small>
+              <strong>Find support</strong>
+              <i aria-hidden="true">⟶</i>
+            </span>
+          </a>
+          <a
+            className="thread-link"
+            href={import.meta.env.BASE_URL + "host-a-hub"}
+          >
+            <img
+              alt=""
+              loading="lazy"
+              sizes="(max-width:900px) 100vw, 52vw"
+              src={import.meta.env.BASE_URL + "photography/study-960.webp"}
+              srcSet={
+                import.meta.env.BASE_URL +
+                "photography/study-960.webp 960w, " +
+                import.meta.env.BASE_URL +
+                "photography/study-3840.webp 3840w"
+              }
+            />
+            <span>
+              <small>For hosts</small>
+              <strong>Offer a space</strong>
+              <i aria-hidden="true">⟶</i>
+            </span>
+          </a>
+          <a className="thread-link" href={import.meta.env.BASE_URL + "impact"}>
+            <img
+              alt=""
+              loading="lazy"
+              sizes="(max-width:900px) 100vw, 52vw"
+              src={import.meta.env.BASE_URL + "photography/stacks-960.webp"}
+              srcSet={
+                import.meta.env.BASE_URL +
+                "photography/stacks-960.webp 960w, " +
+                import.meta.env.BASE_URL +
+                "photography/stacks-3840.webp 3840w"
+              }
+            />
+            <span>
+              <small>For partners</small>
+              <strong>What counts?</strong>
+              <i aria-hidden="true">⟶</i>
+            </span>
+          </a>
+        </div>
+      </nav>
 
       {/* ============================================
           DIGITAL DIVIDE STATS
