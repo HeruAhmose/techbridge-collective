@@ -76,28 +76,25 @@ const STORIES = [
 
 const PILLARS = [
   {
-    number: 1,
-    title: "Weekly Help Desk",
-    description:
-      "Walk-in and scheduled 1:1 sessions with trained, paid Digital Navigators. No volunteer churn. A consistent weekly presence residents rely on.",
-    icon: "🤝",
-    accent: "#00D4AA",
+    title: "At the help desk",
+    image: "studio/bridge",
+    body: "You want to attach a résumé. A Digital Navigator sits beside you while you find the file, check its name and attach it yourself.",
+    href: "#get-help-form",
+    action: "Find the help request form",
   },
   {
-    number: 2,
-    title: "H.K. — 24/7 Triage",
-    description:
-      "Named for Horace King. Step-by-step guidance between visits. Complex cases flagged for human follow-up at next session.",
-    icon: "🌉",
-    accent: "#E8B931",
+    title: "Between visits",
+    image: "photography/access",
+    body: "The upload stalls at home. Ask H.K. for the next step in plain language. Keep your password private. Save anything requiring account access for a trusted person.",
+    href: "#between-visits",
+    action: "Meet H.K.",
   },
   {
-    number: 3,
-    title: "TechMinutes® Reporting",
-    description:
-      "Monthly non-PII summary: minutes delivered, issue categories, demand patterns, and recommendations. Proof partners can use.",
-    icon: "📊",
-    accent: "#C4704B",
+    title: "What the hub learns",
+    image: "photography/study",
+    body: "Did you finish the application? A host can learn where people get stuck and how much time support takes without seeing your résumé.",
+    href: "/impact",
+    action: "Explore TechMinutes®",
   },
 ];
 
@@ -312,6 +309,7 @@ function CircuitBg({ opacity = 0.05 }: { opacity?: number }) {
 }
 
 export default function GetHelp() {
+  const [visit, setVisit] = useState(0);
   const [formData, setFormData] = useState({ name: "", need: "", contact: "" });
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [expandedStory, setExpandedStory] = useState<number | null>(null);
@@ -740,86 +738,66 @@ export default function GetHelp() {
       {/* ============================================
           THREE PILLARS
           ============================================ */}
-      <section
-        className="py-24 md:py-36 relative overflow-hidden"
-        style={{ background: "var(--tb-forest)" }}
-      >
-        <CircuitBg opacity={0.04} />
-        <div className="container relative z-10">
-          <Reveal>
-            <div className="text-center mb-16">
-              <p className="text-sm font-mono tracking-widest uppercase mb-4 text-glow-teal">
-                What TechBridge Delivers
-              </p>
-              <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
-                Three Pillars of <span className="text-glow-gold">Support</span>
-              </h2>
-              <p
-                className="text-base max-w-2xl mx-auto"
-                style={{ color: "rgba(253, 248, 240, 0.55)" }}
+      <section className="resident-story" aria-labelledby="visit-title">
+        <div className="visit-image">
+          <img
+            key={visit}
+            alt=""
+            loading="lazy"
+            sizes="(min-width:901px) 55vw, 100vw"
+            src={
+              import.meta.env.BASE_URL +
+              PILLARS[visit].image +
+              (visit ? "-960.webp" : ".webp")
+            }
+            srcSet={
+              import.meta.env.BASE_URL +
+              PILLARS[visit].image +
+              (visit ? "-960.webp 960w, " : ".webp 1672w, ") +
+              import.meta.env.BASE_URL +
+              PILLARS[visit].image +
+              (visit ? "-3840.webp 3840w" : "-uhd.webp 3840w")
+            }
+          />
+          <span>
+            {visit ? (
+              <a
+                href={
+                  import.meta.env.BASE_URL +
+                  "photography/credits.html#" +
+                  (visit === 1 ? "access" : "study")
+                }
               >
-                A complete system — not just a program. In-person help,
-                deterministic triage between visits, and measurable impact every
-                month.
-              </p>
+                Photo credit ↗
+              </a>
+            ) : (
+              "Illustrated pilot scenario"
+            )}
+          </span>
+        </div>
+        <div>
+          <p>TechBridge pilot &nbsp; / &nbsp; One application</p>
+          <h2 id="visit-title">
+            You hit <em>send.</em>
+          </h2>
+          {PILLARS.map((item, i) => (
+            <div className="visit-line" key={item.title}>
+              <button
+                type="button"
+                aria-expanded={i === visit}
+                aria-controls={"visit-" + i}
+                onClick={() => setVisit(i)}
+              >
+                <small>0{i + 1}</small>
+                {item.title}
+                <span aria-hidden="true">{visit === i ? "−" : "+"}</span>
+              </button>
+              <div id={"visit-" + i} hidden={visit !== i}>
+                <p>{item.body}</p>
+                <a href={item.href}>{item.action} →</a>
+              </div>
             </div>
-          </Reveal>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {PILLARS.map((pillar, i) => (
-              <Reveal key={pillar.number} delay={i * 0.15} direction="scale">
-                <motion.div
-                  className="glass-card p-8 h-full relative group"
-                  whileHover={{ y: -12 }}
-                  onHoverStart={() => tbSoundEngine.play("pillar_hover")}
-                >
-                  <div
-                    className="font-display text-[100px] font-bold absolute -top-4 -right-2 select-none leading-none"
-                    style={{ color: pillar.accent, opacity: 0.06 }}
-                  >
-                    0{pillar.number}
-                  </div>
-                  <div
-                    className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl mb-5 transition-all duration-500 group-hover:scale-110"
-                    style={{ background: `${pillar.accent}15` }}
-                  >
-                    {pillar.icon}
-                  </div>
-                  <h3
-                    className="font-display text-xl font-bold mb-3"
-                    style={{ color: "var(--tb-cream)" }}
-                  >
-                    {pillar.title}
-                  </h3>
-                  <p
-                    className="text-sm leading-relaxed"
-                    style={{ color: "rgba(253, 248, 240, 0.6)" }}
-                  >
-                    {pillar.description}
-                  </p>
-                  <div
-                    className="absolute bottom-0 left-0 right-0 h-1"
-                    style={{
-                      background: `linear-gradient(90deg, ${pillar.accent}, transparent)`,
-                    }}
-                  />
-                </motion.div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal>
-            <div
-              className="mt-16 rounded-2xl overflow-hidden max-w-5xl mx-auto"
-              style={{ boxShadow: "0 20px 60px rgba(0,0,0,0.4)" }}
-            >
-              <img
-                src={IMAGES.communityHub}
-                alt="TechBridge community hub in action"
-                className="w-full"
-              />
-            </div>
-          </Reveal>
+          ))}
         </div>
       </section>
 
@@ -827,6 +805,7 @@ export default function GetHelp() {
           H.K. TRIAGE SECTION
           ============================================ */}
       <section
+        id="between-visits"
         className="py-24 md:py-36 relative overflow-hidden"
         style={{ background: "var(--tb-forest-mid)" }}
       >

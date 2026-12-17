@@ -1330,3 +1330,106 @@ img[src] {
     padding-top: 6rem;
   }
 }
+
+.resident-story {
+  display: grid;
+  grid-template-columns: 52% 1fr;
+  gap: 5vw;
+  align-items: center;
+  padding-right: 6vw;
+  color: #fff3e4;
+  background: #051e18;
+  font:
+    400 clamp(16px, 1.15vw, 42px)/1.55 "Relay Sans",
+    sans-serif;
+}
+.resident-story > div:last-child {
+  padding: 5vw 0;
+}
+.resident-story > div > p:first-child,
+.visit-line small {
+  font-size: 0.76em;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #9cedd9;
+}
+.resident-story h2 {
+  font:
+    400 clamp(56px, 6vw, 192px)/0.95 "Archive Serif",
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0.34em 0 0.65em;
+}
+.resident-story em,
+.visit-line a {
+  color: #f5d585;
+}
+.visit-image {
+  align-self: stretch;
+  position: relative;
+  min-height: 36vw;
+}
+.visit-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+}
+.visit-image > span {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  left: 0;
+  background: linear-gradient(transparent, #03110fbd);
+  padding: 3em 2em 1em;
+  font-size: 0.8em;
+}
+.visit-line {
+  border-top: 1px solid #f8dda84f;
+}
+.visit-line button {
+  font:
+    400 clamp(26px, 2.4vw, 88px)/1.15 "Archive Serif",
+    serif;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  width: 100%;
+  text-align: left;
+  padding: 0.58em 0;
+  cursor: pointer;
+  color: #fff5de;
+}
+.visit-line button:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: #fdd989;
+}
+.visit-line small {
+  font:
+    400 0.48em "Relay Sans",
+    sans-serif;
+}
+.visit-line button span {
+  margin-left: auto;
+}
+.visit-line a {
+  display: inline-block;
+  margin: 0.8em 0 1.7em;
+  border-bottom: 1px solid currentColor;
+}
+#between-visits {
+  scroll-margin-top: 6rem;
+}
+@media (max-width: 900px) {
+  .resident-story {
+    grid-template-columns: 1fr;
+    padding: 0;
+  }
+  .visit-image {
+    min-height: 64vw;
+  }
+  .resident-story > div:last-child {
+    padding: 2rem 6vw 4rem;
+  }
+}
