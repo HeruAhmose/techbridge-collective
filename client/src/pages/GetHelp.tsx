@@ -1,4 +1,4 @@
-import { Photo, StudioPlate } from "@/components/Photo";
+import { Photo } from "@/components/Photo";
 /**
  * TechBridge Collective — Get Help Page
  * Tech-Forward Dark Design System — Glassmorphism, Neon Glow, Circuit Patterns
@@ -330,13 +330,13 @@ export default function GetHelp() {
           ============================================ */}
       <section
         data-editorial-hero
-        className="studio-row min-h-[85vh] overflow-hidden"
+        className="overture assistance min-h-[85vh] overflow-hidden"
       >
         <div className="absolute inset-0">
           <Photo name="access" mode="backdrop" />
         </div>
 
-        <div className="container relative z-10 pt-32 pb-20">
+        <div className="lead-text container relative z-10 pt-32 pb-20">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -346,10 +346,10 @@ export default function GetHelp() {
               className="holo-badge inline-block mb-6"
               style={{ color: "#00D4AA" }}
             >
-              TechBridge Collective · Raleigh-Durham
+              TechBridge Collective · Digital help
             </div>
             <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-8 max-w-4xl">
-              The technology is <span className="text-glow-gold">live.</span>
+              Where did you <em>get stuck?</em>
             </h1>
             <p
               className="text-xl md:text-2xl leading-relaxed mb-6 max-w-2xl"
@@ -398,8 +398,77 @@ export default function GetHelp() {
             </a>
           </motion.div>
         </div>
-        <StudioPlate id="bridge" />
       </section>
+      <nav className="thread" aria-label="Choose your path">
+        <div className="thread-head">
+          <p>Choose your path</p>
+          <a href="https://heruahmose.github.io/trai-portfolio/studio/index.html#bridge">
+            Studio artwork ↗
+          </a>
+        </div>
+        <div className="thread-cut">
+          <a
+            className="thread-link"
+            href={import.meta.env.BASE_URL + "host-a-hub"}
+          >
+            <img
+              alt=""
+              loading="lazy"
+              sizes="(max-width:900px) 100vw, 52vw"
+              src={import.meta.env.BASE_URL + "photography/study-960.webp"}
+              srcSet={
+                import.meta.env.BASE_URL +
+                "photography/study-960.webp 960w, " +
+                import.meta.env.BASE_URL +
+                "photography/study-3840.webp 3840w"
+              }
+            />
+            <span>
+              <small>For hosts</small>
+              <strong>Offer a space</strong>
+              <i aria-hidden="true">⟶</i>
+            </span>
+          </a>
+          <a className="thread-link" href={import.meta.env.BASE_URL + "about"}>
+            <img
+              alt=""
+              loading="lazy"
+              sizes="(max-width:900px) 100vw, 52vw"
+              src={import.meta.env.BASE_URL + "photography/viaduct-960.webp"}
+              srcSet={
+                import.meta.env.BASE_URL +
+                "photography/viaduct-960.webp 960w, " +
+                import.meta.env.BASE_URL +
+                "photography/viaduct-3840.webp 3840w"
+              }
+            />
+            <span>
+              <small>The story</small>
+              <strong>Why a bridge?</strong>
+              <i aria-hidden="true">⟶</i>
+            </span>
+          </a>
+          <a className="thread-link" href={import.meta.env.BASE_URL + "impact"}>
+            <img
+              alt=""
+              loading="lazy"
+              sizes="(max-width:900px) 100vw, 52vw"
+              src={import.meta.env.BASE_URL + "photography/stacks-960.webp"}
+              srcSet={
+                import.meta.env.BASE_URL +
+                "photography/stacks-960.webp 960w, " +
+                import.meta.env.BASE_URL +
+                "photography/stacks-3840.webp 3840w"
+              }
+            />
+            <span>
+              <small>For partners</small>
+              <strong>What counts?</strong>
+              <i aria-hidden="true">⟶</i>
+            </span>
+          </a>
+        </div>
+      </nav>
 
       {/* ============================================
           THE GAP — Problem Statement

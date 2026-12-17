@@ -207,13 +207,13 @@ export default function HostAHub() {
       {/* HERO */}
       <section
         data-editorial-hero
-        className="relative min-h-[75vh] flex items-center overflow-hidden"
+        className="overture relative min-h-[75vh] flex items-center overflow-hidden"
       >
         <div className="absolute inset-0">
           <Photo name="study" mode="backdrop" />
         </div>
 
-        <div className="container relative z-10 pt-32 pb-20">
+        <div className="lead-text container relative z-10 pt-32 pb-20">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -256,6 +256,76 @@ export default function HostAHub() {
           </motion.div>
         </div>
       </section>
+      <nav className="thread" aria-label="Choose your path">
+        <div className="thread-head">
+          <p>Choose your path</p>
+          <a href="https://heruahmose.github.io/trai-portfolio/studio/index.html#bridge">
+            Studio artwork ↗
+          </a>
+        </div>
+        <div className="thread-cut">
+          <a
+            className="thread-link"
+            href={import.meta.env.BASE_URL + "get-help"}
+          >
+            <img
+              alt=""
+              loading="lazy"
+              sizes="(max-width:900px) 100vw, 52vw"
+              src={import.meta.env.BASE_URL + "studio/bridge.webp"}
+              srcSet={
+                import.meta.env.BASE_URL +
+                "studio/bridge.webp 1672w, " +
+                import.meta.env.BASE_URL +
+                "studio/bridge-uhd.webp 3840w"
+              }
+            />
+            <span>
+              <small>For residents</small>
+              <strong>Find support</strong>
+              <i aria-hidden="true">⟶</i>
+            </span>
+          </a>
+          <a className="thread-link" href={import.meta.env.BASE_URL + "impact"}>
+            <img
+              alt=""
+              loading="lazy"
+              sizes="(max-width:900px) 100vw, 52vw"
+              src={import.meta.env.BASE_URL + "photography/stacks-960.webp"}
+              srcSet={
+                import.meta.env.BASE_URL +
+                "photography/stacks-960.webp 960w, " +
+                import.meta.env.BASE_URL +
+                "photography/stacks-3840.webp 3840w"
+              }
+            />
+            <span>
+              <small>For partners</small>
+              <strong>What counts?</strong>
+              <i aria-hidden="true">⟶</i>
+            </span>
+          </a>
+          <a className="thread-link" href={import.meta.env.BASE_URL + "about"}>
+            <img
+              alt=""
+              loading="lazy"
+              sizes="(max-width:900px) 100vw, 52vw"
+              src={import.meta.env.BASE_URL + "photography/viaduct-960.webp"}
+              srcSet={
+                import.meta.env.BASE_URL +
+                "photography/viaduct-960.webp 960w, " +
+                import.meta.env.BASE_URL +
+                "photography/viaduct-3840.webp 3840w"
+              }
+            />
+            <span>
+              <small>The story</small>
+              <strong>Why a bridge?</strong>
+              <i aria-hidden="true">⟶</i>
+            </span>
+          </a>
+        </div>
+      </nav>
 
       {/* PARTNERSHIP MODEL */}
       <section
