@@ -287,30 +287,6 @@ const PILLARS = [
   },
 ];
 
-const HUBS = [
-  {
-    name: "Durham County Library",
-    address: "Durham, NC",
-    days: "Schedule TBD · 4–8 hrs/wk",
-    status: "Pilot Target — Year 1",
-    mapUrl: "https://maps.google.com/?q=Durham+County+Library+Durham+NC",
-  },
-  {
-    name: "Raleigh Digital Impact Center",
-    address: "Raleigh, NC",
-    days: "Schedule TBD · 4–8 hrs/wk",
-    status: "Pilot Target — Year 1",
-    mapUrl:
-      "https://maps.google.com/?q=Raleigh+Digital+Impact+Center+Raleigh+NC",
-  },
-];
-
-const YEAR2_HUBS = [
-  "Durham Housing Authority",
-  "Raleigh Housing Authority",
-  "El Centro Hispano",
-];
-
 const SPAN_SECTIONS = [
   {
     num: "1",
@@ -350,7 +326,7 @@ const SPAN_SECTIONS = [
     subtitle: "Budget & Unit Economics",
     focus: "$250K total investment over 2 years.",
     deep: [
-      "Year 1: 2 hubs, 4 Navigators, ~4,000 TechMinutes®",
+      "Original SPAN scenario: 2 hubs, 4 Navigators, ~4,000 TechMinutes® (not the Concord launch plan)",
       "Year 2: 4 hubs, ~6,000 TechMinutes®",
       "Cost per TechMinute: ~$31 (Y1) → ~$21 (Y2)",
       "Navigator compensation: $20/hr",
@@ -435,16 +411,13 @@ const SPAN_SECTIONS = [
     num: "9",
     name: "The Elevation",
     subtitle: "Market & Impact",
-    focus: "1.2M NC residents lack digital access.",
+    focus: "The proposed pilot starts in Concord, serving Cabarrus County.",
     deep: [
-      "TAM: 225,000 — Wake + Durham adults lacking digital skills",
-      "SAM: 90,000 — likely to seek help at a community location",
-      "SOM: 3,200 — two-year pilot capacity across 4 hubs",
-      "Four domains: Education, Workforce, Health, Housing",
-      "TechMinutes®: proprietary measurement — no other program has this",
+      "First step: one flagship site, contingent on funding and a host agreement",
+      "Four service domains: education, workforce, health, housing",
+      "TechMinutes® is the proposed measure of service time",
     ],
-    quote:
-      '"No other RDU program combines paid staff, consistent schedule, 24/7 triage, and proprietary measurement." — §9.6',
+    quote: "Expansion follows evidence from the first pilot.",
   },
 ];
 
@@ -1263,158 +1236,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ============================================
-          HUB SCHEDULE — CLICKABLE CARDS
-          ============================================ */}
       <section
         className="py-24 md:py-32"
         style={{ background: "var(--tb-forest-mid)" }}
       >
-        <div className="container">
-          <Reveal>
-            <div className="text-center mb-16">
-              <p className="text-sm font-mono tracking-widest uppercase mb-4 text-glow-teal">
-                Hub Network
-              </p>
-              <h2
-                className="font-display text-3xl md:text-4xl font-bold"
-                style={{ color: "var(--tb-cream)" }}
-              >
-                Where we're <span className="text-glow-gold">building</span>
-              </h2>
-              <p
-                className="text-sm mt-3"
-                style={{ color: "rgba(253, 248, 240, 0.4)" }}
-              >
-                Click a hub to view on Google Maps.
-              </p>
+        <div className="container mx-auto max-w-4xl">
+          <p className="mb-4 font-mono text-sm uppercase tracking-widest text-glow-teal">
+            Pilot geography · Proposed
+          </p>
+          <h2 className="font-display text-4xl font-bold md:text-6xl">
+            Starts in Concord.
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed">
+            TechBridge proposes one Digital Navigator pilot in Concord, serving
+            Cabarrus County. No host is confirmed, and no TechBridge hub is
+            open.
+          </p>
+          <dl className="mt-10 divide-y divide-white/15 border-y border-white/15">
+            <div className="grid gap-2 py-5 sm:grid-cols-[1fr_2fr]">
+              <dt className="font-mono text-glow-teal">01 / Concord</dt>
+              <dd>
+                Secure a host and funding for one flagship site before setting
+                hours.
+              </dd>
             </div>
-          </Reveal>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {HUBS.map((hub, i) => (
-              <Reveal key={hub.name} delay={i * 0.15}>
-                <a
-                  href={hub.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block"
-                >
-                  <motion.div
-                    className="glass-card overflow-hidden group cursor-pointer"
-                    whileHover={{
-                      scale: 1.02,
-                      borderColor: "rgba(0, 212, 170, 0.4)",
-                    }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => tbSoundEngine.play("nav_click")}
-                  >
-                    <div className="h-48 overflow-hidden relative">
-                      <img
-                        src={i === 0 ? CDN.hubExterior : CDN.communityGathering}
-                        alt={hub.name}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
-                      <div
-                        className="absolute inset-0"
-                        style={{
-                          background:
-                            "linear-gradient(to bottom, transparent, rgba(10, 31, 20, 0.8))",
-                        }}
-                      />
-                      <div
-                        className="absolute top-3 right-3 px-3 py-1 rounded-lg text-xs font-mono flex items-center gap-2"
-                        style={{
-                          background: "rgba(10, 31, 20, 0.8)",
-                          color: "var(--tb-teal)",
-                          border: "1px solid rgba(0, 212, 170, 0.3)",
-                        }}
-                      >
-                        <svg
-                          width="12"
-                          height="12"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                        >
-                          <path
-                            d="M5 12h14m-7-7l7 7-7 7"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                        Open in Maps
-                      </div>
-                    </div>
-                    <div className="p-6 relative z-10">
-                      <div className="flex items-center gap-2 mb-3">
-                        <span
-                          className="w-2.5 h-2.5 rounded-full"
-                          style={{
-                            background: "var(--tb-teal)",
-                            boxShadow: "var(--glow-teal)",
-                            animation: "tealPulse 2s ease-in-out infinite",
-                          }}
-                        />
-                        <span className="text-xs font-mono uppercase tracking-wider text-glow-teal">
-                          {hub.status}
-                        </span>
-                      </div>
-                      <h3
-                        className="font-display text-lg font-bold mb-2"
-                        style={{ color: "var(--tb-cream)" }}
-                      >
-                        {hub.name}
-                      </h3>
-                      <p
-                        className="text-sm mb-1"
-                        style={{ color: "rgba(253, 248, 240, 0.5)" }}
-                      >
-                        {hub.address}
-                      </p>
-                      <p
-                        className="text-sm font-mono"
-                        style={{ color: "var(--tb-sage)" }}
-                      >
-                        {hub.days}
-                      </p>
-                    </div>
-                  </motion.div>
-                </a>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal>
-            <div className="max-w-4xl mx-auto mt-12">
-              <div className="glass-card p-6">
-                <p className="text-sm font-mono tracking-widest uppercase mb-3 text-glow-teal relative z-10">
-                  Year 2 Expansion Targets
-                </p>
-                <div className="flex flex-wrap gap-3 relative z-10">
-                  {YEAR2_HUBS.map(h => (
-                    <motion.span
-                      key={h}
-                      className="px-4 py-2 rounded-lg text-sm font-mono cursor-default"
-                      style={{
-                        background: "rgba(0, 212, 170, 0.08)",
-                        color: "var(--tb-teal)",
-                        border: "1px solid rgba(0, 212, 170, 0.2)",
-                      }}
-                      whileHover={{
-                        scale: 1.05,
-                        borderColor: "rgb(147, 229, 200)",
-                        boxShadow: "0 0 15px rgba(0, 212, 170, 0.2)",
-                      }}
-                    >
-                      {h}
-                    </motion.span>
-                  ))}
-                </div>
-              </div>
+            <div className="grid gap-2 py-5 sm:grid-cols-[1fr_2fr]">
+              <dt className="font-mono text-glow-teal">02 / Cabarrus County</dt>
+              <dd>
+                Consider wider service after the first pilot shows what
+                residents need and what the model can deliver.
+              </dd>
             </div>
-          </Reveal>
+          </dl>
+          <a
+            className="mt-7 inline-flex underline underline-offset-4"
+            href="https://heruahmose.github.io/trai-portfolio/studio/index.html#bridge"
+          >
+            See Her Hands on the Keys in The Living Blueprint ↗
+          </a>
         </div>
       </section>
 
@@ -2140,56 +1999,11 @@ export default function Home() {
                   className="space-y-3 text-sm relative z-10"
                   style={{ color: "rgba(253, 248, 240, 0.6)" }}
                 >
-                  {[
-                    {
-                      label: "TAM (Wake + Durham)",
-                      value: "225,000",
-                      pct: 100,
-                    },
-                    { label: "SAM (seek help)", value: "90,000", pct: 40 },
-                    { label: "SOM (two-year pilot)", value: "3,200", pct: 1.4 },
-                  ].map(row => (
-                    <div key={row.label}>
-                      <div className="flex justify-between items-center mb-1">
-                        <span>{row.label}</span>
-                        <span
-                          className="font-mono font-bold"
-                          style={{ color: "var(--tb-gold)" }}
-                        >
-                          {row.value}
-                        </span>
-                      </div>
-                      <div
-                        className="w-full h-1.5 rounded-full"
-                        style={{ background: "rgba(253, 248, 240, 0.05)" }}
-                      >
-                        <motion.div
-                          className="h-full rounded-full"
-                          style={{
-                            background:
-                              "linear-gradient(90deg, var(--tb-teal), var(--tb-gold))",
-                            boxShadow: "0 0 8px rgba(0, 212, 170, 0.3)",
-                          }}
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${row.pct}%` }}
-                          transition={{
-                            duration: 1.5,
-                            ease: [0.16, 1, 0.3, 1],
-                          }}
-                          viewport={{ once: true }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                  <div className="flex justify-between items-center pt-1">
-                    <span>NC Digital Divide</span>
-                    <span
-                      className="font-mono"
-                      style={{ color: "rgba(253, 248, 240, 0.5)" }}
-                    >
-                      1.2M residents
-                    </span>
-                  </div>
+                  <p>
+                    Cabarrus County demand and capacity are not yet verified.
+                    The original Wake and Durham estimates are not used as local
+                    figures.
+                  </p>
                 </div>
               </div>
             </div>

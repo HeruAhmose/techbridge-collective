@@ -362,7 +362,7 @@ export default function Impact() {
             <Reveal direction="left">
               <div className="glass-card p-8 h-full">
                 <span className="text-xs font-mono tracking-widest uppercase text-glow-teal">
-                  Year 1 Target
+                  Original SPAN scenario · Year 1
                 </span>
                 <h3
                   className="font-display text-2xl font-bold mt-2 mb-6"
@@ -429,7 +429,8 @@ export default function Impact() {
                     className="text-xs"
                     style={{ color: "rgba(0, 212, 170, 0.5)" }}
                   >
-                    Pilot sites: Durham County Library, Raleigh Digital Impact
+                    Historical scenario only. The current proposal starts with
+                    one Concord pilot; no host is confirmed.
                   </div>
                 </div>
               </div>
@@ -441,7 +442,7 @@ export default function Impact() {
                 style={{ borderColor: "rgba(232, 185, 49, 0.25)" }}
               >
                 <span className="text-xs font-mono tracking-widest uppercase text-glow-gold">
-                  Year 2 Target
+                  Original SPAN scenario · Year 2
                 </span>
                 <h3
                   className="font-display text-2xl font-bold mt-2 mb-6"
@@ -508,8 +509,8 @@ export default function Impact() {
                     className="text-xs"
                     style={{ color: "rgba(0, 212, 170, 0.5)" }}
                   >
-                    Expansion: Durham & Raleigh Housing Authorities, El Centro
-                    Hispano
+                    Historical projection only. Any Cabarrus expansion depends
+                    on evidence and funding after the first pilot.
                   </div>
                 </div>
               </div>

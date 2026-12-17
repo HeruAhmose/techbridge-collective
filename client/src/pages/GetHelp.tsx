@@ -354,7 +354,9 @@ export default function GetHelp() {
               style={{ color: "rgba(253, 248, 240, 0.75)" }}
             >
               The forms are online. What's missing is the person who sits down
-              and walks you through it.
+              and walks you through it. TechBridge proposes its first pilot in
+              Concord, serving Cabarrus County. No TechBridge hub is open; this
+              page does not submit a live help request.
             </p>
             <p
               className="text-sm italic font-mono"
