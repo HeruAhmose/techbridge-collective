@@ -58,7 +58,7 @@ function genSessionData() {
     "Resume Upload",
   ];
   const statuses = ["resolved", "follow-up", "in-progress"] as const;
-  const hubs = ["Durham Library", "Raleigh Digital Impact"];
+  const hubs = ["Simulated Site A", "Simulated Site B"];
   return Array.from({ length: 12 }, (_, i) => ({
     id: `SES-${String(i + 1).padStart(3, "0")}`,
     type: types[Math.floor(Math.random() * types.length)],
