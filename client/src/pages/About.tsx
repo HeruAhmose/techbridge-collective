@@ -118,6 +118,16 @@ function CircuitBg({ opacity = 0.05 }: { opacity?: number }) {
 }
 
 export default function About() {
+  const crossingTitle = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => {
+    if (window.location.hash !== "#crossing-title") return;
+    const frame = window.requestAnimationFrame(() => {
+      crossingTitle.current?.scrollIntoView({ behavior: "instant" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <div style={{ background: "var(--tb-forest)", color: "var(--tb-cream)" }}>
       {/* HERO */}
@@ -151,9 +161,6 @@ export default function About() {
       <nav className="thread" aria-label="Choose your path">
         <div className="thread-head">
           <p>Choose your path</p>
-          <a href="https://heruahmose.github.io/trai-portfolio/studio/index.html#bridge">
-            Studio artwork ↗
-          </a>
         </div>
         <div className="thread-cut">
           <a
@@ -221,6 +228,60 @@ export default function About() {
           </a>
         </div>
       </nav>
+
+      <section
+        aria-labelledby="crossing-title"
+        className="bg-[#08170f] py-14 md:py-20"
+      >
+        <div className="container grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.65fr] lg:items-center">
+          <div>
+            <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[.20em] text-[#b9d4c5]">
+              An imagined pilot visit
+            </p>
+            <h2
+              id="crossing-title"
+              ref={crossingTitle}
+              className="mb-4 font-display text-3xl font-bold md:text-4xl"
+            >
+              The Crossing
+            </h2>
+            <p className="text-base leading-relaxed text-[#fdf8f0]/85">
+              TechBridge proposes one flagship pilot in Concord, serving
+              Cabarrus County, contingent on funding and a host agreement. No
+              TechBridge hub is open.
+            </p>
+          </div>
+          <figure
+            data-tb-crossing="r19"
+            className="m-0 min-w-0 overflow-hidden rounded-xl border border-white/15"
+          >
+            <img
+              src={
+                import.meta.env.BASE_URL +
+                "images/techbridge/techbridge-crossing-r19.webp"
+              }
+              alt="Imagined Digital Navigator and resident at a laptop, with a bridge visible outside"
+              width={1672}
+              height={941}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+            <figcaption className="border-t border-white/15 bg-[#0a1f14] px-5 py-3 text-sm leading-relaxed text-[#fdf8f0]/90">
+              <p>
+                AI-generated imagined pilot scene · Not actual participants,
+                facilities or measured impact.
+              </p>
+              <a
+                className="mt-1 inline-flex min-h-11 items-center rounded-sm text-[#b9edc9] underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9edc9]"
+                href="https://heruahmose.github.io/trai-portfolio/studio/index.html#bridge"
+              >
+                Enter the Bridge scene
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
       {/* HORACE KING TRIBUTE */}
       <section
@@ -300,51 +361,6 @@ export default function About() {
               </div>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="crossing-title"
-        className="bg-[#08170f] py-14 md:py-20"
-      >
-        <div className="container grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.65fr] lg:items-center">
-          <div>
-            <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[.20em] text-[#b9d4c5]">
-              An imagined pilot visit
-            </p>
-            <h2
-              id="crossing-title"
-              className="mb-4 font-display text-3xl font-bold md:text-4xl"
-            >
-              The Crossing
-            </h2>
-            <p className="text-base leading-relaxed text-[#fdf8f0]/85">
-              TechBridge proposes one flagship pilot in Concord, serving
-              Cabarrus County, contingent on funding and a host agreement. No
-              TechBridge hub is open.
-            </p>
-          </div>
-          <figure
-            data-tb-crossing="r19"
-            className="m-0 min-w-0 overflow-hidden rounded-xl border border-white/15"
-          >
-            <img
-              src={
-                import.meta.env.BASE_URL +
-                "images/techbridge/techbridge-crossing-r19.webp"
-              }
-              alt="Imagined Digital Navigator and resident at a laptop, with a bridge visible outside"
-              width={1672}
-              height={941}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full"
-            />
-            <figcaption className="border-t border-white/15 bg-[#0a1f14] px-5 py-3 text-sm leading-relaxed text-[#fdf8f0]/90">
-              AI-generated imagined pilot scene · Not actual participants,
-              facilities or measured impact.
-            </figcaption>
-          </figure>
         </div>
       </section>
 
