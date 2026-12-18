@@ -955,3 +955,12 @@ body .overture .lead-text > div > p {
     bottom: 1rem;
   }
 }
+
+/* Keep the secondary hero's top credit sized to its contents. */
+body
+  [data-editorial-hero].overture:not(:has(.illumination))
+  > .absolute
+  > .photo-backdrop
+  figcaption {
+  bottom: auto;
+}
