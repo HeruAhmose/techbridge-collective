@@ -226,9 +226,8 @@ export default function Dashboard() {
               className="text-xs"
               style={{ color: "rgba(253, 248, 240, 0.5)" }}
             >
-              This dashboard displays simulated data for demonstration purposes.
-              Live data will populate once TechMinutes® tracking goes live at
-              partner sites.
+              No live TechMinutes® data. This is a demonstration with simulated
+              records.
             </p>
           </div>
         </div>

@@ -647,9 +647,8 @@ export default function Home() {
               className="text-base md:text-lg mt-6 max-w-2xl leading-relaxed"
               style={{ color: "rgba(253, 248, 240, 0.95)" }}
             >
-              A job application stalls at the upload button. A neighbor pulls up
-              a chair. In the proposed TechBridge pilot, you keep the keyboard
-              while a Digital Navigator talks you through the next step.
+              You keep the keyboard. A Digital Navigator helps with the next
+              step in the proposed pilot.
             </p>
           </motion.div>
 
@@ -700,12 +699,6 @@ export default function Home() {
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5 }}
           >
-            <p
-              className="text-xs font-mono"
-              style={{ color: "rgba(0, 212, 170, 0.4)" }}
-            >
-              Scroll to explore
-            </p>
             <motion.div
               animate={{ y: [0, 8, 0] }}
               transition={{ duration: 2, repeat: Infinity }}
@@ -828,14 +821,6 @@ export default function Home() {
                 style={{ color: "rgba(253, 248, 240, 0.8)" }}
               >
                 lack adequate digital access.
-              </p>
-              <p
-                className="text-base leading-relaxed max-w-2xl mx-auto"
-                style={{ color: "rgba(253, 248, 240, 0.5)" }}
-              >
-                That's parents who can't access their child's school portal.
-                Veterans who can't complete a job application. Seniors who can't
-                set up telehealth.
               </p>
               <p
                 className="text-xs font-mono mt-6"
@@ -1616,8 +1601,7 @@ export default function Home() {
               >
                 <strong className="text-glow-gold">
                   Strategic Playbook, Architecture & Navigator Operations
-                </strong>{" "}
-                — click any section to explore.
+                </strong>
               </p>
             </div>
           </Reveal>

@@ -343,13 +343,6 @@ export default function HostAHub() {
                 Intentionally <span className="text-glow-teal">Low-Lift</span>{" "}
                 for You
               </h2>
-              <p
-                className="text-base mt-3 max-w-xl mx-auto"
-                style={{ color: "rgba(253, 248, 240, 0.55)" }}
-              >
-                We designed this model so community sites can focus on what they
-                do best.
-              </p>
             </div>
           </Reveal>
 

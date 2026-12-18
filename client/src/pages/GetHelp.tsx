@@ -353,10 +353,9 @@ export default function GetHelp() {
               className="text-xl md:text-2xl leading-relaxed mb-6 max-w-2xl"
               style={{ color: "rgba(253, 248, 240, 0.75)" }}
             >
-              The forms are online. What's missing is the person who sits down
-              and walks you through it. TechBridge proposes its first pilot in
-              Concord, serving Cabarrus County. No TechBridge hub is open; this
-              page does not submit a live help request.
+              TechBridge proposes its first pilot in Concord, serving Cabarrus
+              County. No TechBridge hub is open; this page does not submit a
+              live help request.
             </p>
             <p
               className="text-sm italic font-mono"
@@ -495,9 +494,6 @@ export default function GetHelp() {
                   A mother locked out of her child's school portal. A veteran
                   whose job application timed out. A senior who needs telehealth
                   but doesn't know where to start.
-                </p>
-                <p className="text-lg leading-relaxed font-bold text-glow-gold">
-                  These aren't technology problems. They're navigation problems.
                 </p>
               </div>
               <div
@@ -1085,12 +1081,6 @@ export default function GetHelp() {
               <h2 className="font-display text-3xl md:text-4xl font-bold">
                 The <span className="text-glow-gold">Partnership</span>
               </h2>
-              <p
-                className="text-base mt-4 max-w-xl mx-auto"
-                style={{ color: "rgba(253, 248, 240, 0.55)" }}
-              >
-                Intentionally low-lift for you. High-value for your community.
-              </p>
             </div>
           </Reveal>
 
