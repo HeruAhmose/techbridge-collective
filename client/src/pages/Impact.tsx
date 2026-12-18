@@ -784,14 +784,6 @@ export default function Impact() {
                 <span className="text-glow-gold">bridge</span>."
               </h2>
               <p
-                className="text-base mb-4 leading-relaxed"
-                style={{ color: "rgba(253, 248, 240, 0.85)" }}
-              >
-                A school portal isn't a password reset — it's a parent
-                reconnecting with their child's education. A job application
-                isn't a form — it's a veteran rebuilding their career.
-              </p>
-              <p
                 className="text-xs italic"
                 style={{ color: "rgba(253, 248, 240, 0.4)" }}
               >
