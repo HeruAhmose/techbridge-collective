@@ -2094,6 +2094,20 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
 
     if (world && world.id !== SELF) {
       if (!isPlainPrimaryClick(event)) return;
+      var canonical = new URL(world.url);
+      // Authored chapter and new-tab links already carry an exact destination.
+      if (
+        url.protocol === "https:" &&
+        url.origin === canonical.origin &&
+        !url.username &&
+        !url.password &&
+        (normalizedPath(url.pathname) !== normalizedPath(canonical.pathname) ||
+          url.search ||
+          url.hash ||
+          anchor.target.toLowerCase() === "_blank")
+      ) {
+        return;
+      }
       gateNavigationEvent(event);
       openPortal(world.id, anchor);
       return;
