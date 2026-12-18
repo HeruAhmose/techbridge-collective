@@ -122,3 +122,15 @@ jobs:
           curl --fail --silent http://127.0.0.1:9237/json/version >/dev/null
           node scripts/audit-experience-runtime.mjs
           cat techbridge-experience-audit.json
+
+      - name: Retain Crossing visual evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: techbridge-crossing-viewports
+          path: |
+            techbridge-crossing-*.png
+            techbridge-crossing-evidence.json
+            techbridge-experience-audit.json
+          if-no-files-found: warn
+          retention-days: 7
