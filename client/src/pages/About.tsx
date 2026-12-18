@@ -145,14 +145,6 @@ export default function About() {
               The human bridge to{" "}
               <span className="text-glow-gold">digital access.</span>
             </h1>
-            <p
-              className="text-lg md:text-xl max-w-2xl"
-              style={{ color: "rgba(253, 248, 240, 0.75)" }}
-            >
-              TechBridge Collective exists because the digital divide isn't
-              about devices — it's about access, dignity, and the human
-              connection that makes technology useful.
-            </p>
           </motion.div>
         </div>
       </section>
@@ -327,8 +319,6 @@ export default function About() {
               The Crossing
             </h2>
             <p className="text-base leading-relaxed text-[#fdf8f0]/85">
-              Picture sitting beside a Digital Navigator: you keep control of
-              the keyboard while the Navigator helps you work through the form.
               TechBridge proposes one flagship pilot in Concord, serving
               Cabarrus County, contingent on funding and a host agreement. No
               TechBridge hub is open.
@@ -385,14 +375,6 @@ export default function About() {
                 <span className="text-glow-gold">bridge</span>.
               </h2>
               <p
-                className="text-base mb-4 leading-relaxed"
-                style={{ color: "rgba(253, 248, 240, 0.85)" }}
-              >
-                A school portal isn't a password reset — it's a parent
-                reconnecting with their child's education. A job application
-                isn't a form — it's a veteran rebuilding their career.
-              </p>
-              <p
                 className="text-sm italic"
                 style={{ color: "rgba(253, 248, 240, 0.45)" }}
               >
@@ -432,9 +414,7 @@ export default function About() {
               >
                 <strong className="text-glow-gold">
                   Strategic Playbook, Architecture & Navigator Operations
-                </strong>{" "}
-                — our comprehensive operational document. Every section is named
-                after a part of a bridge.
+                </strong>
               </p>
             </div>
           </Reveal>
@@ -702,13 +682,6 @@ export default function About() {
               <h2 className="font-display text-3xl md:text-4xl font-bold mb-4">
                 Join the <span className="text-glow-gold">bridge</span>.
               </h2>
-              <p
-                className="text-base mb-8"
-                style={{ color: "rgba(253, 248, 240, 0.6)" }}
-              >
-                Whether you need help, want to host a hub, or want to fund
-                digital equity — there's a place for you.
-              </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
                   href="/get-help"
