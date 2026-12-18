@@ -196,12 +196,16 @@
   position: sticky;
   top: 0;
   z-index: 4;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 14rem) auto;
+  align-items: center;
   gap: 1rem;
   padding: 1.25rem 1.25rem 1rem;
-  background: linear-gradient(180deg, rgba(7,10,15,.985), rgba(7,10,15,.88), transparent);
+  background: #090f16;
+}
+@media (max-width: 760px) {
+  .trai-v5-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .trai-v5-head .trai-v5-enter { grid-column: 1 / -1; order: 1; width: 100%; }
 }
 .trai-v5-head__kicker {
   color: color-mix(in srgb, var(--trai-v5-current, #d6a33a) 78%, white);
@@ -375,10 +379,17 @@
 }
 .trai-v5-enter {
   color: #05070a;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--detail-accent) 82%, white), var(--detail-accent));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--trai-v5-selected, #d6a33a) 82%, white), var(--trai-v5-selected, #d6a33a));
   border: 0;
-  box-shadow: 0 10px 28px color-mix(in srgb, var(--detail-accent) 18%, transparent);
+  overflow-wrap: anywhere;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--trai-v5-selected, #d6a33a) 18%, transparent);
 }
+.trai-v5-enter:focus-visible {
+  outline: 2px solid #fffaf2;
+  outline-offset: 2px;
+}
+.trai-v5-enter[hidden] { display: none; }
+.trai-v5-close { grid-column: -2 / -1; }
 .trai-v5-newtab {
   color: rgba(244,237,224,.78);
   background: rgba(255,255,255,.035);
@@ -1220,6 +1231,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       '<div class="trai-v5-head__kicker">TRAI ORGANISM /// SEVEN REGIONS · SEVEN FUNCTIONS · ONE MEMORY</div>' +
       '<h2 id="trai-v5-title">Choose the world you want to enter.</h2>' +
       "</div>" +
+      '<button type="button" class="trai-v5-enter" hidden></button>' +
       '<button class="trai-v5-close" type="button" aria-label="Close world portal">✕</button>' +
       "</header>" +
       '<div class="trai-v5-body">' +
@@ -1256,6 +1268,11 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       });
 
     state.dialog = dialog;
+    var enter = shell.querySelector(".trai-v5-enter");
+    enter.addEventListener("click", function () {
+      if (!dialog.open || !state.selected || state.selected.id === SELF) return;
+      transitionToWorld(state.selected, enter);
+    });
     var firstOtherWorld = state.manifest.worlds.find(function (world) {
       return world.id !== SELF;
     });
@@ -1313,10 +1330,12 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     detail.style.setProperty("--detail-accent", world.accent || "#d6a33a");
 
     var isCurrent = world.id === SELF;
+    var enter = state.dialog.querySelector(".trai-v5-enter");
+    enter.hidden = isCurrent;
+    enter.textContent = isCurrent ? "" : "Enter " + world.name;
     var actions = isCurrent
       ? '<div class="trai-v5-current-note">You are already inside this world. Use its native navigation for deeper sections, or choose another world in the organism.</div>'
       : '<div class="trai-v5-actions">' +
-        '<button type="button" class="trai-v5-enter">Enter world <span aria-hidden="true">→</span></button>' +
         '<a class="trai-v5-newtab" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>' +
         "</div>";
 
@@ -1358,12 +1377,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
       actions;
 
     if (!isCurrent) {
-      var enter = detail.querySelector(".trai-v5-enter");
-      var newTab = detail.querySelector(".trai-v5-newtab");
-      newTab.href = world.url;
-      enter.addEventListener("click", function () {
-        transitionToWorld(world, enter);
-      });
+      detail.querySelector(".trai-v5-newtab").href = world.url;
     }
   }
 
@@ -1376,6 +1390,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     if (!state.dialog.open) {
       document.body.style.overflow = "hidden";
       state.dialog.showModal();
+      state.dialog.querySelector(".trai-v5-shell").scrollTop = 0;
     }
 
     var preferred = state.dialog.querySelector(
