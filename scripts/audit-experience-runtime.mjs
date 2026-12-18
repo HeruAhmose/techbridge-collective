@@ -44,8 +44,27 @@ class CDP {
   send(method, params = {}) {
     const id = ++this.id;
     return new Promise((resolve, reject) => {
-      this.pending.set(id, { resolve, reject });
-      this.ws.send(JSON.stringify({ id, method, params }));
+      const timer = setTimeout(() => {
+        this.pending.delete(id);
+        reject(new Error(`CDP ${method} timed out`));
+      }, 12000);
+      this.pending.set(id, {
+        resolve: value => {
+          clearTimeout(timer);
+          resolve(value);
+        },
+        reject: error => {
+          clearTimeout(timer);
+          reject(error);
+        },
+      });
+      try {
+        this.ws.send(JSON.stringify({ id, method, params }));
+      } catch (error) {
+        clearTimeout(timer);
+        this.pending.delete(id);
+        reject(error);
+      }
     });
   }
   async eval(expression) {
@@ -56,14 +75,81 @@ class CDP {
     });
     if (result.exceptionDetails) {
       throw new Error(
-        result.exceptionDetails.text || "Runtime.evaluate failed"
+        result.exceptionDetails.exception?.description ||
+          result.exceptionDetails.text ||
+          "Runtime.evaluate failed"
       );
     }
     return result.result.value;
   }
   close() {
+    for (const request of this.pending.values()) {
+      request.reject(new Error("CDP connection closed"));
+    }
+    this.pending.clear();
     this.ws?.close();
   }
+}
+
+// Serialize a JavaScript function, not a hand-quoted JavaScript expression,
+// so invalid selector quoting fails at parse time rather than in Chromium.
+function readCrossing() {
+  const path = location.pathname;
+  const documentState = document.readyState;
+  if (
+    !document.documentElement ||
+    documentState !== "complete" ||
+    path !== "/about"
+  ) {
+    return { ready: false, path, documentState };
+  }
+  const figure = document.querySelector('[data-tb-crossing="r19"]');
+  const image = figure?.querySelector("img");
+  const caption = figure?.querySelector("figcaption");
+  if (image && (!image.complete || !image.naturalWidth)) {
+    figure.scrollIntoView({ block: "center", behavior: "instant" });
+  }
+  const geometry = {
+    viewportWidth: innerWidth,
+    viewportHeight: innerHeight,
+    imagePresent: Boolean(image),
+    imageComplete: Boolean(image?.complete),
+    captionPresent: Boolean(caption),
+  };
+  if (!image?.complete || !image.naturalWidth || !caption) {
+    return { ready: false, path, documentState, ...geometry };
+  }
+  const imageRect = image.getBoundingClientRect();
+  const captionRect = caption.getBoundingClientRect();
+  const pilot = figure.closest("section")?.textContent ?? "";
+  return {
+    ready: true,
+    path,
+    documentState,
+    ...geometry,
+    source: new URL(image.currentSrc).pathname,
+    width: image.naturalWidth,
+    height: image.naturalHeight,
+    ratio: imageRect.width / imageRect.height,
+    disclosure:
+      caption.textContent.includes("AI-generated imagined pilot scene") &&
+      caption.textContent.includes("measured impact"),
+    overflow:
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+    sound: document.querySelector("[data-techbridge-sound]")?.dataset
+      .techbridgeSound,
+    captionVisible: captionRect.width > 0 && captionRect.height > 0,
+    retainedPhotography: Boolean(
+      document.querySelector('[data-editorial-hero] img[data-photo="daybreak"]')
+    ),
+    retainedTribute: Boolean(
+      document.querySelector('img[alt="Horace King, master bridge builder"]')
+    ),
+    pilotQualified:
+      pilot.includes("contingent on funding and a host agreement") &&
+      pilot.includes("No TechBridge hub is open."),
+  };
 }
 
 const crossing = await fs.readFile(
@@ -242,87 +328,120 @@ try {
   }
 
   const crossingEvidence = [];
+  const saveCrossingEvidence = () =>
+    fs.writeFile(
+      "techbridge-crossing-evidence.json",
+      JSON.stringify(crossingEvidence, null, 2)
+    );
   for (const viewport of [
     { name: "desktop", width: 1440, height: 1000 },
     { name: "mobile", width: 390, height: 844 },
   ]) {
-    await cdp.send("Emulation.setDeviceMetricsOverride", {
-      width: viewport.width,
-      height: viewport.height,
-      deviceScaleFactor: 1,
-      mobile: viewport.name === "mobile",
-    });
-    await cdp.send("Page.navigate", { url: BASE + "/about" });
-    let evidence = { ready: false };
-    for (let attempt = 0; attempt < 80; attempt++) {
-      await sleep(150);
-      evidence = await cdp.eval(`(() => {
-        if (!document.documentElement || document.readyState !== "complete" || location.pathname !== "/about") return { ready: false };
-        const figure = document.querySelector('[data-tb-crossing="r19"]');
-        const img = figure?.querySelector("img");
-        const label = figure?.querySelector("figcaption");
-        if (figure && img && (!img.complete || !img.naturalWidth)) figure.scrollIntoView({block:"center",behavior:"instant"});
-        if (!img?.complete || !img.naturalWidth || !label) return { ready: false };
-        const r = img.getBoundingClientRect();
-        const c = label.getBoundingClientRect();
-        return { ready: true, width: img.naturalWidth, height: img.naturalHeight, ratio: r.width/r.height, disclosure: label.textContent.includes("AI-generated imagined pilot scene") && label.textContent.includes("measured impact"), overflow: document.documentElement.scrollWidth-document.documentElement.clientWidth, sound: document.querySelector('[data-techbridge-sound]')?.dataset.techbridgeSound, captionVisible: c.width>0 && c.height>0, retainedPhotography: !!document.querySelector("[data-editorial-hero] img[data-photo="daybreak"]"), retainedTribute: !!document.querySelector('img[alt="Horace King, master bridge builder"]'), pilotQualified: figure.closest("section")?.textContent.includes("contingent on funding and a host agreement") && figure.closest("section")?.textContent.includes("No TechBridge hub is open.") };
-      })()`);
-      if (evidence.ready) break;
-    }
-    crossingEvidence.push({ ...viewport, ...evidence });
-    await fs.writeFile(
-      "techbridge-crossing-evidence.json",
-      JSON.stringify(crossingEvidence, null, 2)
-    );
-    const capture = await cdp.send("Page.captureScreenshot", {
-      format: "png",
-      captureBeyondViewport: false,
-    });
-    await fs.writeFile(
-      "techbridge-crossing-" + viewport.name + ".png",
-      Buffer.from(capture.data, "base64")
-    );
-    await cdp.eval(
-      `document.querySelector('[data-tb-crossing="r19"] figcaption')?.scrollIntoView({block:"center",behavior:"instant"}); true`
-    );
-    await sleep(400);
-    const clear = await cdp.eval(`(() => {
-      const label = document.querySelector('[data-tb-crossing="r19"] figcaption');
-      if (!label) return false;
-      const r = label.getBoundingClientRect();
-      return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && [.2,.5,.8].every(f => label.contains(document.elementFromPoint(r.left+r.width*f,r.top+r.height/2)));
-    })()`);
-    crossingEvidence.at(-1).captionClear = clear;
-    const detail = await cdp.send("Page.captureScreenshot", {
-      format: "png",
-      captureBeyondViewport: false,
-    });
-    await fs.writeFile(
-      "techbridge-crossing-" + viewport.name + "-detail.png",
-      Buffer.from(detail.data, "base64")
-    );
-    await fs.writeFile(
-      "techbridge-crossing-evidence.json",
-      JSON.stringify(crossingEvidence, null, 2)
-    );
-    if (
-      !evidence.ready ||
-      evidence.width !== 1672 ||
-      evidence.height !== 941 ||
-      Math.abs(evidence.ratio - 1672 / 941) > 0.01 ||
-      !evidence.disclosure ||
-      !evidence.captionVisible ||
-      !evidence.retainedPhotography ||
-      !evidence.retainedTribute ||
-      !evidence.pilotQualified ||
-      !clear ||
-      evidence.overflow > 1 ||
-      evidence.sound !== "off"
-    ) {
-      throw new Error(
-        "Crossing visual contract failed: " +
-          JSON.stringify(crossingEvidence.at(-1))
+    const state = { ...viewport, phase: "start", outcome: "running" };
+    crossingEvidence.push(state);
+    await saveCrossingEvidence();
+    try {
+      state.phase = "viewport";
+      await cdp.send("Emulation.setDeviceMetricsOverride", {
+        width: viewport.width,
+        height: viewport.height,
+        deviceScaleFactor: 1,
+        mobile: viewport.name === "mobile",
+      });
+      state.phase = "navigate";
+      const navigation = await cdp.send("Page.navigate", {
+        url: BASE + "/about",
+      });
+      if (navigation.errorText) throw new Error(navigation.errorText);
+      state.phase = "readiness";
+      let evidence = { ready: false };
+      const deadline = Date.now() + 12000;
+      for (let attempt = 0; attempt < 80 && Date.now() < deadline; attempt++) {
+        await sleep(150);
+        state.attempts = attempt + 1;
+        try {
+          evidence = await cdp.eval(`(${readCrossing.toString()})()`);
+          state.readiness = evidence;
+          if (evidence.ready) break;
+        } catch (error) {
+          if (
+            !/context.*(destroyed|not found)|cannot find context/i.test(
+              error.message
+            )
+          )
+            throw error;
+          state.transientNavigationError = error.message.slice(0, 200);
+        }
+      }
+      if (!evidence.ready)
+        throw new Error("Crossing image or caption not ready");
+      Object.assign(state, evidence, {
+        width: viewport.width,
+        height: viewport.height,
+        nativeWidth: evidence.width,
+        nativeHeight: evidence.height,
+      });
+      await saveCrossingEvidence();
+
+      state.phase = "viewport capture";
+      const capture = await cdp.send("Page.captureScreenshot", {
+        format: "png",
+        captureBeyondViewport: false,
+      });
+      await fs.writeFile(
+        "techbridge-crossing-" + viewport.name + ".png",
+        Buffer.from(capture.data, "base64")
       );
+      state.phase = "caption hit test";
+      await cdp.eval(
+        `document.querySelector('[data-tb-crossing="r19"] figcaption')?.scrollIntoView({block:"center",behavior:"instant"}); true`
+      );
+      await sleep(400);
+      const clear = await cdp.eval(`(() => {
+        const label = document.querySelector('[data-tb-crossing="r19"] figcaption');
+        if (!label) return false;
+        const r = label.getBoundingClientRect();
+        return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth && [.2,.5,.8].every(f => label.contains(document.elementFromPoint(r.left+r.width*f,r.top+r.height/2)));
+      })()`);
+      state.captionClear = clear;
+      state.phase = "detail capture";
+      const detail = await cdp.send("Page.captureScreenshot", {
+        format: "png",
+        captureBeyondViewport: false,
+      });
+      await fs.writeFile(
+        "techbridge-crossing-" + viewport.name + "-detail.png",
+        Buffer.from(detail.data, "base64")
+      );
+      state.phase = "contract";
+      if (
+        evidence.source !== "/images/techbridge/techbridge-crossing-r19.webp" ||
+        evidence.viewportWidth !== viewport.width ||
+        evidence.viewportHeight !== viewport.height ||
+        evidence.width !== 1672 ||
+        evidence.height !== 941 ||
+        Math.abs(evidence.ratio - 1672 / 941) > 0.01 ||
+        !evidence.disclosure ||
+        !evidence.captionVisible ||
+        !evidence.retainedPhotography ||
+        !evidence.retainedTribute ||
+        !evidence.pilotQualified ||
+        !clear ||
+        evidence.overflow > 1 ||
+        evidence.sound !== "off"
+      ) {
+        throw new Error("Crossing visual contract failed");
+      }
+      state.outcome = "passed";
+    } catch (error) {
+      state.outcome = "failed";
+      state.failure = String(error.message ?? error).slice(0, 600);
+      throw new Error(
+        `Crossing ${viewport.name} ${state.phase}: ${state.failure}; evidence: ${JSON.stringify(state)}`,
+        { cause: error }
+      );
+    } finally {
+      await saveCrossingEvidence();
     }
   }
 
