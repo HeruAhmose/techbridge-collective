@@ -311,6 +311,53 @@ export default function About() {
         </div>
       </section>
 
+      <section
+        aria-labelledby="crossing-title"
+        className="bg-[#08170f] py-14 md:py-20"
+      >
+        <div className="container grid max-w-6xl gap-8 lg:grid-cols-[1fr_1.65fr] lg:items-center">
+          <div>
+            <p className="mb-3 font-mono text-xs font-semibold uppercase tracking-[.20em] text-[#b9d4c5]">
+              An imagined pilot visit
+            </p>
+            <h2
+              id="crossing-title"
+              className="mb-4 font-display text-3xl font-bold md:text-4xl"
+            >
+              The Crossing
+            </h2>
+            <p className="text-base leading-relaxed text-[#fdf8f0]/85">
+              Picture sitting beside a Digital Navigator: you keep control of
+              the keyboard while the Navigator helps you work through the form.
+              TechBridge proposes one flagship pilot in Concord, serving
+              Cabarrus County, contingent on funding and a host agreement. No
+              TechBridge hub is open.
+            </p>
+          </div>
+          <figure
+            data-tb-crossing="r19"
+            className="m-0 min-w-0 overflow-hidden rounded-xl border border-white/15"
+          >
+            <img
+              src={
+                import.meta.env.BASE_URL +
+                "images/techbridge/techbridge-crossing-r19.webp"
+              }
+              alt="Imagined Digital Navigator and resident at a laptop, with a bridge visible outside"
+              width={1672}
+              height={941}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+            <figcaption className="border-t border-white/15 bg-[#0a1f14] px-5 py-3 text-sm leading-relaxed text-[#fdf8f0]/90">
+              AI-generated imagined pilot scene · Not actual participants,
+              facilities or measured impact.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
       {/* NAVIGATOR PHOTO SECTION */}
       <section className="relative py-32 overflow-hidden">
         <div className="absolute inset-0">
