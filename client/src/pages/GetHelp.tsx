@@ -354,8 +354,8 @@ export default function GetHelp() {
               style={{ color: "rgba(253, 248, 240, 0.75)" }}
             >
               TechBridge proposes its first pilot in Concord, serving Cabarrus
-              County. No TechBridge hub is open; this page does not submit a live
-              help request.
+              County. No TechBridge hub is open; this page does not submit a
+              live help request.
             </p>
             <p
               className="text-sm italic font-mono"
