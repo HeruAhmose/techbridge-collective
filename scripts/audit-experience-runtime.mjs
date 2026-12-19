@@ -155,7 +155,12 @@ function readCrossing() {
       getComputedStyle(viaduct).objectFit === "contain" &&
       credit?.getAttribute("href") === "/photography/credits.html#viaduct" &&
       credit.textContent.includes("Adam Chivers") &&
-      credit.textContent.includes("CC BY-SA 4.0")
+      credit.textContent.includes("CC BY-SA 4.0") &&
+      Boolean(
+        document.querySelector(
+          '[data-editorial-hero] .about-crossing-plate figcaption a[href="https://heruahmose.github.io/trai-portfolio/photography/story.html#viaduct"]'
+        )
+      )
     ),
     retainedTribute: Boolean(
       document.querySelector('img[alt="Horace King, master bridge builder"]')

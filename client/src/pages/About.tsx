@@ -173,6 +173,13 @@ export default function About() {
               >
                 Adam Chivers · CC BY-SA 4.0
               </a>
+              <a
+                href="https://heruahmose.github.io/trai-portfolio/photography/story.html#viaduct"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View 4K photo story ↗
+              </a>
             </figcaption>
           </figure>
           <div className="about-crossing-prelude">
