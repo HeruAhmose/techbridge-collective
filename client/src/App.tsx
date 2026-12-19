@@ -144,6 +144,13 @@ function App() {
   const handleIntroComplete = useCallback(() => {
     rememberIntroForSession();
     setIntroComplete(true);
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.requestAnimationFrame(() =>
+        document
+          .getElementById("techbridge-home-title")
+          ?.focus({ preventScroll: true })
+      );
+    }
   }, []);
 
   return (

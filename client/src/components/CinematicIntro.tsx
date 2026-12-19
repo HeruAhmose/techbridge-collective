@@ -60,7 +60,16 @@ export default function CinematicIntro({
     }>
   >([]);
   const completedRef = useRef(false);
-  const soundInitRef = useRef(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const skipButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (dismissed) return;
+    const frame = window.requestAnimationFrame(() =>
+      dialogRef.current?.focus()
+    );
+    return () => window.cancelAnimationFrame(frame);
+  }, [dismissed]);
 
   const completeIntro = useCallback(() => {
     if (completedRef.current) return;
@@ -168,12 +177,7 @@ export default function CinematicIntro({
 
   // Handle click, tap, Enter, or Space to advance one phase.
   const handleAdvance = useCallback(() => {
-    // Init sound on first interaction
-    if (!soundInitRef.current) {
-      tbSoundEngine.init();
-      soundInitRef.current = true;
-    }
-
+    // Existing cues play only after the dedicated sound control opts in.
     if (phase < 4) {
       const nextPhase = phase + 1;
       setPhase(nextPhase);
@@ -200,16 +204,12 @@ export default function CinematicIntro({
     }
   }, [completeIntro, phase]);
 
-  const skip = useCallback(() => {
-    tbSoundEngine.init();
-    completeIntro();
-  }, [completeIntro]);
-
   if (dismissed) return null;
 
   return (
     <AnimatePresence>
       <motion.div
+        ref={dialogRef}
         className="fixed inset-0 z-[2147483550] flex flex-col items-center justify-center overflow-hidden cursor-pointer select-none"
         style={{ background: "#07170f" }}
         initial={{ opacity: 1 }}
@@ -217,7 +217,29 @@ export default function CinematicIntro({
         transition={{ duration: 1 }}
         onClick={handleAdvance}
         onKeyDown={event => {
-          if (event.key === "Enter" || event.key === " ") {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            completeIntro();
+            return;
+          }
+          if (event.key === "Tab") {
+            const skipButton = skipButtonRef.current;
+            if (event.shiftKey && event.target === event.currentTarget) {
+              event.preventDefault();
+              skipButton?.focus();
+            } else if (!event.shiftKey && event.target === skipButton) {
+              event.preventDefault();
+              event.currentTarget.focus();
+            }
+            return;
+          }
+          if (
+            event.target === event.currentTarget &&
+            (event.key === "Enter" ||
+              event.key === " " ||
+              event.key === "ArrowRight")
+          ) {
             event.preventDefault();
             handleAdvance();
           }
@@ -572,6 +594,7 @@ export default function CinematicIntro({
 
         {/* Skip button */}
         <motion.button
+          ref={skipButtonRef}
           className="absolute top-6 right-6 px-4 py-2 rounded-lg text-xs font-mono transition-all hover:scale-105 z-20"
           style={{
             color: "rgba(253, 248, 240, 0.82)",
@@ -581,7 +604,7 @@ export default function CinematicIntro({
           }}
           onClick={e => {
             e.stopPropagation();
-            skip();
+            completeIntro();
           }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
