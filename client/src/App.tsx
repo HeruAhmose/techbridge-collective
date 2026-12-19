@@ -7,7 +7,14 @@
  * sound engine, scroll animations, SPAN content integration
  */
 import { Switch, Route, useLocation } from "wouter";
-import { lazy, Suspense, useState, useCallback, useEffect } from "react";
+import {
+  lazy,
+  Suspense,
+  useState,
+  useCallback,
+  useEffect,
+  useRef,
+} from "react";
 import Navigation from "./components/Navigation";
 import HKChatBubble from "./components/HKChatBubble";
 import BridgeProgressBar from "./components/BridgeProgressBar";
@@ -133,6 +140,7 @@ function LoadingScreen() {
 
 function App() {
   const [location] = useLocation();
+  const replayTrigger = useRef<HTMLButtonElement | null>(null);
   const [introComplete, setIntroComplete] = useState(
     () => location !== "/" || hasSeenIntroThisSession()
   );
@@ -144,11 +152,14 @@ function App() {
   const handleIntroComplete = useCallback(() => {
     rememberIntroForSession();
     setIntroComplete(true);
+    const trigger = replayTrigger.current;
+    replayTrigger.current = null;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       window.requestAnimationFrame(() =>
-        document
-          .getElementById("techbridge-home-title")
-          ?.focus({ preventScroll: true })
+        (trigger?.isConnected
+          ? trigger
+          : document.getElementById("techbridge-home-title")
+        )?.focus({ preventScroll: true })
       );
     }
   }, []);
@@ -179,12 +190,14 @@ function App() {
           <Switch>
             <Route path="/">
               <Home
-                onReplayIntro={() => {
+                onReplayIntro={trigger => {
                   if (
                     !window.matchMedia("(prefers-reduced-motion: reduce)")
                       .matches
-                  )
+                  ) {
+                    replayTrigger.current = trigger;
                     setIntroComplete(false);
+                  }
                 }}
               />
             </Route>
