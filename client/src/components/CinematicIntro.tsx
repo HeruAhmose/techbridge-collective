@@ -9,34 +9,28 @@ import { motion, AnimatePresence } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
 
 const PHASE_TEXT = [
-  {
-    title: "A bridge begins with a promise",
-    subtitle: "No one should have to cross the digital divide alone",
-    hint: "Building the crossing · click to advance",
-  },
+  { title: "", subtitle: "", hint: "Click anywhere to begin" },
   {
     title: "The Pillars Rise",
-    subtitle: "Trust and human guidance form the foundation",
-    hint: "Drawing the cables · click to advance",
+    subtitle: "Every bridge begins with a foundation",
+    hint: "Click to draw the cables",
   },
   {
     title: "The Cables Draw Taut",
-    subtitle: "Connecting people to systems built without them in mind",
-    hint: "Building the deck · click to advance",
+    subtitle: "Connecting what was once divided",
+    hint: "Click to build the deck",
   },
   {
-    title: "The Crossing Takes Shape",
-    subtitle: "Access becomes capability. Capability becomes opportunity.",
-    hint: "Opening the bridge · click to advance",
+    title: "The Deck Takes Shape",
+    subtitle: "Plank by plank, a path emerges",
+    hint: "Click to reveal the name",
   },
   {
     title: "TechBridge Collective",
     subtitle: "Building bridges of access, dignity, and opportunity",
-    hint: "Bridge complete · click to enter",
+    hint: "Click to enter",
   },
 ];
-
-const INTRO_BRIDGE_IMAGE = "/photography/viaduct-1920.webp";
 
 export default function CinematicIntro({
   onComplete,
@@ -249,31 +243,11 @@ export default function CinematicIntro({
         aria-label="TechBridge Collective opening bridge sequence"
         tabIndex={0}
       >
-        {/* Recovered bridge image keeps the first frame visually meaningful. */}
-        <motion.img
-          src={INTRO_BRIDGE_IMAGE}
-          srcSet="/photography/viaduct-960.webp 960w, /photography/viaduct-1920.webp 1920w, /photography/viaduct-3840.webp 3840w"
-          sizes="100vw"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
-          initial={{ opacity: 0.32, scale: 1.035 }}
-          animate={{ opacity: 0.5, scale: 1 }}
-          transition={{ duration: 3.8, ease: [0.22, 1, 0.36, 1] }}
-        />
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(7,23,15,0.58) 0%, rgba(7,23,15,0.28) 48%, rgba(7,23,15,0.82) 100%)",
-          }}
-        />
-
         {/* Particle canvas */}
         <canvas
           ref={canvasRef}
           className="absolute inset-0 pointer-events-none"
-          style={{ opacity: 0.14 }}
+          style={{ opacity: 0.7 }}
         />
 
         {/* Radial glow — grows with each phase */}
@@ -283,7 +257,7 @@ export default function CinematicIntro({
             background:
               "radial-gradient(ellipse at center 60%, rgba(201, 162, 39, 0.1) 0%, transparent 70%)",
           }}
-          animate={{ opacity: 0.38 + phase * 0.12 }}
+          animate={{ opacity: phase >= 1 ? 0.3 + phase * 0.15 : 0 }}
           transition={{ duration: 2 }}
         />
 
@@ -304,7 +278,7 @@ export default function CinematicIntro({
               height="60"
               fill="url(#waterGrad)"
               initial={{ opacity: 0 }}
-              animate={{ opacity: 0.4 }}
+              animate={{ opacity: phase >= 1 ? 0.4 : 0 }}
               transition={{ duration: 2 }}
             />
 
@@ -317,7 +291,7 @@ export default function CinematicIntro({
               rx="4"
               fill="#C9A227"
               initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
+              animate={{ scaleY: phase >= 1 ? 1 : 0 }}
               transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformOrigin: "135px 240px" }}
             />
@@ -331,7 +305,7 @@ export default function CinematicIntro({
               rx="4"
               fill="#C9A227"
               initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
+              animate={{ scaleY: phase >= 1 ? 1 : 0 }}
               transition={{
                 duration: 1.5,
                 delay: 0.4,
@@ -349,7 +323,7 @@ export default function CinematicIntro({
               rx="3"
               fill="#2D6A4F"
               initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : 15 }}
               transition={{ duration: 0.8, delay: 1.2 }}
             />
             <motion.rect
@@ -360,7 +334,7 @@ export default function CinematicIntro({
               rx="3"
               fill="#2D6A4F"
               initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
+              animate={{ opacity: phase >= 1 ? 1 : 0, y: phase >= 1 ? 0 : 15 }}
               transition={{ duration: 0.8, delay: 1.5 }}
             />
 
@@ -372,7 +346,7 @@ export default function CinematicIntro({
               fill="none"
               strokeLinecap="round"
               initial={{ pathLength: 0 }}
-              animate={{ pathLength: phase >= 1 ? 1 : 0 }}
+              animate={{ pathLength: phase >= 2 ? 1 : 0 }}
               transition={{ duration: 2, ease: [0.22, 1, 0.36, 1] }}
             />
             <motion.path
@@ -381,7 +355,7 @@ export default function CinematicIntro({
               strokeWidth="1.5"
               fill="none"
               initial={{ pathLength: 0 }}
-              animate={{ pathLength: phase >= 1 ? 1 : 0 }}
+              animate={{ pathLength: phase >= 2 ? 1 : 0 }}
               transition={{ duration: 2, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
             />
 
@@ -398,7 +372,7 @@ export default function CinematicIntro({
                   stroke="rgba(201, 162, 39, 0.5)"
                   strokeWidth="1"
                   initial={{ pathLength: 0 }}
-                  animate={{ pathLength: phase >= 1 ? 1 : 0 }}
+                  animate={{ pathLength: phase >= 2 ? 1 : 0 }}
                   transition={{ duration: 0.8, delay: 0.8 + i * 0.15 }}
                 />
               );
@@ -413,7 +387,7 @@ export default function CinematicIntro({
               rx="2"
               fill="#2D6A4F"
               initial={{ scaleX: 0 }}
-              animate={{ scaleX: phase >= 2 ? 1 : 0 }}
+              animate={{ scaleX: phase >= 3 ? 1 : 0 }}
               transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}
               style={{ transformOrigin: "135px 201px" }}
             />
@@ -429,7 +403,7 @@ export default function CinematicIntro({
                 rx="1"
                 fill="rgba(201, 162, 39, 0.3)"
                 initial={{ opacity: 0 }}
-                animate={{ opacity: phase >= 2 ? 1 : 0 }}
+                animate={{ opacity: phase >= 3 ? 1 : 0 }}
                 transition={{ duration: 0.3, delay: 0.5 + i * 0.06 }}
               />
             ))}
@@ -443,12 +417,12 @@ export default function CinematicIntro({
               stroke="rgba(201, 162, 39, 0.3)"
               strokeWidth="1.5"
               initial={{ pathLength: 0 }}
-              animate={{ pathLength: phase >= 2 ? 1 : 0 }}
+              animate={{ pathLength: phase >= 3 ? 1 : 0 }}
               transition={{ duration: 1.2, delay: 0.8 }}
             />
 
             {/* Walking figures on completed bridge */}
-            {phase >= 3 && (
+            {phase >= 4 && (
               <>
                 <motion.circle
                   cx="250"
@@ -516,9 +490,9 @@ export default function CinematicIntro({
           <motion.div
             className="text-center mt-8"
             key={`text-${phase}`}
-            initial={{ opacity: 0.72, y: 8 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
             {phase === 4 ? (
               <>
@@ -546,7 +520,7 @@ export default function CinematicIntro({
                 {PHASE_TEXT[phase].subtitle && (
                   <p
                     className="text-sm md:text-base mt-2 font-display italic"
-                    style={{ color: "rgba(253, 248, 240, 0.72)" }}
+                    style={{ color: "rgba(253, 248, 240, 0.5)" }}
                   >
                     {PHASE_TEXT[phase].subtitle}
                   </p>
@@ -562,7 +536,7 @@ export default function CinematicIntro({
           key={`hint-${phase}`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: phase === 0 ? 0.35 : 0.15, duration: 0.3 }}
+          transition={{ delay: phase === 0 ? 0.5 : 1.5, duration: 0.8 }}
         >
           <motion.p
             className="text-sm font-mono tracking-wider"
