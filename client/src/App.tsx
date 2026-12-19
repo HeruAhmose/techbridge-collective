@@ -6,6 +6,7 @@
  * Features: Cinematic intro, H.K. chat bubble, bridge progress bar,
  * sound engine, scroll animations, SPAN content integration
  */
+import { isFreshTechBridgePortalArrival } from "./lib/worldPortalArrival";
 import { Switch, Route, useLocation } from "wouter";
 import {
   lazy,
@@ -142,7 +143,11 @@ function App() {
   const [location] = useLocation();
   const replayTrigger = useRef<HTMLButtonElement | null>(null);
   const [introComplete, setIntroComplete] = useState(
-    () => location !== "/" || hasSeenIntroThisSession()
+    () =>
+      location !== "/" ||
+      (hasSeenIntroThisSession() &&
+        (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          !isFreshTechBridgePortalArrival()))
   );
 
   useEffect(() => {
