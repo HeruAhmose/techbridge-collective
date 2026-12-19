@@ -30,6 +30,30 @@
       protocolSearch.get("trai_v") === "5.2") &&
     protocolSearch.get("trai_to") === SELF;
   var arrivalStarted = performance.now();
+  var arrivalInterrupted = document.hidden;
+  var arrivalInputEvents = ["pointerdown", "keydown", "wheel", "touchstart"];
+  function observeArrivalInput(event) {
+    if (event.isTrusted) arrivalInterrupted = true;
+  }
+  function observeArrivalVisibility() {
+    if (document.hidden) arrivalInterrupted = true;
+  }
+  function releaseArrivalObservers() {
+    arrivalInputEvents.forEach(function (kind) {
+      window.removeEventListener(kind, observeArrivalInput, true);
+    });
+    document.removeEventListener("visibilitychange", observeArrivalVisibility);
+  }
+  if (pendingArrival) {
+    arrivalInputEvents.forEach(function (kind) {
+      window.addEventListener(kind, observeArrivalInput, {
+        capture: true,
+        passive: true,
+      });
+    });
+    document.addEventListener("visibilitychange", observeArrivalVisibility);
+    window.setTimeout(releaseArrivalObservers, 4300);
+  }
 
   var state = {
     manifest: null,
@@ -1961,7 +1985,7 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     alignWorldIndex();
 
     if (!isCurrent) {
-      detail.querySelector(".trai-v5-newtab").href = world.url;
+      bindPortalNewTab(detail.querySelector(".trai-v5-newtab"), world);
     }
   }
 
@@ -2253,6 +2277,19 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
     return url.href;
   }
 
+  function bindPortalNewTab(link, world) {
+    link.href = world.url;
+    function refreshHandoff(event) {
+      if (!event.isTrusted) return;
+      // Keep native linking, keyboard, modifiers, and noopener. There is no
+      // departure overlay or implied playback consent in the source tab.
+      link.href = protocolUrl(world);
+    }
+    ["click", "auxclick", "contextmenu"].forEach(function (kind) {
+      link.addEventListener(kind, refreshHandoff);
+    });
+  }
+
   async function transitionToWorld(world, source) {
     if (!world || !world.url || world.id === SELF || state.busy) return;
     state.busy = true;
@@ -2285,21 +2322,35 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
   }
 
   async function maybeArrival() {
+    releaseArrivalObservers();
+    if (!pendingArrival || !state.current || !state.current.url) return;
     var url = new URL(window.location.href);
-    var protocolVersion = url.searchParams.get("trai_v");
-    if (protocolVersion !== "5" && protocolVersion !== "5.2") {
+    var canonical = new URL(state.current.url);
+    var params = url.searchParams;
+    var keys = ["trai_v", "trai_from", "trai_to", "trai_tx"];
+    if (
+      url.origin !== canonical.origin ||
+      normalizedPath(url.pathname) !== normalizedPath(canonical.pathname) ||
+      !keys.every(function (key) {
+        return params.getAll(key).length === 1;
+      }) ||
+      params.get("trai_v") !== "5.2" ||
+      params.get("trai_to") !== SELF
+    )
       return;
-    }
-    if (url.searchParams.get("trai_to") !== SELF) return;
+    var fromId = params.get("trai_from");
+    var fromWorld = fromId && fromId !== SELF ? state.worlds.get(fromId) : null;
+    var transaction = params.get("trai_tx");
+    if (!fromWorld || !/^[a-z0-9]{1,20}$/.test(transaction)) return;
+    var age = Date.now() - Number.parseInt(transaction, 36);
+    if (!Number.isFinite(age) || age < -5000 || age > 60000) return;
 
-    var fromId = url.searchParams.get("trai_from");
-    var fromWorld = state.worlds.get(fromId) || null;
     cleanProtocolUrl(url);
-
     if (
       !canPlayPortalBeat() ||
-      !state.current ||
-      performance.now() - arrivalStarted > 1100
+      arrivalInterrupted ||
+      url.hash ||
+      performance.now() - arrivalStarted > 4200
     )
       return;
 
