@@ -177,7 +177,17 @@ function App() {
       <ErrorBoundary>
         <Suspense fallback={<LoadingScreen />}>
           <Switch>
-            <Route path="/" component={Home} />
+            <Route path="/">
+              <Home
+                onReplayIntro={() => {
+                  if (
+                    !window.matchMedia("(prefers-reduced-motion: reduce)")
+                      .matches
+                  )
+                    setIntroComplete(false);
+                }}
+              />
+            </Route>
             <Route path="/get-help" component={GetHelp} />
             <Route path="/host-a-hub" component={HostAHub} />
             <Route path="/impact" component={Impact} />

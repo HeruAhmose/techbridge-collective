@@ -526,7 +526,7 @@ const CORE_VALUES = [
 /* ============================================
    MAIN HOME COMPONENT
    ============================================ */
-export default function Home() {
+export default function Home({ onReplayIntro }: { onReplayIntro: () => void }) {
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -652,6 +652,13 @@ export default function Home() {
               You keep the keyboard. A Digital Navigator helps with the next
               step in the proposed pilot.
             </p>
+            <button
+              type="button"
+              onClick={onReplayIntro}
+              className="hidden motion-safe:inline-flex min-h-11 items-center underline underline-offset-4 text-sm text-[#f7d88a] focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              Replay bridge opening
+            </button>
           </motion.div>
 
           <motion.div
