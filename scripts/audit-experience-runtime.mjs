@@ -122,6 +122,12 @@ function readCrossing() {
   const imageRect = image.getBoundingClientRect();
   const captionRect = caption.getBoundingClientRect();
   const pilot = figure.closest("section")?.textContent ?? "";
+  const viaduct = document.querySelector(
+    "[data-editorial-hero] .about-crossing-plate img"
+  );
+  const credit = document.querySelector(
+    "[data-editorial-hero] .about-crossing-plate figcaption a"
+  );
   return {
     ready: true,
     path,
@@ -141,7 +147,20 @@ function readCrossing() {
       .techbridgeSound,
     captionVisible: captionRect.width > 0 && captionRect.height > 0,
     retainedPhotography: Boolean(
-      document.querySelector('[data-editorial-hero] img[data-photo="daybreak"]')
+      viaduct?.complete &&
+      viaduct.naturalWidth > 0 &&
+      /\/photography\/viaduct-(960|1920|3840)[.]webp$/.test(
+        new URL(viaduct.currentSrc).pathname
+      ) &&
+      getComputedStyle(viaduct).objectFit === "contain" &&
+      credit?.getAttribute("href") === "/photography/credits.html#viaduct" &&
+      credit.textContent.includes("Adam Chivers") &&
+      credit.textContent.includes("CC BY-SA 4.0") &&
+      Boolean(
+        document.querySelector(
+          '[data-editorial-hero] .about-crossing-plate figcaption a[href="https://heruahmose.github.io/trai-portfolio/photography/story.html#viaduct"]'
+        )
+      )
     ),
     retainedTribute: Boolean(
       document.querySelector('img[alt="Horace King, master bridge builder"]')
@@ -161,6 +180,18 @@ if (
     "73b0080e94aa88836a47ed5d8ca17cd070235182b72b276728d118ee88b56146"
 ) {
   throw new Error("built Crossing artwork identity mismatch");
+}
+
+for (const [width, expected] of [
+  [960, "6ca946045e00c936364eeed705d84209104049fb27427f846adbb6e0ef38860a"],
+  [3840, "e198a316817775109aa6a15f2680ebd66070e52481dc0e2a20faeaf20d4b174b"],
+]) {
+  const bytes = await fs.readFile(
+    `dist/public/photography/viaduct-${width}.webp`
+  );
+  if (createHash("sha256").update(bytes).digest("hex") !== expected) {
+    throw new Error(`built Viaduct photograph identity mismatch at ${width}px`);
+  }
 }
 
 const server = spawn(process.execPath, ["dist/index.js"], {
