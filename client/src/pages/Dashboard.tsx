@@ -2,6 +2,7 @@
  * TechBridge Collective — TechMinutes® Dashboard
  * Tech-Forward Dark Design System — Glassmorphism, Neon Glow, Circuit Patterns
  */
+import PagePrelude from "../components/PagePrelude";
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
@@ -241,6 +242,7 @@ export default function Dashboard() {
             <h1 className="font-display text-3xl md:text-4xl font-bold">
               Impact Command <span className="text-glow-teal">Center</span>
             </h1>
+            <PagePrelude chapter="dashboard" />
           </div>
           <div
             className="holo-badge flex items-center gap-2"

@@ -1,3 +1,4 @@
+import PagePrelude from "../components/PagePrelude";
 import { Photo } from "@/components/Photo";
 /**
  * TechBridge Collective — Get Help Page
@@ -349,6 +350,7 @@ export default function GetHelp() {
             <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-8 max-w-4xl">
               Where did you <em>get stuck?</em>
             </h1>
+            <PagePrelude chapter="help" />
             <p
               className="text-xl md:text-2xl leading-relaxed mb-6 max-w-2xl"
               style={{ color: "rgba(253, 248, 240, 0.75)" }}

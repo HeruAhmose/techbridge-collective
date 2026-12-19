@@ -1,3 +1,4 @@
+import PagePrelude from "../components/PagePrelude";
 import { Photo } from "@/components/Photo";
 /**
  * TechBridge Collective — Host a Hub Page
@@ -228,6 +229,7 @@ export default function HostAHub() {
             <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.05] mb-6 max-w-4xl">
               Host a <span className="text-glow-gold">TechBridge Hub</span>
             </h1>
+            <PagePrelude chapter="hub" />
             <p
               className="text-lg md:text-xl max-w-2xl mb-8"
               style={{ color: "rgba(253, 248, 240, 0.75)" }}

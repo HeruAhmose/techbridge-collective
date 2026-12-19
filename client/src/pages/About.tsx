@@ -1,3 +1,4 @@
+import PagePrelude from "../components/PagePrelude";
 import { Photo } from "@/components/Photo";
 /**
  * TechBridge Collective — About Page
@@ -155,6 +156,7 @@ export default function About() {
               The human bridge to{" "}
               <span className="text-glow-gold">digital access.</span>
             </h1>
+            <PagePrelude chapter="about" />
           </motion.div>
         </div>
       </section>
