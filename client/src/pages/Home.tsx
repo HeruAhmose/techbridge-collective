@@ -526,7 +526,11 @@ const CORE_VALUES = [
 /* ============================================
    MAIN HOME COMPONENT
    ============================================ */
-export default function Home({ onReplayIntro }: { onReplayIntro: () => void }) {
+export default function Home({
+  onReplayIntro,
+}: {
+  onReplayIntro: (trigger: HTMLButtonElement) => void;
+}) {
   const heroRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -654,7 +658,10 @@ export default function Home({ onReplayIntro }: { onReplayIntro: () => void }) {
             </p>
             <button
               type="button"
-              onClick={onReplayIntro}
+              onClick={event => {
+                event.stopPropagation();
+                onReplayIntro(event.currentTarget);
+              }}
               className="hidden motion-safe:inline-flex min-h-11 items-center underline underline-offset-4 text-sm text-[#f7d88a] focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               Replay bridge opening
