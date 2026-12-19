@@ -636,6 +636,8 @@ export default function Home() {
               TechBridge Collective
             </div>
             <h1
+              id="techbridge-home-title"
+              tabIndex={-1}
               className="font-display text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.1] max-w-4xl"
               style={{ color: "var(--tb-cream)" }}
             >
