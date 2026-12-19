@@ -1,5 +1,5 @@
 import PagePrelude from "../components/PagePrelude";
-import { Photo } from "@/components/Photo";
+import "./about-crossing.css";
 /**
  * TechBridge Collective — About Page
  * Tech-Forward Dark Design System — Glassmorphism, Neon Glow, Circuit Patterns
@@ -131,33 +131,53 @@ export default function About() {
 
   return (
     <div style={{ background: "var(--tb-forest)", color: "var(--tb-cream)" }}>
-      {/* HERO */}
       <section
         data-editorial-hero
-        className="overture relative min-h-[75vh] flex items-center overflow-hidden"
+        className="about-crossing-hero"
+        aria-labelledby="techbridge-about-title"
       >
-        <div className="absolute inset-0">
-          <Photo name="daybreak" mode="backdrop" />
-        </div>
-
-        <div className="lead-text container relative z-10 pt-32 pb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <div
-              className="holo-badge inline-block mb-6"
-              style={{ color: "#00D4AA" }}
-            >
-              Our Story
-            </div>
-            <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-6 max-w-4xl">
-              The human bridge to{" "}
-              <span className="text-glow-gold">digital access.</span>
+        <div className="about-crossing-layout">
+          <div className="about-crossing-copy">
+            <p className="about-crossing-kicker">Our Story</p>
+            <h1 id="techbridge-about-title" className="font-display font-bold">
+              The human bridge to <span>digital access.</span>
             </h1>
+          </div>
+          <figure className="about-crossing-plate">
+            <img
+              src={import.meta.env.BASE_URL + "photography/viaduct-960.webp"}
+              srcSet={[960, 1920, 3840]
+                .map(
+                  width =>
+                    import.meta.env.BASE_URL +
+                    "photography/viaduct-" +
+                    width +
+                    ".webp " +
+                    width +
+                    "w"
+                )
+                .join(", ")}
+              sizes="(min-width: 901px) 58vw, 92vw"
+              width={3840}
+              height={2160}
+              fetchPriority="high"
+              decoding="async"
+              alt="Linn Cove Viaduct curves along a wooded mountainside in North Carolina."
+            />
+            <figcaption>
+              <span>Linn Cove Viaduct · North Carolina</span>
+              <a
+                href={
+                  import.meta.env.BASE_URL + "photography/credits.html#viaduct"
+                }
+              >
+                Adam Chivers · CC BY-SA 4.0
+              </a>
+            </figcaption>
+          </figure>
+          <div className="about-crossing-prelude">
             <PagePrelude chapter="about" />
-          </motion.div>
+          </div>
         </div>
       </section>
       <nav className="thread" aria-label="Choose your path">
