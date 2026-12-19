@@ -7,6 +7,7 @@ import { useId } from "react";
 interface BridgeSVGProps {
   progress: number;
   className?: string;
+  showLabels?: boolean;
 }
 
 const FLOW_LABELS = [
@@ -20,6 +21,7 @@ const FLOW_LABELS = [
 export default function BridgeSVG({
   progress,
   className = "",
+  showLabels = true,
 }: BridgeSVGProps) {
   const uid = useId().replace(/:/g, "");
   const ids = {
@@ -37,10 +39,17 @@ export default function BridgeSVG({
   const cables = Math.max(0, Math.min(1, (p - 0.4) * 3));
   const network = Math.max(0, Math.min(1, (p - 0.55) * 3));
   const flow = Math.max(0, Math.min(1, (p - 0.7) * 3.4));
+  const archControlY = 96 + (1 - arch) * 72;
+  // A quadratic with the midpoint control abscissa has linear x(t).
+  const archYAt = (x: number) => {
+    const t = (x - 176) / 848;
+    return 272 + 2 * (archControlY - 272) * t * (1 - t);
+  };
 
   return (
     <svg
       viewBox="0 0 1200 360"
+      data-bridge-drawing=""
       className={`w-full ${className}`}
       role="img"
       aria-labelledby={`${uid}-title ${uid}-desc`}
@@ -126,18 +135,20 @@ export default function BridgeSVG({
       </g>
 
       <path
-        d={`M176 272 Q600 ${96 + (1 - arch) * 72} 1024 272`}
+        data-bridge-arch=""
+        d={`M176 272 Q600 ${archControlY} 1024 272`}
+        pathLength="1"
         fill="none"
-        stroke={`url(#${ids.forest})`}
+        stroke="#75af93"
         strokeWidth="10"
         strokeLinecap="round"
         opacity={arch}
-        style={{ strokeDasharray: 1200, strokeDashoffset: 1200 * (1 - arch) }}
+        style={{ strokeDasharray: 1, strokeDashoffset: 1 - arch }}
       />
       <path
         d={`M200 286 Q600 ${142 + (1 - arch) * 46} 1000 286`}
         fill="none"
-        stroke="#52A37E"
+        stroke="#83AC8E"
         strokeWidth="3"
         strokeLinecap="round"
         opacity={arch * 0.58}
@@ -166,8 +177,7 @@ export default function BridgeSVG({
 
       <g opacity={cables}>
         {[264, 348, 432, 516, 600, 684, 768, 852, 936].map((x, i) => {
-          const archY =
-            272 - Math.sin(((x - 176) / 848) * Math.PI) * 124 * arch;
+          const archY = archYAt(x);
           const individual = Math.max(
             0,
             Math.min(1, (cables - i * 0.045) * 2.4)
@@ -175,6 +185,7 @@ export default function BridgeSVG({
           return (
             <g key={x} opacity={individual}>
               <line
+                data-bridge-hanger=""
                 x1={x}
                 y1="263"
                 x2={x}
@@ -204,18 +215,20 @@ export default function BridgeSVG({
                 strokeWidth="1.5"
               />
               <circle cx={x} cy="244" r="3" fill="#E8C84A" />
-              <text
-                x={x}
-                y="318"
-                textAnchor="middle"
-                fill="#5D7569"
-                fontSize="9"
-                fontWeight="700"
-                letterSpacing="1.7"
-                fontFamily="var(--font-mono, ui-monospace)"
-              >
-                {label}
-              </text>
+              {showLabels && (
+                <text
+                  x={x}
+                  y="318"
+                  textAnchor="middle"
+                  fill="#5D7569"
+                  fontSize="9"
+                  fontWeight="700"
+                  letterSpacing="1.7"
+                  fontFamily="var(--font-mono, ui-monospace)"
+                >
+                  {label}
+                </text>
+              )}
             </g>
           );
         })}
@@ -229,91 +242,87 @@ export default function BridgeSVG({
           strokeWidth="3"
           filter={`url(#${ids.warmGlow})`}
         />
-        {[0, 1, 2, 3].map(i => (
-          <circle key={i} r="5" fill="#F5DD7C" filter={`url(#${ids.warmGlow})`}>
-            <animateMotion
-              dur={`${5.2 + i * 0.55}s`}
-              begin={`${i * -1.15}s`}
-              repeatCount="indefinite"
-              path="M190 257 C360 230 470 292 600 253 C730 214 846 283 1010 252"
-            />
-          </circle>
-        ))}
       </g>
 
-      <g opacity={foundation}>
-        <text
-          x="90"
-          y="215"
-          textAnchor="middle"
-          fill="#224E3B"
-          fontSize="10"
-          fontWeight="700"
-          letterSpacing="1.4"
-          fontFamily="var(--font-mono, ui-monospace)"
-        >
-          COMMUNITY NEED
-        </text>
-        <text
-          x="90"
-          y="231"
-          textAnchor="middle"
-          fill="#60796C"
-          fontSize="9"
-          fontFamily="var(--font-display)"
-        >
-          devices · access · confidence
-        </text>
-      </g>
-      <g opacity={flow}>
-        <text
-          x="1110"
-          y="215"
-          textAnchor="middle"
-          fill="#B89320"
-          fontSize="10"
-          fontWeight="700"
-          letterSpacing="1.4"
-          fontFamily="var(--font-mono, ui-monospace)"
-        >
-          PRACTICAL CAPABILITY
-        </text>
-        <text
-          x="1110"
-          y="231"
-          textAnchor="middle"
-          fill="#8A7332"
-          fontSize="9"
-          fontFamily="var(--font-display)"
-        >
-          agency · work · services
-        </text>
-      </g>
+      {showLabels && (
+        <g opacity={foundation}>
+          <text
+            x="90"
+            y="215"
+            textAnchor="middle"
+            fill="#224E3B"
+            fontSize="10"
+            fontWeight="700"
+            letterSpacing="1.4"
+            fontFamily="var(--font-mono, ui-monospace)"
+          >
+            COMMUNITY NEED
+          </text>
+          <text
+            x="90"
+            y="231"
+            textAnchor="middle"
+            fill="#60796C"
+            fontSize="9"
+            fontFamily="var(--font-display)"
+          >
+            devices · access · confidence
+          </text>
+        </g>
+      )}
+      {showLabels && (
+        <g opacity={flow}>
+          <text
+            x="1110"
+            y="215"
+            textAnchor="middle"
+            fill="#B89320"
+            fontSize="10"
+            fontWeight="700"
+            letterSpacing="1.4"
+            fontFamily="var(--font-mono, ui-monospace)"
+          >
+            PRACTICAL CAPABILITY
+          </text>
+          <text
+            x="1110"
+            y="231"
+            textAnchor="middle"
+            fill="#8A7332"
+            fontSize="9"
+            fontFamily="var(--font-display)"
+          >
+            agency · work · services
+          </text>
+        </g>
+      )}
 
-      <g opacity={flow * 0.8}>
-        <text
-          x="600"
-          y="66"
-          textAnchor="middle"
-          fill="#183E2E"
-          fontSize="10"
-          fontWeight="800"
-          letterSpacing="2.5"
-          fontFamily="var(--font-mono, ui-monospace)"
-        >
-          DIGITAL EQUITY AS INFRASTRUCTURE
-        </text>
-        <text
-          x="600"
-          y="86"
-          textAnchor="middle"
-          fill="#6F735D"
-          fontSize="10"
-          fontFamily="var(--font-display)"
-        >
-          Human support is the span. Measurable outcomes are the load path.
-        </text>
-      </g>
+      {showLabels && (
+        <g opacity={flow * 0.8}>
+          <text
+            x="600"
+            y="66"
+            textAnchor="middle"
+            fill="#183E2E"
+            fontSize="10"
+            fontWeight="800"
+            letterSpacing="2.5"
+            fontFamily="var(--font-mono, ui-monospace)"
+          >
+            DIGITAL EQUITY AS INFRASTRUCTURE
+          </text>
+          <text
+            x="600"
+            y="86"
+            textAnchor="middle"
+            fill="#6F735D"
+            fontSize="10"
+            fontFamily="var(--font-display)"
+          >
+            Human support is the span. Measurable outcomes are the load path.
+          </text>
+        </g>
+      )}
     </svg>
   );
 }

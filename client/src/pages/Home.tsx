@@ -17,6 +17,7 @@ import {
   motion,
   useScroll,
   useTransform,
+  useReducedMotion,
   AnimatePresence,
 } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
@@ -549,13 +550,16 @@ export default function Home({
   // BridgeProgressBar, adapted to a single section's viewport travel).
   const bridgeSectionRef = useRef<HTMLDivElement>(null);
   const [bridgeProgress, setBridgeProgress] = useState(0);
+  const bridgeReducedMotion = useReducedMotion();
   useEffect(() => {
+    if (bridgeReducedMotion) return;
     const onScroll = () => {
       const el = bridgeSectionRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
-      const total = rect.height + vh;
+      // Finish the staged drawing while it is still in the viewing window.
+      const total = Math.max(1, vh * 0.69);
       const traveled = vh - rect.top;
       const pct = total > 0 ? Math.max(0, Math.min(1, traveled / total)) : 0;
       setBridgeProgress(pct);
@@ -567,7 +571,7 @@ export default function Home({
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
+  }, [bridgeReducedMotion]);
 
   const initSound = useCallback(() => {
     tbSoundEngine.init();
@@ -849,18 +853,64 @@ export default function Home({
         </div>
       </section>
 
-      {/* ============================================
-          BRIDGE BUILDING — Scroll-linked SVG illustration
-          ============================================ */}
+      {/* BRIDGE BUILDING — Scroll-linked vector, with a still for reduced motion. */}
       <section
+        id="digital-bridge-study"
         ref={bridgeSectionRef}
-        className="py-16 md:py-20 relative overflow-hidden"
+        aria-labelledby="digital-bridge-heading"
+        className="py-16 md:py-20 relative overflow-hidden scroll-mt-24"
         style={{ background: "var(--tb-forest)" }}
       >
         <div className="container relative z-10">
-          <div className="max-w-4xl mx-auto">
-            <BridgeSVG progress={bridgeProgress} />
-          </div>
+          <figure
+            className="m-0 mx-auto max-w-6xl px-4 py-6 md:px-9 md:py-9"
+            style={{
+              background: "linear-gradient(150deg,#102b21,#091c16 65%)",
+              border: "1px solid #7fa890",
+            }}
+          >
+            <figcaption>
+              <p className="font-mono text-xs uppercase tracking-[.18em] text-[#e9c86c]">
+                TechBridge / Crossing study
+              </p>
+              <h2
+                id="digital-bridge-heading"
+                className="mt-2 font-display text-3xl text-[#fff6e4] md:text-5xl"
+              >
+                Build the digital bridge.
+              </h2>
+            </figcaption>
+            <div className="mt-4" data-bridge-geometry>
+              <BridgeSVG
+                progress={bridgeReducedMotion ? 1 : bridgeProgress}
+                showLabels={false}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-6 border-t border-[#7fa890]/60 pt-4 text-[#f1eee0]">
+              <p>
+                <strong className="block text-sm">Community need</strong>
+                <span className="text-sm text-[#d2dfd6]">
+                  Devices · access · confidence
+                </span>
+              </p>
+              <p className="text-right">
+                <strong className="block text-sm">Practical capability</strong>
+                <span className="text-sm text-[#d2dfd6]">
+                  Agency · work · services
+                </span>
+              </p>
+            </div>
+            <ol
+              aria-label="Elements of the crossing"
+              className="mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-wide text-[#e9c86c]"
+            >
+              {["Access", "Navigation", "Skills", "Trust", "Opportunity"].map(
+                label => (
+                  <li key={label}>{label}</li>
+                )
+              )}
+            </ol>
+          </figure>
         </div>
       </section>
 
