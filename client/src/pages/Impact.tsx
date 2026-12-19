@@ -1,3 +1,4 @@
+import PagePrelude from "../components/PagePrelude";
 import { Photo } from "@/components/Photo";
 /**
  * TechBridge Collective — TechMinutes® Impact Page
@@ -251,6 +252,7 @@ export default function Impact() {
               <br />
               every connection <span className="text-glow-teal">counted</span>
             </h1>
+            <PagePrelude chapter="impact" />
             <p
               className="text-lg md:text-xl max-w-2xl"
               style={{ color: "rgba(253, 248, 240, 0.75)" }}
