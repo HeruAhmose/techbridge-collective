@@ -24,6 +24,32 @@ describe("triageHKRequest", () => {
     expect(result.response.toLowerCase()).toContain("stop contact");
   });
 
+  it.each([
+    ["I need help with a hackathon job application", "employment"],
+    ["The washing machine is loud", "unknown"],
+    ["I need to upload PDF documents to an application form", "documents"],
+    ["I need help with a résumé for a workshop", "employment"],
+  ] as const)("does not match smaller strings in %s", (input, category) => {
+    const result = triageHKRequest(input);
+    expect(result.category).toBe(category);
+    expect(result.priority).toBe("normal");
+  });
+
+  it.each([
+    ["My laptop cannot connect to Wi‑Fi", "connectivity", "normal"],
+    ["A scammer is asking for gift cards", "security", "high"],
+    ["My account was HACKED!", "security", "high"],
+    ["Someone called; I shared the code.", "security", "urgent"],
+    ["I gave them my password", "security", "urgent"],
+  ] as const)(
+    "keeps the intended category and priority for %s",
+    (input, category, priority) => {
+      const result = triageHKRequest(input);
+      expect(result.category).toBe(category);
+      expect(result.priority).toBe(priority);
+    }
+  );
+
   it("routes email recovery to account access", () => {
     const result = triageHKRequest(
       "I forgot my Gmail password and cannot sign in"
