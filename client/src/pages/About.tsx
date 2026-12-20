@@ -124,7 +124,13 @@ export default function About() {
   useEffect(() => {
     if (window.location.hash !== "#crossing-title") return;
     const frame = window.requestAnimationFrame(() => {
-      crossingTitle.current?.scrollIntoView({ behavior: "instant" });
+      const title = crossingTitle.current;
+      if (!title) return;
+      // The fragment arrived before this client-rendered heading existed.
+      if (document.activeElement === document.body) {
+        title.focus({ preventScroll: true });
+      }
+      title.scrollIntoView({ behavior: "instant" });
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
@@ -270,6 +276,7 @@ export default function About() {
             <h2
               id="crossing-title"
               ref={crossingTitle}
+              tabIndex={-1}
               className="mb-4 font-display text-3xl font-bold md:text-4xl"
             >
               The Crossing
