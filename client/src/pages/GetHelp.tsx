@@ -81,7 +81,7 @@ const PILLARS = [
     image: "studio/bridge",
     body: "You want to attach a résumé. A Digital Navigator sits beside you while you find the file, check its name and attach it yourself.",
     href: "#get-help-form",
-    action: "Find the help request form",
+    action: "Find digital help available now",
   },
   {
     title: "Between visits",
@@ -311,16 +311,7 @@ function CircuitBg({ opacity = 0.05 }: { opacity?: number }) {
 
 export default function GetHelp() {
   const [visit, setVisit] = useState(0);
-  const [formData, setFormData] = useState({ name: "", need: "", contact: "" });
-  const [formSubmitted, setFormSubmitted] = useState(false);
   const [expandedStory, setExpandedStory] = useState<number | null>(null);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (formSubmitted) return; // guard against duplicate handling on rapid re-submit
-    setFormSubmitted(true);
-    tbSoundEngine.play("form_submit");
-  };
 
   return (
     <div style={{ background: "var(--tb-forest)", color: "var(--tb-cream)" }}>
@@ -356,8 +347,8 @@ export default function GetHelp() {
               style={{ color: "rgba(253, 248, 240, 0.75)" }}
             >
               TechBridge proposes its first pilot in Concord, serving Cabarrus
-              County. No TechBridge hub is open; this page does not submit a
-              live help request.
+              County. TechBridge has no open hub or online intake yet. For help
+              now, use one of the independent resources below.
             </p>
             <p
               className="text-sm italic font-mono"
@@ -379,7 +370,7 @@ export default function GetHelp() {
               className="tb-btn tb-btn-primary !text-base !px-8 !py-4"
               onClick={() => tbSoundEngine.play("nav_click")}
             >
-              Get Help Now
+              Find Digital Help Now
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M5 12h14m-7-7l7 7-7 7"
@@ -1192,214 +1183,68 @@ export default function GetHelp() {
         </div>
       </section>
 
-      {/* ============================================
-          GET HELP FORM
-          ============================================ */}
+      {/* Keep this anchor for links shared before the intake form was removed. */}
       <section
         id="get-help-form"
-        className="py-24 md:py-36 relative overflow-hidden"
+        aria-labelledby="help-now-title"
+        className="py-24 md:py-36 relative overflow-hidden scroll-mt-24"
         style={{ background: "var(--tb-forest-mid)" }}
       >
         <CircuitBg opacity={0.03} />
         <div className="container relative z-10">
           <Reveal>
             <div className="max-w-2xl mx-auto">
-              <div className="text-center mb-12">
-                <div
-                  className="holo-badge inline-block mb-6"
-                  style={{ color: "#E8B931" }}
+              <div className="text-center mb-10">
+                <p className="text-sm font-mono tracking-widest uppercase mb-4 text-glow-gold">
+                  Support available now
+                </p>
+                <h2
+                  id="help-now-title"
+                  className="font-display text-3xl md:text-5xl font-bold mb-4"
                 >
-                  You've crossed the bridge
-                </div>
-                <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
-                  Let's See If This Is a{" "}
-                  <span className="text-glow-gold">Fit</span>
+                  Find Digital Help
                 </h2>
-                <p
-                  className="text-base"
-                  style={{ color: "rgba(253, 248, 240, 0.55)" }}
-                >
-                  One 15-minute call. We bring the staffing, the system, and the
-                  reporting. You bring the space.
+                <p className="text-base leading-relaxed">
+                  TechBridge is planning its first hub in Concord. We are not
+                  accepting requests for help yet. This page does not collect or
+                  send a request.
                 </p>
               </div>
-
-              <AnimatePresence mode="wait">
-                {!formSubmitted ? (
-                  <motion.form
-                    key="form"
-                    onSubmit={handleSubmit}
-                    className="glass-card p-8 md:p-10"
-                    initial={{ opacity: 1 }}
-                    exit={{ opacity: 0, y: -20 }}
+              <ul className="grid gap-4">
+                <li className="glass-card p-6 md:p-8">
+                  <h3 className="font-display text-xl font-bold mb-2">
+                    Center for Digital Equity
+                  </h3>
+                  <p className="mb-4 leading-relaxed">
+                    Their Digital Navigators help people use devices and get
+                    everyday tasks done online. See current ways to get help.
+                  </p>
+                  <a
+                    className="tb-btn tb-btn-primary whitespace-normal text-left"
+                    href="https://thecenterfordigitalequity.org/get-help/"
                   >
-                    <div className="flex flex-col gap-6">
-                      <div>
-                        <label
-                          htmlFor="get-help-name"
-                          className="block text-sm font-semibold mb-2"
-                          style={{ color: "var(--tb-cream)" }}
-                        >
-                          Your Name
-                        </label>
-                        <input
-                          id="get-help-name"
-                          type="text"
-                          required
-                          value={formData.name}
-                          onChange={e =>
-                            setFormData({ ...formData, name: e.target.value })
-                          }
-                          className="w-full px-4 py-3 rounded-xl text-base outline-none transition-all duration-300"
-                          style={{
-                            background: "rgba(253, 248, 240, 0.05)",
-                            border: "2px solid rgba(232, 185, 49, 0.15)",
-                            color: "var(--tb-cream)",
-                          }}
-                          onFocus={e => {
-                            e.target.style.borderColor =
-                              "rgba(232, 185, 49, 0.5)";
-                            e.target.style.boxShadow =
-                              "0 0 15px rgba(232, 185, 49, 0.1)";
-                            tbSoundEngine.play("form_focus");
-                          }}
-                          onBlur={e => {
-                            e.target.style.borderColor =
-                              "rgba(232, 185, 49, 0.15)";
-                            e.target.style.boxShadow = "none";
-                          }}
-                          placeholder="Maria, James, Dorothy..."
-                        />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="get-help-need"
-                          className="block text-sm font-semibold mb-2"
-                          style={{ color: "var(--tb-cream)" }}
-                        >
-                          What Do You Need Help With?
-                        </label>
-                        <textarea
-                          id="get-help-need"
-                          required
-                          value={formData.need}
-                          onChange={e =>
-                            setFormData({ ...formData, need: e.target.value })
-                          }
-                          rows={4}
-                          className="w-full px-4 py-3 rounded-xl text-base outline-none transition-all duration-300 resize-none"
-                          style={{
-                            background: "rgba(253, 248, 240, 0.05)",
-                            border: "2px solid rgba(232, 185, 49, 0.15)",
-                            color: "var(--tb-cream)",
-                          }}
-                          onFocus={e => {
-                            e.target.style.borderColor =
-                              "rgba(232, 185, 49, 0.5)";
-                            e.target.style.boxShadow =
-                              "0 0 15px rgba(232, 185, 49, 0.1)";
-                            tbSoundEngine.play("form_focus");
-                          }}
-                          onBlur={e => {
-                            e.target.style.borderColor =
-                              "rgba(232, 185, 49, 0.15)";
-                            e.target.style.boxShadow = "none";
-                          }}
-                          placeholder="School portal, job application, telehealth, housing documents..."
-                        />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="get-help-contact"
-                          className="block text-sm font-semibold mb-2"
-                          style={{ color: "var(--tb-cream)" }}
-                        >
-                          Best Way to Reach You
-                        </label>
-                        <input
-                          id="get-help-contact"
-                          type="text"
-                          required
-                          value={formData.contact}
-                          onChange={e =>
-                            setFormData({
-                              ...formData,
-                              contact: e.target.value,
-                            })
-                          }
-                          className="w-full px-4 py-3 rounded-xl text-base outline-none transition-all duration-300"
-                          style={{
-                            background: "rgba(253, 248, 240, 0.05)",
-                            border: "2px solid rgba(232, 185, 49, 0.15)",
-                            color: "var(--tb-cream)",
-                          }}
-                          onFocus={e => {
-                            e.target.style.borderColor =
-                              "rgba(232, 185, 49, 0.5)";
-                            e.target.style.boxShadow =
-                              "0 0 15px rgba(232, 185, 49, 0.1)";
-                            tbSoundEngine.play("form_focus");
-                          }}
-                          onBlur={e => {
-                            e.target.style.borderColor =
-                              "rgba(232, 185, 49, 0.15)";
-                            e.target.style.boxShadow = "none";
-                          }}
-                          placeholder="Phone number or email"
-                        />
-                      </div>
-                      <motion.button
-                        type="submit"
-                        className="w-full tb-btn tb-btn-primary !py-4 !text-lg justify-center"
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                      >
-                        Request Help — It's Free
-                      </motion.button>
-                      <p
-                        className="text-xs text-center"
-                        style={{ color: "rgba(253, 248, 240, 0.35)" }}
-                      >
-                        No cost. No sign-up. No data collected beyond what you
-                        share here.
-                      </p>
-                    </div>
-                  </motion.form>
-                ) : (
-                  <motion.div
-                    key="success"
-                    role="status"
-                    aria-live="polite"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="glass-card p-10 text-center"
-                    style={{ borderColor: "rgba(0, 212, 170, 0.3)" }}
+                    Visit the Center for Digital Equity help page
+                  </a>
+                </li>
+                <li className="glass-card p-6 md:p-8">
+                  <h3 className="font-display text-xl font-bold mb-2">
+                    Cabarrus County Library · Concord Branch
+                  </h3>
+                  <p className="mb-4 leading-relaxed">
+                    Contact the branch to ask about current computer access and
+                    technology assistance.
+                  </p>
+                  <a
+                    className="tb-btn tb-btn-primary whitespace-normal text-left"
+                    href="https://www.cabarruscounty.us/Locations/Library-Concord-Branch"
                   >
-                    <div className="text-5xl mb-4">{"🌉"}</div>
-                    <h3 className="font-display text-2xl font-bold mb-3 text-glow-gold">
-                      Request Saved — Here's the Honest Part
-                    </h3>
-                    <p
-                      className="text-base mb-6"
-                      style={{ color: "rgba(253, 248, 240, 0.7)" }}
-                    >
-                      Thank you, {formData.name}. This form isn't wired to a
-                      live intake system yet — no hub is staffed in your area
-                      today, so nobody has received this request. That's the gap
-                      this page is honest about: the forms are online, the
-                      person who walks you through it isn't here yet. In the
-                      meantime, H.K. is available 24/7 if you need immediate
-                      guidance.
-                    </p>
-                    <a
-                      href="https://techbridge-collective.org"
-                      className="tb-btn tb-btn-primary !px-8 !py-3"
-                    >
-                      Visit TechBridge Collective
-                    </a>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+                    View Concord Branch hours and contact information
+                  </a>
+                </li>
+              </ul>
+              <p className="text-sm mt-6">
+                These are independent services, not TechBridge programs.
+              </p>
             </div>
           </Reveal>
         </div>
