@@ -37,10 +37,16 @@ const RULES: Rule[] = [
       "phish",
       "phishing",
       "scam",
+      "scams",
+      "scammed",
+      "scammer",
+      "scammers",
       "hacked",
       "hack",
+      "hacking",
       "malware",
       "virus",
+      "viruses",
       "ransomware",
       "remote access",
       "anydesk",
@@ -48,10 +54,13 @@ const RULES: Rule[] = [
       "stolen",
       "fraud",
       "2fa code",
+      "2fa codes",
       "verification code",
+      "verification codes",
       "someone called",
       "someone texted",
       "gift card",
+      "gift cards",
     ],
   },
   {
@@ -63,6 +72,7 @@ const RULES: Rule[] = [
       "yahoo",
       "outlook",
       "password",
+      "passwords",
       "reset",
       "forgot",
       "locked out",
@@ -115,10 +125,12 @@ const RULES: Rule[] = [
     label: "Documents or online forms",
     keywords: [
       "document",
+      "documents",
       "upload",
       "scan",
       "pdf",
       "form",
+      "forms",
       "benefits",
       "housing",
       "application form",
@@ -174,13 +186,28 @@ const SECURITY_DISCLOSURE_PATTERNS = [
   "shared my ssn",
 ];
 
+function normalizeWords(value: string): string {
+  return (
+    value
+      .normalize("NFKC")
+      .toLowerCase()
+      .match(/[\p{L}\p{N}\p{M}]+/gu) ?? []
+  ).join(" ");
+}
+
+function matchesPhrase(words: string, phrase: string): boolean {
+  // Space padding requires complete, consecutive words. Punctuation such as
+  // a curly dash in "Wi‑Fi" may separate words, but substrings do not match.
+  return ` ${words} `.includes(` ${normalizeWords(phrase)} `);
+}
+
 function includesAny(text: string, values: string[]): boolean {
-  return values.some(value => text.includes(value));
+  return values.some(value => matchesPhrase(text, value));
 }
 
 function scoreRule(text: string, rule: Rule): number {
   return rule.keywords.reduce(
-    (score, keyword) => score + (text.includes(keyword) ? 1 : 0),
+    (score, keyword) => score + (matchesPhrase(text, keyword) ? 1 : 0),
     0
   );
 }
@@ -247,7 +274,7 @@ function buildCategoryResponse(category: HKTriageCategory): string {
 }
 
 export function triageHKRequest(input: string): HKTriageResult {
-  const normalized = input.trim().toLowerCase();
+  const normalized = normalizeWords(input);
 
   if (!normalized) {
     return {
