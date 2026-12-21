@@ -178,7 +178,7 @@ const TIMELINE = [
   {
     week: "Week 1",
     title: "Pilot Call",
-    desc: "15-minute discovery call. We learn about your space, community, and goals.",
+    desc: "Discovery call. We learn about your space, community, and goals.",
   },
   {
     week: "Week 2-3",
@@ -244,7 +244,7 @@ export default function HostAHub() {
               className="tb-btn tb-btn-primary !text-base !px-8 !py-4"
               onClick={() => tbSoundEngine.play("nav_click")}
             >
-              Book a 15-Min Pilot Call
+              Book a Pilot Call
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M5 12h14m-7-7l7 7-7 7"
