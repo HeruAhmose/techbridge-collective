@@ -428,9 +428,9 @@ const STORIES = [
     domain: "Education",
     time: "18 min",
     issue:
-      "School portal password reset, bookmark setup, physical backup card created.",
+      "School portal password reset, bookmark, and a non-secret recovery checklist.",
     fullStory:
-      "Maria came in unable to check her child's grades. The Navigator walked her through resetting her school portal password, bookmarked the site on her phone, and created a physical backup card with her login info. She left confident she could do it herself next time.",
+      "Maria cannot check her child's grades. The Navigator coaches her through the official password reset and helps her bookmark the portal. Maria types her own new password privately; she keeps a card with recovery steps and the school's contact details, never a password. She demonstrates that she can sign in again herself.",
     outcome: "Resolved",
     emoji: "📚",
   },
@@ -441,7 +441,7 @@ const STORIES = [
     issue:
       "VA job application: account creation, draft-save strategy, DD-214 upload.",
     fullStory:
-      "James, a veteran, needed help applying for a VA job. The Navigator helped him create an account, showed him how to draft-save his application, upload his DD-214, and referred him to NCWorks for additional support. A follow-up session was scheduled to complete the application.",
+      "James, a veteran, needs help applying for a VA job. The Navigator explains account setup, draft saving, and where to upload documents. James signs in and submits his own sensitive files; the Navigator keeps no copies. They identify NCWorks as an additional resource and plan a follow-up for the unfinished application.",
     outcome: "Partial — follow-up scheduled",
     emoji: "💼",
   },
@@ -452,7 +452,7 @@ const STORIES = [
     issue:
       "Apple ID reset, health portal app install, first telehealth appointment booked.",
     fullStory:
-      "Dorothy needed to set up telehealth. The Navigator helped reset her Apple ID, installed the health portal app, created her account, and booked her first telehealth appointment. 40 minutes that changed her access to healthcare.",
+      "Dorothy wants to use telehealth. The Navigator explains the official Apple ID recovery steps and helps her locate the health portal app. Dorothy controls her account, enters any private information herself, then chooses and books her appointment. The Navigator verifies that she knows how to return to the app, without accessing medical records.",
     outcome: "Resolved",
     emoji: "🏥",
   },
@@ -463,7 +463,7 @@ const STORIES = [
     issue:
       "Phone document scanner setup, housing application upload, screenshot confirmation.",
     fullStory:
-      "Carlos needed to upload documents for a housing application. The Navigator set up a document scanner on his phone, helped him upload the documents, and took a screenshot of the confirmation page as proof of submission.",
+      "Carlos has documents to upload for a housing application. The Navigator demonstrates how to scan and check the file on Carlos's phone. Carlos uploads the documents himself and saves his own confirmation on his device. Submission is complete; the outcome of the housing application is not yet known.",
     outcome: "Resolved",
     emoji: "🏠",
   },
@@ -471,10 +471,10 @@ const STORIES = [
     name: "Keisha",
     domain: "Education",
     time: "45 min",
-    issue: "FAFSA: Parent FSA ID creation, guided through each section.",
+    issue: "FAFSA: parent creates their own account; guided form walkthrough.",
     fullStory:
-      "Keisha's parent needed help with FAFSA. The Navigator created a Parent FSA ID, guided them through every section without entering any data themselves, and scheduled a check-in to ensure the application was submitted successfully.",
-    outcome: "Resolved",
+      "Keisha's parent needs help with FAFSA. The Navigator explains the contributor account process and the form's sections. The parent creates and signs into their own account, enters the private information, and controls submission. A check-in is planned because submission has not yet been verified.",
+    outcome: "Partial — submission unverified",
     emoji: "🎓",
   },
 ];
@@ -573,10 +573,6 @@ export default function Home({
     };
   }, [bridgeReducedMotion]);
 
-  const initSound = useCallback(() => {
-    tbSoundEngine.init();
-  }, []);
-
   // Function to open H.K. chat bubble
   const openHKChat = useCallback(() => {
     // Find and click the H.K. chat bubble button
@@ -590,7 +586,7 @@ export default function Home({
   }, []);
 
   return (
-    <div onClick={initSound} style={{ background: "var(--tb-forest)" }}>
+    <div style={{ background: "var(--tb-forest)" }}>
       {/* ============================================
           HERO
           ============================================ */}
@@ -2095,7 +2091,7 @@ export default function Home({
           <Reveal>
             <div className="text-center mb-16">
               <p className="text-sm font-mono tracking-widest uppercase mb-4 text-glow-teal">
-                From SPAN §5.3 — Training Scenarios
+                From SPAN §5.3 — Fictional Training Scenarios
               </p>
               <h2
                 className="font-display text-3xl md:text-4xl font-bold"
@@ -2108,7 +2104,8 @@ export default function Home({
                 className="text-sm mt-3"
                 style={{ color: "rgba(253, 248, 240, 0.4)" }}
               >
-                Click any story to read the full scenario.
+                Illustrative exercises, not service records. Open a case to see
+                how the resident stays in control.
               </p>
             </div>
           </Reveal>
@@ -2119,7 +2116,7 @@ export default function Home({
               return (
                 <Reveal key={story.name} delay={i * 0.1}>
                   <motion.div
-                    className="glass-card p-6 h-full cursor-pointer"
+                    className="glass-card p-6 h-full"
                     style={{
                       borderColor: isExpanded
                         ? "rgba(232, 185, 49, 0.4)"
@@ -2127,16 +2124,11 @@ export default function Home({
                       boxShadow: isExpanded ? "var(--glow-gold)" : undefined,
                     }}
                     whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => {
-                      setExpandedStory(isExpanded ? null : i);
-                      tbSoundEngine.play(
-                        isExpanded ? "story_close" : "story_reveal"
-                      );
-                    }}
                   >
                     <div className="flex items-center gap-3 mb-4 relative z-10">
-                      <span className="text-2xl">{story.emoji}</span>
+                      <span className="text-2xl" aria-hidden="true">
+                        {story.emoji}
+                      </span>
                       <div>
                         <h3
                           className="font-display text-base font-bold"
@@ -2169,10 +2161,23 @@ export default function Home({
                     >
                       {story.issue}
                     </p>
-                    <div className="flex items-center justify-between relative z-10">
-                      <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      className="flex min-h-11 w-full items-center justify-between gap-3 relative z-10 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--tb-gold)]"
+                      data-scenario-choice={story.name}
+                      aria-label={`${isExpanded ? "Close" : "Open"} ${story.name}'s training scenario`}
+                      aria-expanded={isExpanded}
+                      aria-controls={`scenario-${i}`}
+                      onClick={() => {
+                        setExpandedStory(isExpanded ? null : i);
+                        tbSoundEngine.play(
+                          isExpanded ? "story_close" : "story_reveal"
+                        );
+                      }}
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
                         <span
-                          className="w-2 h-2 rounded-full"
+                          className="w-2 h-2 rounded-full shrink-0"
                           style={{
                             background: story.outcome.startsWith("Resolved")
                               ? "var(--tb-teal)"
@@ -2192,50 +2197,57 @@ export default function Home({
                         >
                           {story.outcome}
                         </span>
-                      </div>
-                      <motion.svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        animate={{ rotate: isExpanded ? 180 : 0 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <path
-                          d="M6 9l6 6 6-6"
-                          stroke="var(--tb-gold)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </motion.svg>
-                    </div>
-
-                    <AnimatePresence>
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1 text-xs text-[var(--tb-gold)]">
+                        {isExpanded ? "Close" : "Read"}
+                        <motion.svg
+                          width="12"
+                          height="12"
+                          aria-hidden="true"
+                          className="shrink-0"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          animate={{ rotate: isExpanded ? 180 : 0 }}
                           transition={{ duration: 0.3 }}
-                          className="overflow-hidden"
                         >
-                          <div
-                            className="mt-4 pt-4 relative z-10"
-                            style={{
-                              borderTop: "1px solid rgba(232, 185, 49, 0.15)",
-                            }}
+                          <path
+                            d="M6 9l6 6 6-6"
+                            stroke="var(--tb-gold)"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </motion.svg>
+                      </span>
+                    </button>
+
+                    <div id={`scenario-${i}`}>
+                      <AnimatePresence>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="overflow-hidden"
                           >
-                            <p
-                              className="text-sm leading-relaxed"
-                              style={{ color: "rgba(253, 248, 240, 0.8)" }}
+                            <div
+                              className="mt-4 pt-4 relative z-10"
+                              style={{
+                                borderTop: "1px solid rgba(232, 185, 49, 0.15)",
+                              }}
                             >
-                              {story.fullStory}
-                            </p>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                              <p
+                                className="text-sm leading-relaxed"
+                                style={{ color: "rgba(253, 248, 240, 0.8)" }}
+                              >
+                                {story.fullStory}
+                              </p>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
                   </motion.div>
                 </Reveal>
               );
