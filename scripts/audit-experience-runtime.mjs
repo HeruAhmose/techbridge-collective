@@ -527,7 +527,7 @@ try {
     }
     if (
       !(await cdp.eval(
-        "document.body.innerText.includes('Illustrative exercises, not service records.')"
+        "document.body.innerText.includes('Adapted casebook exercises, not TechBridge service records.')"
       ))
     )
       throw Error("Scenario disclosure missing");
@@ -564,7 +564,7 @@ try {
       }
       await sleep(400);
       const state = await cdp.eval(
-        `(() => {const b=document.querySelectorAll('[data-scenario-choice]')[${i}],d=document.getElementById(b.getAttribute('aria-controls')),r=b.getBoundingClientRect();return {opened:b.getAttribute('aria-expanded')==='true',focus:document.activeElement===b,copy:d.innerText,one:document.querySelectorAll('[data-scenario-choice][aria-expanded=true]').length===1,fit:r.left>=0&&r.right<=innerWidth+1&&b.offsetHeight>=44&&document.documentElement.scrollWidth<=innerWidth+1,silent:window.__tbAudioProbe.contexts===0&&window.__tbAudioProbe.oscillators===0}})()`
+        `(() => {const b=document.querySelectorAll('[data-scenario-choice]')[${i}],d=document.getElementById(b.getAttribute('aria-controls')),r=b.getBoundingClientRect();return {opened:b.getAttribute('aria-expanded')==='true',focus:document.activeElement===b,copy:d.innerText,sections:d.querySelectorAll("dt").length,one:document.querySelectorAll('[data-scenario-choice][aria-expanded=true]').length===1,fit:r.left>=0&&r.right<=innerWidth+1&&b.offsetHeight>=44&&document.documentElement.scrollWidth<=innerWidth+1,silent:window.__tbAudioProbe.contexts===0&&window.__tbAudioProbe.oscillators===0}})()`
       );
       if (
         !state.opened ||
@@ -572,6 +572,7 @@ try {
         !state.one ||
         !state.fit ||
         !state.silent ||
+        state.sections !== 4 ||
         !state.copy.includes(privacyCues[i])
       )
         throw Error(
@@ -580,10 +581,12 @@ try {
     }
     if (
       !(await cdp.eval(
-        "document.querySelector('[data-scenario-choice=Keisha]').innerText.includes('Partial — submission unverified')"
+        "document.querySelector('[data-scenario-choice=Keisha]').innerText.includes('Resolved — session task')"
       ))
     )
-      throw Error("Scenario outcome must not imply application submission");
+      throw Error(
+        "SPAN training outcome must distinguish the guided session task from final FAFSA submission"
+      );
     scenarioChecks.push({ width, scenarios: 5, privacyCues: true });
   }
   await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: false });
