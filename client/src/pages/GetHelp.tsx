@@ -102,7 +102,7 @@ const PILLARS = [
 const TIMELINE = [
   {
     day: "Day 1",
-    label: "15-min call",
+    label: "Pilot call",
     description: "A quick conversation to see if we're a fit.",
   },
   {
@@ -1134,7 +1134,7 @@ export default function GetHelp() {
                 {[
                   {
                     text: "End-to-end staffing",
-                    sub: "Paid Navigators. Zero workload.",
+                    sub: "Paid Navigators planned. Host duties still apply.",
                   },
                   {
                     text: "Monthly TechMinutes® report",
