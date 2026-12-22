@@ -159,7 +159,12 @@ function App() {
     setIntroComplete(true);
     const trigger = replayTrigger.current;
     replayTrigger.current = null;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const isCasebookArrival =
+      !trigger && /^#scenario-[0-4]$/.test(window.location.hash);
+    if (
+      !isCasebookArrival &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       window.requestAnimationFrame(() =>
         (trigger?.isConnected
           ? trigger
@@ -195,6 +200,7 @@ function App() {
           <Switch>
             <Route path="/">
               <Home
+                introComplete={introComplete}
                 onReplayIntro={trigger => {
                   if (
                     !window.matchMedia("(prefers-reduced-motion: reduce)")
