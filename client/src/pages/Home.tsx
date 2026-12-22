@@ -42,7 +42,7 @@ const CDN = {
     "/images/techbridge/success-moment-hm2uPdPFHXpkuohVUwwfqe.webp",
 };
 
-const HK_SYSTEM_BADGES = ["24/7", "NON-PII", "HUMAN-BACKED"];
+const HK_SYSTEM_BADGES = ["24/7", "NON-PII", "SELF-GUIDED"];
 
 /* ============================================
    UTILITY: Scroll-triggered reveal
@@ -189,7 +189,7 @@ const PILLARS = [
     details: [
       "Routes you to the right portal and walks through each step",
       "Never guesses, never asks for credentials or passwords",
-      "Escalates to a human Navigator when needed",
+      "Identifies when human assistance is needed",
       "Deterministic browser-based triage with TechBridge safety guardrails",
     ],
     link: "/get-help",
@@ -1346,8 +1346,8 @@ export default function Home({
                   className="font-display text-3xl md:text-4xl font-bold mb-6"
                   style={{ color: "var(--tb-cream)" }}
                 >
-                  Your <span className="text-glow-gold">24/7</span> bridge
-                  between visits
+                  Your <span className="text-glow-gold">24/7</span> guide
+                  for digital help
                 </h2>
                 <p
                   className="text-base mb-4 leading-relaxed"
@@ -1364,8 +1364,9 @@ export default function Home({
                   style={{ color: "rgba(253, 248, 240, 0.5)" }}
                 >
                   H.K. follows a bounded triage flow: stabilize risk, classify
-                  the issue, recommend a safe next step, and escalate to a human
-                  Navigator when the issue needs a person.
+                  the issue, recommend a safe next step, and identify when human
+                  assistance is needed. Staffed Navigator support is planned
+                  for the proposed pilot.
                 </p>
                 <div className="glass-card p-4 mb-6">
                   <p
@@ -1500,7 +1501,7 @@ export default function Home({
                               boxShadow: "0 0 10px rgba(34, 197, 94, 0.75)",
                             }}
                           />
-                          Guidance online · human escalation ready
+                          Guidance online · staffed support planned
                         </p>
                       </div>
                     </div>
