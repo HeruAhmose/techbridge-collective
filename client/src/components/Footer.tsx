@@ -87,7 +87,7 @@ export default function Footer() {
               className="text-sm mb-8 max-w-lg mx-auto"
               style={{ color: "rgba(253, 248, 240, 0.5)" }}
             >
-              One 15-minute call. We bring the staffing, the system, and the
+              Start with a call. We bring the staffing, the system, and the
               reporting. You bring the space.
             </p>
             <a
