@@ -2102,7 +2102,7 @@ export default function Home({
               </h2>
               <p
                 className="text-sm mt-3"
-                style={{ color: "rgba(253, 248, 240, 0.4)" }}
+                style={{ color: "rgba(253, 248, 240, 0.78)" }}
               >
                 Illustrative exercises, not service records. Open a case to see
                 how the resident stays in control.
@@ -2148,7 +2148,7 @@ export default function Home({
                           </span>
                           <span
                             className="text-xs font-mono"
-                            style={{ color: "var(--tb-sage)" }}
+                            style={{ color: "#b9c8ad" }}
                           >
                             {story.time}
                           </span>
@@ -2157,7 +2157,7 @@ export default function Home({
                     </div>
                     <p
                       className="text-sm mb-3 leading-relaxed relative z-10"
-                      style={{ color: "rgba(253, 248, 240, 0.6)" }}
+                      style={{ color: "rgba(253, 248, 240, 0.82)" }}
                     >
                       {story.issue}
                     </p>
