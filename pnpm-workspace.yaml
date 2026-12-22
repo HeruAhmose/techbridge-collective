@@ -7,7 +7,8 @@ allowBuilds:
 # These overrides are security pins - see the note in package.json history.
 overrides:
   "katex": "0.18.2"
-  "postcss-selector-parser": "6.1.5"
+  "postcss-selector-parser": "6.1.6"
+  "es-toolkit": "1.53.1"
   "source-map-js": "1.2.2"
   "proxy-addr": "2.0.8"
   "tailwindcss>nanoid": 3.3.18
