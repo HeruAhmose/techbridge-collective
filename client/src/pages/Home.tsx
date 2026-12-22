@@ -1346,8 +1346,8 @@ export default function Home({
                   className="font-display text-3xl md:text-4xl font-bold mb-6"
                   style={{ color: "var(--tb-cream)" }}
                 >
-                  Your <span className="text-glow-gold">24/7</span> guide
-                  for digital help
+                  Your <span className="text-glow-gold">24/7</span> guide for
+                  digital help
                 </h2>
                 <p
                   className="text-base mb-4 leading-relaxed"
@@ -1365,8 +1365,8 @@ export default function Home({
                 >
                   H.K. follows a bounded triage flow: stabilize risk, classify
                   the issue, recommend a safe next step, and identify when human
-                  assistance is needed. Staffed Navigator support is planned
-                  for the proposed pilot.
+                  assistance is needed. Staffed Navigator support is planned for
+                  the proposed pilot.
                 </p>
                 <div className="glass-card p-4 mb-6">
                   <p
