@@ -496,7 +496,103 @@ try {
     }
   }
 
+  const scenarioChecks = [];
+  const privacyCues = [
+    "never a password",
+    "keeps no copies",
+    "without accessing medical records",
+    "outcome of the housing application is not yet known",
+    "submission has not yet been verified",
+  ];
+  for (const width of [320, 390, 1440]) {
+    const mobile = width < 500;
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height: width === 320 ? 568 : 900,
+      deviceScaleFactor: 1,
+      mobile,
+    });
+    await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: mobile });
+    await cdp.send("Page.navigate", { url: BASE + "/" });
+    for (let n = 0; n < 60; n++) {
+      if (
+        await cdp
+          .eval(
+            "document.querySelectorAll('[data-scenario-choice]').length===5"
+          )
+          .catch(() => false)
+      )
+        break;
+      await sleep(100);
+    }
+    if (
+      !(await cdp.eval(
+        "document.body.innerText.includes('Adapted casebook exercises, not TechBridge service records.')"
+      ))
+    )
+      throw Error("Scenario disclosure missing");
+    for (let i = 0; i < 5; i++) {
+      await cdp.eval(
+        `(() => {const b=document.querySelectorAll('[data-scenario-choice]')[${i}];b.focus({preventScroll:true});b.scrollIntoView({block:"center",behavior:"instant"});})()`
+      );
+      await sleep(350);
+      const point = await cdp.eval(
+        `(() => {const r=document.querySelectorAll('[data-scenario-choice]')[${i}].getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()`
+      );
+      if (mobile) {
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [point],
+        });
+        await cdp.send("Input.dispatchTouchEvent", {
+          type: "touchEnd",
+          touchPoints: [],
+        });
+      } else {
+        await cdp.send("Input.dispatchKeyEvent", {
+          type: "keyDown",
+          key: " ",
+          code: "Space",
+          windowsVirtualKeyCode: 32,
+        });
+        await cdp.send("Input.dispatchKeyEvent", {
+          type: "keyUp",
+          key: " ",
+          code: "Space",
+          windowsVirtualKeyCode: 32,
+        });
+      }
+      await sleep(400);
+      const state = await cdp.eval(
+        `(() => {const b=document.querySelectorAll('[data-scenario-choice]')[${i}],d=document.getElementById(b.getAttribute('aria-controls')),r=b.getBoundingClientRect();return {opened:b.getAttribute('aria-expanded')==='true',focus:document.activeElement===b,copy:d.innerText,sections:d.querySelectorAll("dt").length,one:document.querySelectorAll('[data-scenario-choice][aria-expanded=true]').length===1,fit:r.left>=0&&r.right<=innerWidth+1&&b.offsetHeight>=44&&document.documentElement.scrollWidth<=innerWidth+1,silent:window.__tbAudioProbe.contexts===0&&window.__tbAudioProbe.oscillators===0}})()`
+      );
+      if (
+        !state.opened ||
+        (!mobile && !state.focus) ||
+        !state.one ||
+        !state.fit ||
+        !state.silent ||
+        state.sections !== 4 ||
+        !state.copy.includes(privacyCues[i])
+      )
+        throw Error(
+          "Scenario " + width + "/" + i + " " + JSON.stringify(state)
+        );
+    }
+    if (
+      !(await cdp.eval(
+        "document.querySelector('[data-scenario-choice=Keisha]').innerText.includes('Resolved — session task')"
+      ))
+    )
+      throw Error(
+        "SPAN training outcome must distinguish the guided session task from final FAFSA submission"
+      );
+    scenarioChecks.push({ width, scenarios: 5, privacyCues: true });
+  }
+  await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+  console.log("TECHBRIDGE_SCENARIO_PRIVACY=PASS (15 native inputs)");
   const report = {
+    scenarioChecks,
     crossingEvidence,
     initial,
     enabled,

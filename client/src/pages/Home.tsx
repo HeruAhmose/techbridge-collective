@@ -422,15 +422,22 @@ const SPAN_SECTIONS = [
   },
 ];
 
+// Public teaching adaptations of the SPAN master §5.4 casebook.
+// Do not expose the confidential master, resident identifiers, or source records.
 const STORIES = [
   {
     name: "Maria",
     domain: "Education",
     time: "18 min",
-    issue:
-      "School portal password reset, bookmark setup, physical backup card created.",
+    issue: "School portal lockout: three unsuccessful attempts.",
+    situation:
+      "A parent has repeatedly failed to sign in to the school portal and is close to giving up. The objective is independent access to the child’s school information.",
     fullStory:
-      "Maria came in unable to check her child's grades. The Navigator walked her through resetting her school portal password, bookmarked the site on her phone, and created a physical backup card with her login info. She left confident she could do it herself next time.",
+      "Listen first, assess the lockout, and guide the official password reset on Maria’s phone. She enters the new password privately, bookmarks the portal, and keeps a non-secret recovery checklist, never a password.",
+    verification:
+      "Ask Maria to demonstrate that she can sign in again on her own. Log only the category, example duration and resolved task.",
+    followUp:
+      "No follow-up in this example; remind her when the next help desk is available.",
     outcome: "Resolved",
     emoji: "📚",
   },
@@ -438,21 +445,31 @@ const STORIES = [
     name: "James",
     domain: "Workforce",
     time: "35 min",
-    issue:
-      "VA job application: account creation, draft-save strategy, DD-214 upload.",
+    issue: "VA job application: two timeouts and lost progress.",
+    situation:
+      "A veteran’s application has timed out twice. He is uncertain how to save drafts and is considering abandoning it.",
     fullStory:
-      "James, a veteran, needed help applying for a VA job. The Navigator helped him create an account, showed him how to draft-save his application, upload his DD-214, and referred him to NCWorks for additional support. A follow-up session was scheduled to complete the application.",
-    outcome: "Partial — follow-up scheduled",
+      "Guide James through account setup, saving a draft and locating the DD-214 upload step. James signs in and uploads his own sensitive files; the Navigator keeps no copies. Give him a non-secret task checklist.",
+    verification:
+      "James demonstrates draft saving. Log the completed steps, not his personal documents or an application submitted before confirmation.",
+    followUp:
+      "Partial progress; identify NCWorks as the next independent resource.",
+    outcome: "Partial — NCWorks referral",
     emoji: "💼",
   },
   {
     name: "Dorothy",
     domain: "Health",
     time: "40 min",
-    issue:
-      "Apple ID reset, health portal app install, first telehealth appointment booked.",
+    issue: "First telehealth visit after the practice changed to a portal.",
+    situation:
+      "A resident living alone has a phone but has not used a health portal and is unsure how to recover her device account.",
     fullStory:
-      "Dorothy needed to set up telehealth. The Navigator helped reset her Apple ID, installed the health portal app, created her account, and booked her first telehealth appointment. 40 minutes that changed her access to healthcare.",
+      "Explain official account recovery and help her locate the health portal app. Dorothy controls her account, enters private information herself, chooses and schedules her appointment, and saves a way to return to the portal.",
+    verification:
+      "Ask Dorothy to demonstrate how she will return to the app for the appointment, without accessing medical records. Count the completed digital-access task, not a health outcome.",
+    followUp:
+      "Confirm her confidence navigating the portal and provide the next help desk time.",
     outcome: "Resolved",
     emoji: "🏥",
   },
@@ -460,10 +477,15 @@ const STORIES = [
     name: "Carlos",
     domain: "Housing",
     time: "22 min",
-    issue:
-      "Phone document scanner setup, housing application upload, screenshot confirmation.",
+    issue: "Residency documents must be uploaded by the next day.",
+    situation:
+      "A recently relocated resident has the documents for a housing application but does not know how to scan or upload them from a phone.",
     fullStory:
-      "Carlos needed to upload documents for a housing application. The Navigator set up a document scanner on his phone, helped him upload the documents, and took a screenshot of the confirmation page as proof of submission.",
+      "Demonstrate the phone-scanning steps and how to check the file is readable. Carlos controls the device, uploads his own documents, and saves his own confirmation on his device.",
+    verification:
+      "Verify the submission confirmation with Carlos. The outcome of the housing application is not yet known; no document or screenshot is retained by TechBridge.",
+    followUp:
+      "No follow-up in this teaching example; the digital submission task is resolved.",
     outcome: "Resolved",
     emoji: "🏠",
   },
@@ -471,10 +493,16 @@ const STORIES = [
     name: "Keisha",
     domain: "Education",
     time: "45 min",
-    issue: "FAFSA: Parent FSA ID creation, guided through each section.",
+    issue: "FAFSA parent income verification and contributor account setup.",
+    situation:
+      "A first-generation student and her parent are stuck on the parent section because the parent lacks a contributor account.",
     fullStory:
-      "Keisha's parent needed help with FAFSA. The Navigator created a Parent FSA ID, guided them through every section without entering any data themselves, and scheduled a check-in to ensure the application was submitted successfully.",
-    outcome: "Resolved",
+      "Explain the contributor account process, coach the parent through the form, and explain the timeline. The parent creates and signs into their own account and enters private information; the Navigator does not enter data.",
+    verification:
+      "The session’s guided-account and form-walkthrough objectives are resolved; final FAFSA submission has not yet been verified.",
+    followUp:
+      "Check in during the next session to confirm progress and whether submission is complete.",
+    outcome: "Resolved — session task",
     emoji: "🎓",
   },
 ];
@@ -573,10 +601,6 @@ export default function Home({
     };
   }, [bridgeReducedMotion]);
 
-  const initSound = useCallback(() => {
-    tbSoundEngine.init();
-  }, []);
-
   // Function to open H.K. chat bubble
   const openHKChat = useCallback(() => {
     // Find and click the H.K. chat bubble button
@@ -590,7 +614,7 @@ export default function Home({
   }, []);
 
   return (
-    <div onClick={initSound} style={{ background: "var(--tb-forest)" }}>
+    <div style={{ background: "var(--tb-forest)" }}>
       {/* ============================================
           HERO
           ============================================ */}
@@ -2095,7 +2119,7 @@ export default function Home({
           <Reveal>
             <div className="text-center mb-16">
               <p className="text-sm font-mono tracking-widest uppercase mb-4 text-glow-teal">
-                From SPAN §5.3 — Training Scenarios
+                From SPAN §5.4 — Navigator Training Casebook
               </p>
               <h2
                 className="font-display text-3xl md:text-4xl font-bold"
@@ -2106,9 +2130,10 @@ export default function Home({
               </h2>
               <p
                 className="text-sm mt-3"
-                style={{ color: "rgba(253, 248, 240, 0.4)" }}
+                style={{ color: "rgba(253, 248, 240, 0.78)" }}
               >
-                Click any story to read the full scenario.
+                Adapted casebook exercises, not TechBridge service records. Each
+                traces a barrier, guided action, verification and follow-up.
               </p>
             </div>
           </Reveal>
@@ -2119,7 +2144,7 @@ export default function Home({
               return (
                 <Reveal key={story.name} delay={i * 0.1}>
                   <motion.div
-                    className="glass-card p-6 h-full cursor-pointer"
+                    className="glass-card p-6 h-full"
                     style={{
                       borderColor: isExpanded
                         ? "rgba(232, 185, 49, 0.4)"
@@ -2127,16 +2152,11 @@ export default function Home({
                       boxShadow: isExpanded ? "var(--glow-gold)" : undefined,
                     }}
                     whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => {
-                      setExpandedStory(isExpanded ? null : i);
-                      tbSoundEngine.play(
-                        isExpanded ? "story_close" : "story_reveal"
-                      );
-                    }}
                   >
                     <div className="flex items-center gap-3 mb-4 relative z-10">
-                      <span className="text-2xl">{story.emoji}</span>
+                      <span className="text-2xl" aria-hidden="true">
+                        {story.emoji}
+                      </span>
                       <div>
                         <h3
                           className="font-display text-base font-bold"
@@ -2156,7 +2176,7 @@ export default function Home({
                           </span>
                           <span
                             className="text-xs font-mono"
-                            style={{ color: "var(--tb-sage)" }}
+                            style={{ color: "#b9c8ad" }}
                           >
                             {story.time}
                           </span>
@@ -2165,14 +2185,27 @@ export default function Home({
                     </div>
                     <p
                       className="text-sm mb-3 leading-relaxed relative z-10"
-                      style={{ color: "rgba(253, 248, 240, 0.6)" }}
+                      style={{ color: "rgba(253, 248, 240, 0.82)" }}
                     >
                       {story.issue}
                     </p>
-                    <div className="flex items-center justify-between relative z-10">
-                      <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      className="flex min-h-11 w-full items-center justify-between gap-3 relative z-10 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--tb-gold)]"
+                      data-scenario-choice={story.name}
+                      aria-label={`${isExpanded ? "Close" : "Open"} ${story.name}'s training scenario`}
+                      aria-expanded={isExpanded}
+                      aria-controls={`scenario-${i}`}
+                      onClick={() => {
+                        setExpandedStory(isExpanded ? null : i);
+                        tbSoundEngine.play(
+                          isExpanded ? "story_close" : "story_reveal"
+                        );
+                      }}
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
                         <span
-                          className="w-2 h-2 rounded-full"
+                          className="w-2 h-2 rounded-full shrink-0"
                           style={{
                             background: story.outcome.startsWith("Resolved")
                               ? "var(--tb-teal)"
@@ -2192,50 +2225,75 @@ export default function Home({
                         >
                           {story.outcome}
                         </span>
-                      </div>
-                      <motion.svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        animate={{ rotate: isExpanded ? 180 : 0 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <path
-                          d="M6 9l6 6 6-6"
-                          stroke="var(--tb-gold)"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </motion.svg>
-                    </div>
-
-                    <AnimatePresence>
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1 text-xs text-[var(--tb-gold)]">
+                        {isExpanded ? "Close" : "Read"}
+                        <motion.svg
+                          width="12"
+                          height="12"
+                          aria-hidden="true"
+                          className="shrink-0"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          animate={{ rotate: isExpanded ? 180 : 0 }}
                           transition={{ duration: 0.3 }}
-                          className="overflow-hidden"
                         >
-                          <div
-                            className="mt-4 pt-4 relative z-10"
-                            style={{
-                              borderTop: "1px solid rgba(232, 185, 49, 0.15)",
-                            }}
+                          <path
+                            d="M6 9l6 6 6-6"
+                            stroke="var(--tb-gold)"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </motion.svg>
+                      </span>
+                    </button>
+
+                    <div id={`scenario-${i}`}>
+                      <AnimatePresence>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.3 }}
+                            className="overflow-hidden"
                           >
-                            <p
-                              className="text-sm leading-relaxed"
-                              style={{ color: "rgba(253, 248, 240, 0.8)" }}
+                            <div
+                              className="mt-4 pt-4 relative z-10"
+                              style={{
+                                borderTop: "1px solid rgba(232, 185, 49, 0.15)",
+                              }}
                             >
-                              {story.fullStory}
-                            </p>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                              <dl
+                                className="space-y-4 text-sm leading-relaxed"
+                                style={{ color: "rgba(253, 248, 240, 0.88)" }}
+                              >
+                                {[
+                                  ["01 / Situation", story.situation],
+                                  [
+                                    "02 / Resident-guided action",
+                                    story.fullStory,
+                                  ],
+                                  ["03 / Confirm and log", story.verification],
+                                  ["04 / Follow-up", story.followUp],
+                                ].map(([label, copy]) => (
+                                  <div key={label}>
+                                    <dt
+                                      className="mb-1 font-mono text-xs tracking-wide"
+                                      style={{ color: "var(--tb-gold)" }}
+                                    >
+                                      {label}
+                                    </dt>
+                                    <dd>{copy}</dd>
+                                  </div>
+                                ))}
+                              </dl>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
                   </motion.div>
                 </Reveal>
               );
