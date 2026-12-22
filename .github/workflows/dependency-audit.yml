@@ -5,10 +5,7 @@ on:
     - cron: "20 14 * * 1"
   pull_request:
     branches: [main]
-    paths:
-      - "package.json"
-      - "pnpm-lock.yaml"
-      - ".github/workflows/dependency-audit.yml"
+    # Run the same dependency audit on content-only pull requests.
   workflow_dispatch: {}
 
 permissions:
