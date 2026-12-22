@@ -2,6 +2,26 @@ import { spawn } from "node:child_process";
 import fs from "node:fs/promises";
 import { createHash } from "node:crypto";
 
+// Verify full-resolution masters in the build before starting the browser.
+const photoDir = "dist/public/photography";
+const photoSources = JSON.parse(
+  await fs.readFile(`${photoDir}/sources.json`, "utf8")
+);
+const photoCredits = await fs.readFile(`${photoDir}/credits.html`, "utf8");
+for (const [name, record] of Object.entries(photoSources)) {
+  const filename = `${name}-3840.webp`;
+  const digest = createHash("sha256")
+    .update(await fs.readFile(`${photoDir}/${filename}`))
+    .digest("hex");
+  if (
+    photoCredits.split(`href="${filename}"`).length !== 2 ||
+    record.sourcePixels[0] < 3840 ||
+    record.sourcePixels[1] < 2160 ||
+    digest !== record.delivery[3840].sha256
+  )
+    throw new Error(`Invalid full-resolution photograph contract: ${name}`);
+}
+
 const PORT = 4187;
 const BASE = `http://127.0.0.1:${PORT}`;
 const CDP_HTTP = "http://127.0.0.1:9237";
