@@ -15,6 +15,7 @@ import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
 import Footer from "../components/Footer";
+import { NAVIGATOR_CASEBOOK } from "../lib/navigatorCasebook";
 
 const CDN = {
   successMoment:
@@ -168,58 +169,17 @@ function CircuitBg({ opacity = 0.05 }: { opacity?: number }) {
   );
 }
 
-const SCENARIOS = [
-  {
-    name: "Maria",
-    domain: "Education",
-    duration: "18 min",
-    issue:
-      "Locked out of child's school portal. Password reset, bookmark setup, physical card backup.",
-    outcome: "Resolved",
-    emoji: "📚",
-    color: "#00D4AA",
-  },
-  {
-    name: "James",
-    domain: "Workforce",
-    duration: "35 min",
-    issue:
-      "VA job application timing out. Account creation, draft-save strategy, DD-214 upload, NCWorks referral.",
-    outcome: "Partial — follow-up scheduled",
-    emoji: "💼",
-    color: "#E8B931",
-  },
-  {
-    name: "Dorothy",
-    domain: "Health",
-    duration: "40 min",
-    issue:
-      "Needed telehealth but never used video calling. Apple ID reset, portal app install, first appointment.",
-    outcome: "Resolved",
-    emoji: "🏥",
-    color: "#C4704B",
-  },
-  {
-    name: "Carlos",
-    domain: "Housing",
-    duration: "22 min",
-    issue:
-      "Housing document upload failing. Phone scanner, file conversion, upload, screenshot confirmation.",
-    outcome: "Resolved",
-    emoji: "🏠",
-    color: "#E8B931",
-  },
-  {
-    name: "Keisha",
-    domain: "Education",
-    duration: "45 min",
-    issue:
-      "FAFSA verification stalled. Parent FSA ID creation, guided section completion, no data entry by Navigator.",
-    outcome: "Resolved — check-in next session",
-    emoji: "🎓",
-    color: "#00D4AA",
-  },
-];
+const DOMAIN_COLORS: Record<string, string> = {
+  Education: "#00D4AA",
+  Workforce: "#E8B931",
+  Health: "#C4704B",
+  Housing: "#E8B931",
+};
+
+const SCENARIOS = NAVIGATOR_CASEBOOK.map(story => ({
+  ...story,
+  color: DOMAIN_COLORS[story.domain],
+}));
 
 export default function Impact() {
   const [expandedScenario, setExpandedScenario] = useState<number | null>(null);
@@ -679,7 +639,7 @@ export default function Impact() {
                 examples:
                   "Job applications, resume uploads, hiring portals, VA benefits, NCWorks",
                 color: "#E8B931",
-                scenario: "James: 35 min — VA job application submitted",
+                scenario: "James: 35 min — Draft saved; NCWorks referral",
               },
               {
                 name: "Health",
@@ -688,7 +648,8 @@ export default function Impact() {
                 examples:
                   "Telehealth setup, patient portals, prescription management, insurance",
                 color: "#C4704B",
-                scenario: "Dorothy: 40 min — First telehealth appointment made",
+                scenario:
+                  "Dorothy: 40 min — Appointment scheduled; portal return demonstrated",
               },
               {
                 name: "Housing",
@@ -749,7 +710,7 @@ export default function Impact() {
                       className="text-xs font-mono"
                       style={{ color: item.color }}
                     >
-                      SPAN §5.3: {item.scenario}
+                      SPAN §5.4 training example: {item.scenario}
                     </p>
                   </div>
                 </motion.div>
@@ -796,7 +757,7 @@ export default function Impact() {
         </div>
       </section>
 
-      {/* REAL SCENARIOS */}
+      {/* ILLUSTRATIVE TRAINING CASES */}
       <section
         className="py-24 md:py-36 relative overflow-hidden"
         style={{ background: "var(--tb-forest)" }}
@@ -806,7 +767,7 @@ export default function Impact() {
           <Reveal>
             <div className="text-center mb-12">
               <p className="text-sm font-mono tracking-widest uppercase mb-4 text-glow-teal">
-                From the SPAN Document §5.3
+                From the SPAN Document §5.4
               </p>
               <h2 className="font-display text-3xl md:text-4xl font-bold">
                 Illustrative Scenarios, Real{" "}
@@ -827,108 +788,119 @@ export default function Impact() {
             {SCENARIOS.map((s, i) => (
               <Reveal key={s.name} delay={i * 0.08}>
                 <motion.div
-                  className="glass-card overflow-hidden cursor-pointer group"
+                  className="glass-card overflow-hidden group"
                   whileHover={{ y: -4 }}
-                  onClick={() => {
-                    setExpandedScenario(expandedScenario === i ? null : i);
-                    tbSoundEngine.play("story_reveal");
-                  }}
                 >
-                  <div className="flex items-center gap-4 p-5">
-                    <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 transition-all duration-500 group-hover:scale-110"
-                      style={{ background: `${s.color}15` }}
-                    >
-                      {s.emoji}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span
-                          className="font-display text-base font-bold"
-                          style={{ color: "var(--tb-cream)" }}
-                        >
-                          {s.name}
-                        </span>
-                        <span
-                          className="text-xs font-mono px-2 py-0.5 rounded-full"
-                          style={{ background: `${s.color}15`, color: s.color }}
-                        >
-                          {s.domain}
-                        </span>
-                      </div>
-                      <p
-                        className="text-sm mt-1 truncate"
-                        style={{ color: "rgba(253, 248, 240, 0.5)" }}
+                  <button
+                    type="button"
+                    className="relative z-10 block w-full text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#E8B931]"
+                    aria-label={`${expandedScenario === i ? "Close" : "Open"} ${s.name}’s training scenario`}
+                    aria-expanded={expandedScenario === i}
+                    aria-controls={`impact-scenario-${i}`}
+                    onClick={() => {
+                      setExpandedScenario(expandedScenario === i ? null : i);
+                      tbSoundEngine.play("story_reveal");
+                    }}
+                  >
+                    <span className="flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
+                      <span
+                        className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-xl shrink-0 transition-all duration-500 group-hover:scale-110"
+                        style={{ background: `${s.color}15` }}
+                        aria-hidden="true"
                       >
-                        {s.issue.split(".")[0]}
-                      </p>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <span className="font-display text-xl font-bold text-glow-gold">
-                        {s.duration}
+                        {s.emoji}
                       </span>
-                    </div>
-                  </div>
-
-                  <AnimatePresence>
-                    {expandedScenario === i && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-5 pb-5">
-                          <div
-                            className="w-12 h-0.5 mb-4"
-                            style={{
-                              background: `linear-gradient(90deg, ${s.color}, transparent)`,
-                            }}
-                          />
-                          <p
-                            className="text-sm leading-relaxed mb-3"
-                            style={{ color: "rgba(253, 248, 240, 0.7)" }}
-                          >
-                            {s.issue}
-                          </p>
+                      <span className="flex-1 min-w-0">
+                        <span className="flex items-center gap-2 flex-wrap">
                           <span
-                            className="text-xs font-mono px-2 py-1 rounded"
+                            className="font-display text-base font-bold"
+                            style={{ color: "var(--tb-cream)" }}
+                          >
+                            {s.name}
+                          </span>
+                          <span
+                            className="text-xs font-mono px-2 py-0.5 rounded-full"
                             style={{
-                              background: s.outcome.startsWith("Resolved")
-                                ? "rgba(0, 212, 170, 0.1)"
-                                : "rgba(232, 185, 49, 0.1)",
-                              color: s.outcome.startsWith("Resolved")
-                                ? "#00D4AA"
-                                : "#E8B931",
+                              background: `${s.color}15`,
+                              color: s.color,
                             }}
                           >
-                            {s.outcome}
+                            {s.domain}
                           </span>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  <div className="px-5 pb-4 flex items-center gap-2">
-                    <motion.svg
-                      width="12"
-                      height="12"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      animate={{ rotate: expandedScenario === i ? 180 : 0 }}
-                      transition={{ duration: 0.3 }}
+                        </span>
+                        <span
+                          className="block text-sm mt-1"
+                          style={{ color: "rgba(253, 248, 240, 0.7)" }}
+                        >
+                          {s.issue}
+                        </span>
+                      </span>
+                      <span className="text-right shrink-0 text-sm sm:text-xl font-display font-bold text-glow-gold">
+                        {s.time}
+                      </span>
+                    </span>
+                    <span className="px-5 pb-4 flex items-center gap-2">
+                      <motion.svg
+                        aria-hidden="true"
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        animate={{ rotate: expandedScenario === i ? 180 : 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <path
+                          d="M6 9l6 6 6-6"
+                          stroke={s.color}
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </motion.svg>
+                      <span className="text-xs" style={{ color: s.color }}>
+                        {expandedScenario === i
+                          ? "Close case"
+                          : "Full protocol"}
+                      </span>
+                    </span>
+                  </button>
+                  <div
+                    id={`impact-scenario-${i}`}
+                    hidden={expandedScenario !== i}
+                    className="relative z-10 px-5 pb-5"
+                  >
+                    <div
+                      className="w-12 h-0.5 mb-4"
+                      style={{
+                        background: `linear-gradient(90deg, ${s.color}, transparent)`,
+                      }}
+                    />
+                    <dl
+                      className="space-y-3 text-sm leading-relaxed"
+                      style={{ color: "rgba(253, 248, 240, 0.8)" }}
                     >
-                      <path
-                        d="M6 9l6 6 6-6"
-                        stroke={s.color}
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </motion.svg>
-                    <span className="text-xs" style={{ color: s.color }}>
-                      {expandedScenario === i ? "Close" : "Full protocol"}
+                      {[
+                        ["01 / Situation", s.situation],
+                        ["02 / Resident-guided intervention", s.fullStory],
+                        ["03 / Verification", s.verification],
+                        ["04 / Follow-up", s.followUp],
+                      ].map(([label, detail]) => (
+                        <div key={label}>
+                          <dt
+                            className="font-mono text-xs uppercase mb-1"
+                            style={{ color: s.color }}
+                          >
+                            {label}
+                          </dt>
+                          <dd className="m-0">{detail}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <span
+                      className="inline-block text-xs font-mono px-2 py-1 rounded mt-4"
+                      style={{ background: `${s.color}15`, color: s.color }}
+                    >
+                      {s.outcome}
                     </span>
                   </div>
                 </motion.div>

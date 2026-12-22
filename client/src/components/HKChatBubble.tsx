@@ -229,7 +229,7 @@ export default function HKChatBubble() {
               initial={{ opacity: 0, x: 10, scale: 0.9 }}
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: 10, scale: 0.9 }}
-              className="relative max-w-[220px] rounded-xl px-4 py-2.5 shadow-lg"
+              className="pointer-events-none relative hidden max-w-[220px] rounded-xl px-4 py-2.5 shadow-lg sm:block"
               style={{
                 background: "#1B4332",
                 color: "#FDF8F0",
