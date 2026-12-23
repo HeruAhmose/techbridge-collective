@@ -919,7 +919,7 @@ export default function Home({
                 className="text-base mt-4 max-w-2xl mx-auto"
                 style={{ color: "rgba(253, 248, 240, 0.5)" }}
               >
-                Click any pillar to learn more.
+                Open any pillar to learn more.
               </p>
             </div>
           </Reveal>
@@ -927,10 +927,12 @@ export default function Home({
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
             {PILLARS.map((pillar, i) => {
               const isExpanded = expandedPillar === i;
+              const titleId = `pilot-pillar-${pillar.num}-title`;
+              const detailsId = `pilot-pillar-${pillar.num}-details`;
               return (
                 <Reveal key={pillar.num} delay={i * 0.12}>
                   <motion.div
-                    className="glass-card p-8 cursor-pointer relative overflow-hidden"
+                    className="glass-card relative overflow-hidden p-8"
                     style={{
                       borderColor: isExpanded
                         ? pillar.color === "teal"
@@ -944,13 +946,6 @@ export default function Home({
                         : undefined,
                     }}
                     whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => {
-                      setExpandedPillar(isExpanded ? null : i);
-                      tbSoundEngine.play(
-                        isExpanded ? "story_close" : "story_reveal"
-                      );
-                    }}
                   >
                     {/* Large faded number */}
                     <div
@@ -966,159 +961,184 @@ export default function Home({
                       {pillar.num}
                     </div>
 
-                    {/* Icon */}
-                    <div
-                      className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 relative z-10 transition-all duration-400"
-                      style={{
-                        background:
-                          pillar.color === "teal"
-                            ? "rgba(0, 212, 170, 0.1)"
-                            : "rgba(232, 185, 49, 0.1)",
-                        color:
-                          pillar.color === "teal"
-                            ? "var(--tb-teal)"
-                            : "var(--tb-gold)",
-                        border: `1px solid ${pillar.color === "teal" ? "rgba(0, 212, 170, 0.2)" : "rgba(232, 185, 49, 0.2)"}`,
-                        boxShadow: isExpanded
-                          ? pillar.color === "teal"
-                            ? "var(--glow-teal)"
-                            : "var(--glow-gold)"
-                          : "none",
-                      }}
-                    >
-                      {pillar.icon}
-                    </div>
-
-                    <h3
-                      className={`font-display text-xl font-bold mb-3 relative z-10 ${pillar.color === "teal" ? "text-glow-teal" : "text-glow-gold"}`}
-                    >
-                      {pillar.title}
-                    </h3>
-                    <p
-                      className="text-sm leading-relaxed mb-3 relative z-10"
-                      style={{ color: "rgba(253, 248, 240, 0.6)" }}
-                    >
-                      {pillar.desc}
-                    </p>
-
-                    {/* Expand indicator */}
-                    <div
-                      className="flex items-center gap-2 text-xs font-mono relative z-10 mt-2"
-                      style={{
-                        color:
-                          pillar.color === "teal"
-                            ? "rgb(147, 229, 200)"
-                            : "rgba(232, 185, 49, 0.5)",
-                      }}
-                    >
-                      <motion.svg
-                        width="12"
-                        height="12"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        animate={{ rotate: isExpanded ? 180 : 0 }}
-                        transition={{ duration: 0.3 }}
+                    <div className="relative">
+                      <button
+                        type="button"
+                        aria-labelledby={titleId}
+                        aria-expanded={isExpanded}
+                        aria-controls={detailsId}
+                        className="absolute inset-0 z-20 cursor-pointer rounded-lg border-0 bg-transparent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+                        onClick={() => {
+                          setExpandedPillar(isExpanded ? null : i);
+                          tbSoundEngine.play(
+                            isExpanded ? "story_close" : "story_reveal"
+                          );
+                        }}
+                      />
+                      {/* Icon */}
+                      <div
+                        className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 relative z-10 transition-all duration-400"
+                        style={{
+                          background:
+                            pillar.color === "teal"
+                              ? "rgba(0, 212, 170, 0.1)"
+                              : "rgba(232, 185, 49, 0.1)",
+                          color:
+                            pillar.color === "teal"
+                              ? "var(--tb-teal)"
+                              : "var(--tb-gold)",
+                          border: `1px solid ${pillar.color === "teal" ? "rgba(0, 212, 170, 0.2)" : "rgba(232, 185, 49, 0.2)"}`,
+                          boxShadow: isExpanded
+                            ? pillar.color === "teal"
+                              ? "var(--glow-teal)"
+                              : "var(--glow-gold)"
+                            : "none",
+                        }}
                       >
-                        <path
-                          d="M6 9l6 6 6-6"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </motion.svg>
-                      {isExpanded ? "Click to collapse" : "Click to expand"}
+                        {pillar.icon}
+                      </div>
+
+                      <h3
+                        id={titleId}
+                        className={`font-display text-xl font-bold mb-3 relative z-10 ${pillar.color === "teal" ? "text-glow-teal" : "text-glow-gold"}`}
+                      >
+                        {pillar.title}
+                      </h3>
+                      <p
+                        className="text-sm leading-relaxed mb-3 relative z-10"
+                        style={{ color: "rgba(253, 248, 240, 0.6)" }}
+                      >
+                        {pillar.desc}
+                      </p>
+
+                      {/* Expand indicator */}
+                      <div
+                        className="flex items-center gap-2 text-xs font-mono relative z-10 mt-2"
+                        style={{
+                          color:
+                            pillar.color === "teal"
+                              ? "rgb(147, 229, 200)"
+                              : "rgba(232, 185, 49, 0.5)",
+                        }}
+                      >
+                        <motion.svg
+                          width="12"
+                          height="12"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          animate={{ rotate: isExpanded ? 180 : 0 }}
+                          transition={{ duration: 0.3 }}
+                        >
+                          <path
+                            d="M6 9l6 6 6-6"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </motion.svg>
+                        {isExpanded ? "Hide details" : "Show details"}
+                      </div>
                     </div>
 
-                    {/* Expanded content */}
-                    <AnimatePresence>
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{
-                            duration: 0.4,
-                            ease: [0.22, 1, 0.36, 1],
-                          }}
-                          className="overflow-hidden"
-                        >
-                          <div
-                            className="mt-4 pt-4 relative z-10"
-                            style={{
-                              borderTop: `1px solid ${pillar.color === "teal" ? "rgba(0, 212, 170, 0.2)" : "rgba(232, 185, 49, 0.2)"}`,
+                    <div
+                      id={detailsId}
+                      role="region"
+                      aria-labelledby={titleId}
+                      inert={!isExpanded}
+                    >
+                      {/* Expanded content */}
+                      <AnimatePresence>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{
+                              duration: 0.4,
+                              ease: [0.22, 1, 0.36, 1],
                             }}
+                            className="overflow-hidden"
                           >
-                            <ul className="space-y-2 mb-4">
-                              {pillar.details.map((detail, j) => (
-                                <motion.li
-                                  key={j}
-                                  className="text-sm flex items-start gap-2"
-                                  style={{ color: "rgba(253, 248, 240, 0.95)" }}
-                                  initial={{ opacity: 0, x: -10 }}
-                                  animate={{ opacity: 1, x: 0 }}
-                                  transition={{ delay: j * 0.08 }}
-                                >
-                                  <span
-                                    className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
-                                    style={{
-                                      background:
-                                        pillar.color === "teal"
-                                          ? "var(--tb-teal)"
-                                          : "var(--tb-gold)",
-                                      boxShadow: `0 0 6px ${pillar.color === "teal" ? "rgb(147, 229, 200)" : "rgba(232, 185, 49, 0.5)"}`,
-                                    }}
-                                  />
-                                  <span>{detail}</span>
-                                </motion.li>
-                              ))}
-                            </ul>
-                            <p
-                              className="text-xs italic mb-3"
+                            <div
+                              className="mt-4 pt-4 relative z-10"
                               style={{
-                                color:
-                                  pillar.color === "teal"
-                                    ? "rgb(147, 229, 200)"
-                                    : "rgba(232, 185, 49, 0.5)",
+                                borderTop: `1px solid ${pillar.color === "teal" ? "rgba(0, 212, 170, 0.2)" : "rgba(232, 185, 49, 0.2)"}`,
                               }}
                             >
-                              {pillar.quote}
-                            </p>
-                            <Link href={pillar.link}>
-                              <span
-                                className="inline-flex items-center gap-2 text-sm font-display font-bold cursor-pointer transition-all hover:gap-3"
+                              <ul className="space-y-2 mb-4">
+                                {pillar.details.map((detail, j) => (
+                                  <motion.li
+                                    key={j}
+                                    className="text-sm flex items-start gap-2"
+                                    style={{
+                                      color: "rgba(253, 248, 240, 0.95)",
+                                    }}
+                                    initial={{ opacity: 0, x: -10 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: j * 0.08 }}
+                                  >
+                                    <span
+                                      className="mt-1.5 w-1.5 h-1.5 rounded-full shrink-0"
+                                      style={{
+                                        background:
+                                          pillar.color === "teal"
+                                            ? "var(--tb-teal)"
+                                            : "var(--tb-gold)",
+                                        boxShadow: `0 0 6px ${pillar.color === "teal" ? "rgb(147, 229, 200)" : "rgba(232, 185, 49, 0.5)"}`,
+                                      }}
+                                    />
+                                    <span>{detail}</span>
+                                  </motion.li>
+                                ))}
+                              </ul>
+                              <p
+                                className="text-xs italic mb-3"
                                 style={{
                                   color:
                                     pillar.color === "teal"
-                                      ? "var(--tb-teal)"
-                                      : "var(--tb-gold)",
-                                }}
-                                onClick={e => {
-                                  e.stopPropagation();
-                                  tbSoundEngine.play("nav_click");
+                                      ? "rgb(147, 229, 200)"
+                                      : "rgba(232, 185, 49, 0.5)",
                                 }}
                               >
-                                Learn more
-                                <svg
-                                  width="14"
-                                  height="14"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
+                                {pillar.quote}
+                              </p>
+                              <Link href={pillar.link}>
+                                <span
+                                  className="inline-flex items-center gap-2 text-sm font-display font-bold cursor-pointer transition-all hover:gap-3"
+                                  style={{
+                                    color:
+                                      pillar.color === "teal"
+                                        ? "var(--tb-teal)"
+                                        : "var(--tb-gold)",
+                                  }}
+                                  onClick={e => {
+                                    e.stopPropagation();
+                                    tbSoundEngine.play("nav_click");
+                                  }}
                                 >
-                                  <path
-                                    d="M5 12h14m-7-7l7 7-7 7"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                  />
-                                </svg>
-                              </span>
-                            </Link>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                                  Learn more
+                                  <svg
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                  >
+                                    <path
+                                      d="M5 12h14m-7-7l7 7-7 7"
+                                      stroke="currentColor"
+                                      strokeWidth="2"
+                                      strokeLinecap="round"
+                                      strokeLinejoin="round"
+                                    />
+                                  </svg>
+                                </span>
+                              </Link>
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
                   </motion.div>
                 </Reveal>
               );
