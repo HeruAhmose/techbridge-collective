@@ -39,7 +39,7 @@ jobs:
         run: pnpm audit --audit-level=low
 
       - name: H.K. triage and navigator casebook evidence tests
-        run: pnpm exec vitest run client/src/lib/hkTriage.test.ts client/src/lib/navigatorCasebook.test.ts
+        run: pnpm exec vitest run client/src/lib/hkTriage.test.ts client/src/lib/navigatorCasebook.test.ts client/src/lib/nativeSoundConsent.test.ts
 
       - name: Prevent debug collector re-entry
         shell: bash

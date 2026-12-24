@@ -2,24 +2,24 @@
  * SoundToggle — Animated sound mute/unmute button
  * Shows animated waveform bars when sound is on, flat lines when muted.
  */
-import { useState, useCallback } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { motion } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
 
+const subscribe = (listener: () => void) => tbSoundEngine.subscribe(listener);
+const snapshot = () => tbSoundEngine.isEnabled();
+const serverSnapshot = () => false;
+
 export default function SoundToggle() {
-  const [muted, setMuted] = useState(true);
+  const muted = !useSyncExternalStore(subscribe, snapshot, serverSnapshot);
 
   const toggle = useCallback(() => {
-    const newMuted = !muted;
-    setMuted(newMuted);
-    if (!newMuted) {
-      tbSoundEngine.init();
-      tbSoundEngine.setMuted(false);
-      tbSoundEngine.play("nav_click");
-    } else {
+    if (tbSoundEngine.isEnabled()) {
       tbSoundEngine.setMuted(true);
+    } else if (tbSoundEngine.setMuted(false)) {
+      tbSoundEngine.play("nav_click");
     }
-  }, [muted]);
+  }, []);
 
   return (
     <button

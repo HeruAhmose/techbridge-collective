@@ -30,32 +30,121 @@ class TBSoundEngine {
   private masterGain: GainNode | null = null;
   private enabled = false;
   private volume = 0.3;
+  private generation = 0;
+  private listeners = new Set<() => void>();
 
-  async init(): Promise<void> {
-    if (this.ctx) return;
-    this.ctx = new AudioContext();
-    this.masterGain = this.ctx.createGain();
-    // Context preparation is intentionally silent. Audible output is enabled
-    // only by the explicit sound control.
-    this.masterGain.gain.value = 0;
-    this.masterGain.connect(this.ctx.destination);
+  subscribe(listener: () => void) {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
   }
 
-  setEnabled(val: boolean) {
-    this.enabled = val;
-    if (val && this.ctx?.state === "suspended") {
-      void this.ctx.resume();
+  private inform() {
+    for (const listener of this.listeners) listener();
+  }
+
+  init(): boolean {
+    // No context preparation for ordinary H.K. or navigation interactions.
+    if (!this.enabled) return false;
+    if (this.ctx) return Boolean(this.masterGain);
+    try {
+      this.ctx = new AudioContext();
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = 0;
+      this.masterGain.connect(this.ctx.destination);
+      return true;
+    } catch {
+      return false;
     }
-    if (this.masterGain) {
+  }
+
+  private retire() {
+    this.enabled = false;
+    this.generation++;
+    const output = this.masterGain;
+    const ctx = this.ctx;
+    this.masterGain = null;
+    this.ctx = null;
+    if (output) {
+      // Cancel previous gain automation and disconnect immediately. The
+      // old graph cannot leak scheduled notes into a later explicit opt-in.
+      try {
+        output.gain.cancelScheduledValues(ctx?.currentTime ?? 0);
+        output.gain.value = 0;
+      } catch {
+        /* context may already be closed */
+      }
+      try {
+        output.disconnect();
+      } catch {
+        /* already disconnected */
+      }
+    }
+    if (ctx && ctx.state !== "closed") {
+      try {
+        void ctx.close().catch(() => {});
+      } catch {
+        /* already closed */
+      }
+    }
+    this.inform();
+  }
+
+  setEnabled(val: boolean): boolean {
+    if (!val) {
+      this.retire();
+      return false;
+    }
+    if (this.enabled) return true;
+    this.enabled = true;
+    this.generation++;
+    try {
+      if (!this.init() || !this.ctx || !this.masterGain) {
+        this.retire();
+        return false;
+      }
+      const ctx = this.ctx;
+      const epoch = this.generation;
+      if (ctx.state !== "running") {
+        void ctx
+          .resume()
+          .then(() => {
+            if (
+              this.ctx === ctx &&
+              this.generation === epoch &&
+              ctx.state !== "running"
+            )
+              this.retire();
+          })
+          .catch(() => {
+            if (this.ctx === ctx && this.generation === epoch) this.retire();
+          });
+      }
+      // Keep the existing opt-in fade and cue material.
       this.masterGain.gain.linearRampToValueAtTime(
-        val ? this.volume : 0,
-        (this.ctx?.currentTime || 0) + 0.3
+        this.volume,
+        ctx.currentTime + 0.3
       );
+      this.inform();
+      return true;
+    } catch {
+      this.retire();
+      return false;
     }
   }
 
-  setMuted(muted: boolean) {
-    this.setEnabled(!muted);
+  setMuted(muted: boolean): boolean {
+    return this.setEnabled(!muted);
+  }
+
+  captureCue(type: SoundType): () => void {
+    const epoch = this.generation;
+    const permitted = this.enabled;
+    return () => {
+      if (permitted && this.enabled && this.generation === epoch)
+        this.play(type);
+    };
   }
 
   setVolume(val: number) {
@@ -76,7 +165,13 @@ class TBSoundEngine {
   }
 
   play(type: SoundType) {
-    if (!this.ctx || !this.masterGain || !this.enabled) return;
+    if (
+      !this.ctx ||
+      this.ctx.state === "closed" ||
+      !this.masterGain ||
+      !this.enabled
+    )
+      return;
     const t = this.ctx.currentTime;
 
     switch (type) {
@@ -382,9 +477,7 @@ class TBSoundEngine {
   }
 
   destroy() {
-    this.ctx?.close();
-    this.ctx = null;
-    this.masterGain = null;
+    this.retire();
   }
 }
 
