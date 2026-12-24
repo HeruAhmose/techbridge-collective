@@ -192,6 +192,7 @@ export default function HKChatBubble() {
     setInput("");
     setIsTyping(true);
     tbSoundEngine.play("hk_typing");
+    const playResponseCue = tbSoundEngine.captureCue("hk_message");
 
     window.setTimeout(() => {
       const triage = triageHKRequest(trimmed);
@@ -204,7 +205,7 @@ export default function HKChatBubble() {
       };
       setMessages(current => [...current, hkMsg]);
       setIsTyping(false);
-      tbSoundEngine.play("hk_message");
+      playResponseCue();
     }, 360);
   }, []);
 
