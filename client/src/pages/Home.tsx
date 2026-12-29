@@ -21,7 +21,6 @@ import {
   AnimatePresence,
 } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
-import Footer from "../components/Footer";
 import BridgeSVG from "../components/BridgeSVG";
 import { NAVIGATOR_CASEBOOK } from "../lib/navigatorCasebook";
 
@@ -571,7 +570,11 @@ export default function Home({
   }, []);
 
   return (
-    <div style={{ background: "var(--tb-forest)" }}>
+    <main
+      id="techbridge-main"
+      aria-labelledby="techbridge-home-title"
+      style={{ background: "var(--tb-forest)" }}
+    >
       {/* ============================================
           HERO
           ============================================ */}
@@ -2358,14 +2361,12 @@ export default function Home({
         </div>
       </section>
 
-      <Footer />
-
       <style>{`
         @keyframes rippleExpand {
           0% { transform: scale(0); opacity: 0.6; }
           100% { transform: scale(4); opacity: 0; }
         }
       `}</style>
-    </div>
+    </main>
   );
 }
