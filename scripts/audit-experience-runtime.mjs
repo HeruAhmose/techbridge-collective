@@ -497,6 +497,7 @@ try {
   }
 
   const scenarioChecks = [];
+  const homeLandmarkChecks = [];
   const privacyCues = [
     "never a password",
     "keeps no copies",
@@ -531,6 +532,28 @@ try {
       ))
     )
       throw Error("Scenario disclosure missing");
+    const landmark = await cdp.eval(`(() => {
+      const main = document.querySelector("main#techbridge-main");
+      const title = document.getElementById("techbridge-home-title");
+      const footer = document.querySelector("footer");
+      const launcher = document.querySelector('[data-hk-launcher="true"]');
+      return {
+        one: document.querySelectorAll('main,[role="main"]').length === 1,
+        named: !!main && main.getAttribute("aria-labelledby") === title?.id,
+        heading: !!main && !!title && main.contains(title),
+        cases: !!main && main.querySelectorAll("[data-scenario-choice]").length === 5,
+        chromeOutside: !!main && !!footer && !main.contains(footer) &&
+          !!launcher && !main.contains(launcher) &&
+          !!document.querySelector("nav") && !main.contains(document.querySelector("nav")),
+        visible: !!main && main.getBoundingClientRect().height > 0
+      };
+    })()`);
+    if (Object.values(landmark).some(value => !value)) {
+      throw Error(
+        "Home main landmark " + width + " " + JSON.stringify(landmark)
+      );
+    }
+    homeLandmarkChecks.push({ width, ...landmark });
     for (let i = 0; i < 5; i++) {
       await cdp.eval(
         `(() => {const b=document.querySelectorAll('[data-scenario-choice]')[${i}];b.focus({preventScroll:true});b.scrollIntoView({block:"center",behavior:"instant"});})()`
@@ -591,7 +614,11 @@ try {
   }
   await cdp.send("Emulation.setTouchEmulationEnabled", { enabled: false });
   console.log("TECHBRIDGE_SCENARIO_PRIVACY=PASS (15 native inputs)");
+  console.log(
+    "TECHBRIDGE_HOME_MAIN_LANDMARK=PASS (3 viewports; 15 native inputs)"
+  );
   const report = {
+    homeLandmarkChecks,
     scenarioChecks,
     crossingEvidence,
     initial,

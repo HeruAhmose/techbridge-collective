@@ -17,6 +17,7 @@ import {
   useRef,
 } from "react";
 import Navigation from "./components/Navigation";
+import Footer from "./components/Footer";
 import HKChatBubble from "./components/HKChatBubble";
 import BridgeProgressBar from "./components/BridgeProgressBar";
 import CinematicIntro from "./components/CinematicIntro";
@@ -211,6 +212,7 @@ function App() {
                   }
                 }}
               />
+              <Footer />
             </Route>
             <Route path="/get-help" component={GetHelp} />
             <Route path="/host-a-hub" component={HostAHub} />
