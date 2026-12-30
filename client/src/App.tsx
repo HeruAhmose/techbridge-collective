@@ -221,11 +221,14 @@ function App() {
             <Route path="/dashboard" component={Dashboard} />
             <Route>
               <div
+                role="main"
+                aria-labelledby="techbridge-not-found-title"
                 className="min-h-screen flex items-center justify-center"
                 style={{ background: "#0F2B1F" }}
               >
                 <div className="text-center">
                   <h1
+                    id="techbridge-not-found-title"
                     className="font-display text-7xl font-bold mb-4"
                     style={{ color: "#C9A227" }}
                   >

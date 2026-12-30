@@ -8,7 +8,7 @@ import { Photo } from "@/components/Photo";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
-import Footer from "../components/Footer";
+import SecondaryPageFrame from "../components/SecondaryPageFrame";
 
 const IMAGES = {
   heroBridge: "/images/techbridge/tb-hero-bridge-UbQzT3Yxdjbgg9ttB4ndQo.webp",
@@ -314,7 +314,7 @@ export default function GetHelp() {
   const [expandedStory, setExpandedStory] = useState<number | null>(null);
 
   return (
-    <div style={{ background: "var(--tb-forest)", color: "var(--tb-cream)" }}>
+    <SecondaryPageFrame headingId="techbridge-help-title">
       {/* ============================================
           HERO — "The technology is live."
           ============================================ */}
@@ -338,7 +338,10 @@ export default function GetHelp() {
             >
               TechBridge Collective · Digital help
             </div>
-            <h1 className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-8 max-w-4xl">
+            <h1
+              id="techbridge-help-title"
+              className="font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.95] mb-8 max-w-4xl"
+            >
               Where did you <em>get stuck?</em>
             </h1>
             <PagePrelude chapter="help" />
@@ -1249,8 +1252,6 @@ export default function GetHelp() {
           </Reveal>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </SecondaryPageFrame>
   );
 }

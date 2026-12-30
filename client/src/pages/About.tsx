@@ -8,7 +8,7 @@ import "./about-crossing.css";
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
-import Footer from "../components/Footer";
+import SecondaryPageFrame from "../components/SecondaryPageFrame";
 
 const CDN = {
   hk: "/images/hk/HK_avatar_1024.jpg",
@@ -136,7 +136,7 @@ export default function About() {
   }, []);
 
   return (
-    <div style={{ background: "var(--tb-forest)", color: "var(--tb-cream)" }}>
+    <SecondaryPageFrame headingId="techbridge-about-title">
       <section
         data-editorial-hero
         className="about-crossing-hero"
@@ -754,8 +754,6 @@ export default function About() {
           </Reveal>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </SecondaryPageFrame>
   );
 }

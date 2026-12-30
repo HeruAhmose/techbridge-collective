@@ -1045,7 +1045,137 @@ try {
     JSON.stringify(launcherClearance)
   );
 
+  // Every mounted public route has one named main landmark, excluding
+  // shared navigation/footer and the independent H.K. launcher.
+  const routeLandmarks = [];
+  const routeExpected = [
+    ["/", "techbridge-home-title", true],
+    ["/get-help", "techbridge-help-title", true],
+    ["/host-a-hub", "techbridge-host-title", true],
+    ["/impact", "techbridge-impact-title", true],
+    ["/about", "techbridge-about-title", true],
+    ["/dashboard", "techbridge-dashboard-title", true],
+    ["/qa-unmatched-route", "techbridge-not-found-title", false],
+  ];
+  await cdp.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [768, 1024],
+    [1440, 900],
+  ]) {
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    for (const [path, headingId, expectFooter] of routeExpected) {
+      const entered = await cdp.send("Page.navigate", {
+        url: new URL(path, BASE).href,
+      });
+      if (entered?.errorText) throw Error("Landmark navigation failed " + path);
+      let state;
+      for (let attempt = 0; attempt < 80; attempt++) {
+        try {
+          state = await cdp.eval(`(() => {
+            const heading=document.querySelector('h1');
+            const main=[...document.querySelectorAll('main,[role=main]')];
+            const named=main[0]?.getAttribute('aria-labelledby');
+            const label=named?document.getElementById(named):null;
+            return {path:location.pathname,heading:heading?.id,headingText:heading?.innerText,
+              count:main.length,named,ownsHeading:!!heading&&main[0]?.contains(heading),
+              namedByHeading:!!heading&&label===heading,ownsFooter:!!main[0]?.querySelector('footer'),
+              ownsNavigation:!!document.querySelector('nav')&&!!main[0]?.contains(document.querySelector('nav')),
+              ownsLauncher:!!main[0]?.querySelector('[data-hk-launcher]'),footers:document.querySelectorAll('footer').length,
+              overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),
+              sound:[...document.querySelectorAll('button[aria-label*="sounds"]')].every(a=>a.getAttribute('aria-pressed')==='false')};
+          })()`);
+        } catch {}
+        if (
+          state?.path === path &&
+          state.headingText &&
+          state.heading === headingId
+        )
+          break;
+        await sleep(125);
+      }
+      if (
+        state?.path !== path ||
+        state.heading !== headingId ||
+        state.count !== 1 ||
+        state.named !== headingId ||
+        !state.ownsHeading ||
+        !state.namedByHeading ||
+        state.ownsFooter ||
+        state.ownsNavigation ||
+        state.ownsLauncher ||
+        state.footers !== (expectFooter ? 1 : 0) ||
+        state.overflow > 1 ||
+        !state.sound
+      )
+        throw Error(
+          "Named main landmark regression " +
+            width +
+            " " +
+            path +
+            ": " +
+            JSON.stringify(state)
+        );
+      let chapter = null;
+      if (
+        ["/get-help", "/host-a-hub", "/impact", "/dashboard"].includes(path)
+      ) {
+        const p = await cdp.eval(`(() => {
+          const a=[...document.querySelectorAll('button')].find(a=>a.textContent.trim()==='Play chapter');
+          if(!a)return null;
+          a.scrollIntoView({block:'center',behavior:'instant'});a.focus({preventScroll:true});
+          const r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+          return {x,y,hit:a.contains(document.elementFromPoint(x,y)),focus:document.activeElement===a};
+        })()`);
+        if (!p?.hit || !p.focus)
+          throw Error("Chapter control lost focus or hit " + path);
+        await cdp.send("Input.dispatchKeyEvent", {
+          type: "keyDown",
+          key: "Enter",
+          code: "Enter",
+          text: "\r",
+          unmodifiedText: "\r",
+          windowsVirtualKeyCode: 13,
+        });
+        await cdp.send("Input.dispatchKeyEvent", {
+          type: "keyUp",
+          key: "Enter",
+          code: "Enter",
+          windowsVirtualKeyCode: 13,
+        });
+        await sleep(250);
+        chapter = await cdp.eval(`(() => {
+          const a=[...document.querySelectorAll('button')].find(a=>a.textContent.trim()==='Close opening');
+          return {expanded:a?.getAttribute('aria-expanded')==='true',focus:document.activeElement===a,
+            within:!!a?.closest('main,[role=main]')};
+        })()`);
+        if (!chapter.expanded || !chapter.focus || !chapter.within)
+          throw Error(
+            "Chapter activation regression " +
+              path +
+              ": " +
+              JSON.stringify(chapter)
+          );
+      }
+      routeLandmarks.push({ width, height, path, state, chapter });
+    }
+  }
+  await cdp.send("Emulation.clearDeviceMetricsOverride");
+  console.log(
+    "TECHBRIDGE_ALL_ROUTE_MAIN_LANDMARKS=PASS",
+    JSON.stringify(routeLandmarks)
+  );
+
   const report = {
+    routeLandmarks,
     launcherClearance,
     menuResults,
     companionResults,

@@ -14,7 +14,7 @@ import { Photo } from "@/components/Photo";
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
-import Footer from "../components/Footer";
+import SecondaryPageFrame from "../components/SecondaryPageFrame";
 import { NAVIGATOR_CASEBOOK } from "../lib/navigatorCasebook";
 
 const CDN = {
@@ -185,7 +185,7 @@ export default function Impact() {
   const [expandedScenario, setExpandedScenario] = useState<number | null>(null);
 
   return (
-    <div style={{ background: "var(--tb-forest)", color: "var(--tb-cream)" }}>
+    <SecondaryPageFrame headingId="techbridge-impact-title">
       {/* HERO */}
       <section
         data-editorial-hero
@@ -207,7 +207,10 @@ export default function Impact() {
             >
               TechMinutes® Impact Framework
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.05] mb-6 max-w-4xl">
+            <h1
+              id="techbridge-impact-title"
+              className="font-display text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.05] mb-6 max-w-4xl"
+            >
               Every minute <span className="text-glow-gold">measured</span>,
               <br />
               every connection <span className="text-glow-teal">counted</span>
@@ -1177,8 +1180,6 @@ export default function Impact() {
           </Reveal>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </SecondaryPageFrame>
   );
 }
