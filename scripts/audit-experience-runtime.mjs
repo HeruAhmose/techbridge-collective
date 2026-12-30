@@ -750,7 +750,158 @@ try {
     JSON.stringify(companionResults)
   );
 
+  // A fixed mobile menu must scroll independently of the page on short screens.
+  // Exercise every visible menu control and trusted CTA inputs without navigating externally.
+  await cdp.send("Input.dispatchKeyEvent", {
+    type: "keyDown",
+    key: "Escape",
+    code: "Escape",
+    windowsVirtualKeyCode: 27,
+  });
+  await cdp.send("Input.dispatchKeyEvent", {
+    type: "keyUp",
+    key: "Escape",
+    code: "Escape",
+    windowsVirtualKeyCode: 27,
+  });
+  await sleep(400);
+  const menuResults = [];
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [844, 390],
+  ]) {
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    await sleep(400);
+    const toggle = await cdp.eval(`(() => {
+      if (document.querySelector('dialog[open]')) throw Error('Portal still open');
+      const button = document.querySelector('button[aria-label="Toggle menu"]');
+      const r = button.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      return { x, y, hit: button.contains(document.elementFromPoint(x,y)) };
+    })()`);
+    if (!toggle.hit) throw Error("Mobile menu toggle hit failure " + width);
+    await cdp.send("Input.dispatchMouseEvent", {
+      type: "mousePressed",
+      button: "left",
+      clickCount: 1,
+      x: toggle.x,
+      y: toggle.y,
+    });
+    await cdp.send("Input.dispatchMouseEvent", {
+      type: "mouseReleased",
+      button: "left",
+      clickCount: 1,
+      x: toggle.x,
+      y: toggle.y,
+    });
+    await sleep(950);
+    const controls = await cdp.eval(`(() => {
+      const menu = document.querySelector('button[aria-label="Toggle menu"]').closest('nav').nextElementSibling;
+      const targets = [...menu.querySelectorAll('a[href],button')];
+      return targets.map(a => {
+        a.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+        a.focus({preventScroll:true});
+        const r = a.getBoundingClientRect();
+        const hit = a.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+        return {label:a.innerText||a.getAttribute('aria-label'),href:a.getAttribute('href'),hit,
+          focus:document.activeElement===a,visible:r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1};
+      });
+    })()`);
+    if (
+      controls.length !== 9 ||
+      controls.some(c => !c.hit || !c.focus || !c.visible)
+    )
+      throw Error(
+        "Mobile menu control clipping " +
+          width +
+          "x" +
+          height +
+          ": " +
+          JSON.stringify(controls)
+      );
+    const ctaPoint = await cdp.eval(`(() => {
+      const menu = document.querySelector('button[aria-label="Toggle menu"]').closest('nav').nextElementSibling;
+      const a = [...menu.querySelectorAll('a[href]')].find(a=>a.getAttribute('href')==="https://calendly.com/aitconsult22/30min");
+      a.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+      a.focus({preventScroll:true});
+      const r = a.getBoundingClientRect();
+      window.__menuCTA=[];
+      a.addEventListener('click',event=>{
+        window.__menuCTA.push({trusted:event.isTrusted,href:a.getAttribute('href')});
+        event.preventDefault();
+      });
+      return {x:r.left+r.width/2,y:r.top+r.height/2};
+    })()`);
+    await cdp.send("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: "Enter",
+      code: "Enter",
+      windowsVirtualKeyCode: 13,
+    });
+    await cdp.send("Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key: "Enter",
+      code: "Enter",
+      windowsVirtualKeyCode: 13,
+    });
+    await cdp.send("Input.dispatchMouseEvent", {
+      type: "mousePressed",
+      button: "left",
+      clickCount: 1,
+      x: ctaPoint.x,
+      y: ctaPoint.y,
+    });
+    await cdp.send("Input.dispatchMouseEvent", {
+      type: "mouseReleased",
+      button: "left",
+      clickCount: 1,
+      x: ctaPoint.x,
+      y: ctaPoint.y,
+    });
+    const activations = await cdp.eval("window.__menuCTA");
+    if (
+      activations.length !== 2 ||
+      activations.some(
+        a => !a.trusted || a.href !== "https://calendly.com/aitconsult22/30min"
+      )
+    )
+      throw Error(
+        "Mobile menu CTA activation failure " +
+          width +
+          ": " +
+          JSON.stringify(activations)
+      );
+    menuResults.push({ width, height, controls, activations });
+    await cdp.send("Input.dispatchMouseEvent", {
+      type: "mousePressed",
+      button: "left",
+      clickCount: 1,
+      x: toggle.x,
+      y: toggle.y,
+    });
+    await cdp.send("Input.dispatchMouseEvent", {
+      type: "mouseReleased",
+      button: "left",
+      clickCount: 1,
+      x: toggle.x,
+      y: toggle.y,
+    });
+    await sleep(500);
+  }
+  await cdp.send("Emulation.clearDeviceMetricsOverride");
+  console.log(
+    "MOBILE_MENU_CONTROL_REACHABILITY=PASS",
+    JSON.stringify(menuResults)
+  );
+
   const report = {
+    menuResults,
     companionResults,
     homeLandmarkChecks,
     scenarioChecks,
