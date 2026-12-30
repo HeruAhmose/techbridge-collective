@@ -243,7 +243,7 @@ export default function Navigation() {
 
           {/* Mobile Hamburger Button — proper 3-line icon */}
           <button
-            className="lg:hidden relative w-10 h-10 flex items-center justify-center rounded-lg transition-all duration-300"
+            className="lg:hidden relative w-11 h-11 flex items-center justify-center rounded-lg transition-all duration-300"
             style={{
               background: mobileOpen
                 ? "rgba(232, 185, 49, 0.1)"
@@ -295,7 +295,11 @@ export default function Navigation() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="fixed inset-0 z-40 lg:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain lg:hidden"
+            style={{
+              background: "rgba(10, 31, 20, 0.98)",
+              backdropFilter: "blur(30px)",
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -304,16 +308,12 @@ export default function Navigation() {
             {/* Backdrop */}
             <div
               className="absolute inset-0"
-              style={{
-                background: "rgba(10, 31, 20, 0.98)",
-                backdropFilter: "blur(30px)",
-              }}
               onClick={() => setMobileOpen(false)}
             />
 
             {/* Menu content */}
             <motion.div
-              className="relative pt-24 px-8 flex flex-col gap-1"
+              className="relative pt-8 px-8 pb-8 flex flex-col gap-1"
               initial={{ y: -20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -20, opacity: 0 }}
