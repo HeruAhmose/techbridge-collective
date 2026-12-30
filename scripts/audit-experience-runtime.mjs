@@ -900,7 +900,153 @@ try {
     JSON.stringify(menuResults)
   );
 
+  // The fixed launcher tooltip wrapper must never swallow page controls in
+  // its transparent area. Exercise actual short-landscape pages while the
+  // tooltip is present, plus the real interactive H.K. button.
+  await cdp.send("Emulation.setDeviceMetricsOverride", {
+    width: 844,
+    height: 390,
+    deviceScaleFactor: 1,
+    mobile: false,
+  });
+  const launcherClearance = [];
+  for (const path of ["/get-help", "/host-a-hub", "/impact"]) {
+    const url = new URL(path, BASE).href;
+    const entered = await cdp.send("Page.navigate", { url });
+    if (entered?.errorText)
+      throw Error("Cannot load launcher clearance route " + path);
+    let tooltipReady = false;
+    for (let attempt = 0; attempt < 80; attempt++) {
+      try {
+        tooltipReady = await cdp.eval(`(() => {
+          if (location.href !== ${JSON.stringify(url)}) return false;
+          const k=document.querySelector('[data-hk-launcher]');
+          const tooltip=k?.parentElement?.querySelector('.pointer-events-none.relative');
+          return !!tooltip && getComputedStyle(tooltip).display!=='none' &&
+            [...document.querySelectorAll('button')].some(a=>a.textContent.trim()==='Play chapter');
+        })()`);
+      } catch {}
+      if (tooltipReady) break;
+      await sleep(125);
+    }
+    if (!tooltipReady)
+      throw Error("Launcher tooltip did not become visible " + path);
+    const chapter = await cdp.eval(`(() => {
+      const a=[...document.querySelectorAll('button')].find(a=>a.textContent.trim()==='Play chapter');
+      a.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+      return true;
+    })()`);
+    if (!chapter) throw Error("Chapter control missing " + path);
+    await sleep(300);
+    const chapterPoint = await cdp.eval(`(() => {
+      const a=[...document.querySelectorAll('button')].find(a=>a.textContent.trim()==='Play chapter');
+      const r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      const k=document.querySelector('[data-hk-launcher]');
+      const tip=k.parentElement.querySelector('.pointer-events-none.relative');
+      return {x,y,hit:a.contains(document.elementFromPoint(x,y)),tooltip:!!tip&&getComputedStyle(tip).display!=='none',wrapperPointer:getComputedStyle(k.parentElement).pointerEvents};
+    })()`);
+    if (
+      !chapterPoint.hit ||
+      !chapterPoint.tooltip ||
+      chapterPoint.wrapperPointer !== "none"
+    )
+      throw Error(
+        "Launcher blocks short-landscape page control " +
+          path +
+          ": " +
+          JSON.stringify(chapterPoint)
+      );
+    await cdp.send("Input.dispatchMouseEvent", {
+      type: "mousePressed",
+      button: "left",
+      clickCount: 1,
+      x: chapterPoint.x,
+      y: chapterPoint.y,
+    });
+    await cdp.send("Input.dispatchMouseEvent", {
+      type: "mouseReleased",
+      button: "left",
+      clickCount: 1,
+      x: chapterPoint.x,
+      y: chapterPoint.y,
+    });
+    await sleep(250);
+    const expanded = await cdp.eval(
+      `[...document.querySelectorAll('button')].some(a=>a.textContent.trim()==='Close opening'&&a.getAttribute('aria-expanded')==='true')`
+    );
+    if (!expanded)
+      throw Error("Chapter did not expand through native pointer " + path);
+    const launcher = await cdp.eval(`(() => {
+      const k=document.querySelector('[data-hk-launcher]');
+      const r=k.getBoundingClientRect();
+      k.focus({preventScroll:true});
+      return {hit:k.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)),focus:document.activeElement===k,pointer:getComputedStyle(k).pointerEvents,expanded:k.getAttribute('aria-expanded')};
+    })()`);
+    if (
+      !launcher.hit ||
+      !launcher.focus ||
+      launcher.pointer !== "auto" ||
+      launcher.expanded !== "false"
+    )
+      throw Error(
+        "Actual H.K. launcher lost input access " +
+          path +
+          ": " +
+          JSON.stringify(launcher)
+      );
+    await cdp.send("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: "Enter",
+      code: "Enter",
+      text: "\r",
+      unmodifiedText: "\r",
+      windowsVirtualKeyCode: 13,
+    });
+    await cdp.send("Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key: "Enter",
+      code: "Enter",
+      windowsVirtualKeyCode: 13,
+    });
+    await sleep(450);
+    const dialogOpen = await cdp.eval(
+      `document.querySelector('[data-hk-launcher]').getAttribute('aria-expanded')==='true' && !!document.querySelector('[role="dialog"][aria-label="H.K. Help Desk Architect"]')`
+    );
+    if (!dialogOpen) throw Error("H.K. keyboard launch failed " + path);
+    await cdp.send("Input.dispatchKeyEvent", {
+      type: "keyDown",
+      key: "Escape",
+      code: "Escape",
+      windowsVirtualKeyCode: 27,
+    });
+    await cdp.send("Input.dispatchKeyEvent", {
+      type: "keyUp",
+      key: "Escape",
+      code: "Escape",
+      windowsVirtualKeyCode: 27,
+    });
+    await sleep(450);
+    const restored = await cdp.eval(
+      `(() => {const k=document.querySelector('[data-hk-launcher]');return k.getAttribute('aria-expanded')==='false'&&document.activeElement===k;})()`
+    );
+    if (!restored) throw Error("H.K. focus not restored on Escape " + path);
+    launcherClearance.push({
+      path,
+      chapterPoint,
+      expanded,
+      launcher,
+      dialogOpen,
+      restored,
+    });
+  }
+  await cdp.send("Emulation.clearDeviceMetricsOverride");
+  console.log(
+    "HK_LAUNCHER_POINTER_CLEARANCE=PASS",
+    JSON.stringify(launcherClearance)
+  );
+
   const report = {
+    launcherClearance,
     menuResults,
     companionResults,
     homeLandmarkChecks,

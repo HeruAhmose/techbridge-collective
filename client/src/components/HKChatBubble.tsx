@@ -222,7 +222,7 @@ export default function HKChatBubble() {
   return (
     <>
       {/* Floating Chat Bubble */}
-      <div className="fixed bottom-4 right-3 z-[2147483200] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
+      <div className="pointer-events-none fixed bottom-4 right-3 z-[2147483200] flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
         {/* Tooltip */}
         <AnimatePresence>
           {showTooltip && !isOpen && (
@@ -259,7 +259,7 @@ export default function HKChatBubble() {
           ref={toggleButtonRef}
           onClick={toggleChat}
           data-hk-launcher="true"
-          className="relative flex h-16 items-center gap-2 rounded-full p-1 pr-3 text-left shadow-2xl sm:gap-3 sm:p-1.5 sm:pr-4"
+          className="pointer-events-auto relative flex h-16 items-center gap-2 rounded-full p-1 pr-3 text-left shadow-2xl sm:gap-3 sm:p-1.5 sm:pr-4"
           style={{
             background:
               "linear-gradient(120deg, rgba(8, 29, 19, 0.97), rgba(24, 72, 50, 0.98))",
