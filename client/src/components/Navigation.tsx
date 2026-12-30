@@ -63,6 +63,7 @@ export default function Navigation() {
       <nav
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
         style={{
+          zIndex: mobileOpen ? 2147483301 : undefined,
           background: scrolled
             ? "rgba(10, 31, 20, 0.98)"
             : "rgba(10, 31, 20, 0.92)",
@@ -297,6 +298,7 @@ export default function Navigation() {
           <motion.div
             className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto overscroll-contain lg:hidden"
             style={{
+              zIndex: 2147483300,
               background: "rgba(10, 31, 20, 0.98)",
               backdropFilter: "blur(30px)",
             }}
