@@ -1780,29 +1780,72 @@ html[data-trai-v5-internal="true"]::view-transition-new(root) {
 
   // Estate companion contract: public chapter links, never new transport IDs.
   var ESTATE_COMPANION_REVISION = "TRAI-public-connectivity-r01";
-  var ESTATE_COMPANION_SHA256 = "9a0696f9220419d2a2fa313a4dad9b1c8092a495292f66fc340f0e539ab497c3";
-  var ESTATE_COMPANION_FALLBACK = [{"id":"nu-ta-meri","label":"Nu Ta Meri · Meridian arrival","url":"https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival"},{"id":"trai-coin","label":"TRAI Coin · Decision ledger","url":"https://heruahmose.github.io/trai-portfolio/trai-coin/#decision-ledger"},{"id":"aether-public-lab","label":"Aether Genesis · Public resonance lab","url":"https://heruahmose.github.io/trai-portfolio/research/#aether-resonance-lab"},{"id":"living-blueprint","label":"The Living Blueprint · Venture directory","url":"https://heruahmose.github.io/trai-portfolio/studio/index.html#ventures"}];
+  var ESTATE_COMPANION_SHA256 =
+    "9a0696f9220419d2a2fa313a4dad9b1c8092a495292f66fc340f0e539ab497c3";
+  var ESTATE_COMPANION_FALLBACK = [
+    {
+      id: "nu-ta-meri",
+      label: "Nu Ta Meri · Meridian arrival",
+      url: "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
+    },
+    {
+      id: "trai-coin",
+      label: "TRAI Coin · Decision ledger",
+      url: "https://heruahmose.github.io/trai-portfolio/trai-coin/#decision-ledger",
+    },
+    {
+      id: "aether-public-lab",
+      label: "Aether Genesis · Public resonance lab",
+      url: "https://heruahmose.github.io/trai-portfolio/research/#aether-resonance-lab",
+    },
+    {
+      id: "living-blueprint",
+      label: "The Living Blueprint · Venture directory",
+      url: "https://heruahmose.github.io/trai-portfolio/studio/index.html#ventures",
+    },
+  ];
 
   function getEstateCompanions(manifest) {
     var items = manifest && manifest.companions;
     // Mixed-version / invalid registry cannot supply arbitrary navigation.
     // A baked-in exact public allowlist keeps the native links available.
-    if (manifest && manifest.registryRevision === ESTATE_COMPANION_REVISION &&
-        manifest.registrySha256 === ESTATE_COMPANION_SHA256 &&
-        Array.isArray(items) && items.length === ESTATE_COMPANION_FALLBACK.length &&
-        items.every(function (item, i) {
-          var expected = ESTATE_COMPANION_FALLBACK[i];
-          return item && item.id === expected.id && item.label === expected.label && item.url === expected.url;
-        })) return items.map(function (item) { return { id:item.id, label:item.label, url:item.url }; });
-    return ESTATE_COMPANION_FALLBACK.map(function (item) { return { id:item.id, label:item.label, url:item.url }; });
+    if (
+      manifest &&
+      manifest.registryRevision === ESTATE_COMPANION_REVISION &&
+      manifest.registrySha256 === ESTATE_COMPANION_SHA256 &&
+      Array.isArray(items) &&
+      items.length === ESTATE_COMPANION_FALLBACK.length &&
+      items.every(function (item, i) {
+        var expected = ESTATE_COMPANION_FALLBACK[i];
+        return (
+          item &&
+          item.id === expected.id &&
+          item.label === expected.label &&
+          item.url === expected.url
+        );
+      })
+    )
+      return items.map(function (item) {
+        return { id: item.id, label: item.label, url: item.url };
+      });
+    return ESTATE_COMPANION_FALLBACK.map(function (item) {
+      return { id: item.id, label: item.label, url: item.url };
+    });
   }
 
   function isEstateCompanionAnchor(anchor) {
-    return !!(anchor && anchor.dataset && anchor.dataset.traiEstateStop === "true" &&
+    return !!(
+      anchor &&
+      anchor.dataset &&
+      anchor.dataset.traiEstateStop === "true" &&
       anchor.closest(".trai-v5-companions") &&
       ESTATE_COMPANION_FALLBACK.some(function (item) {
-        return anchor.getAttribute("href") === item.url && anchor.dataset.traiEstateId === item.id;
-      }));
+        return (
+          anchor.getAttribute("href") === item.url &&
+          anchor.dataset.traiEstateId === item.id
+        );
+      })
+    );
   }
 
   function mountEstateCompanions(index) {
