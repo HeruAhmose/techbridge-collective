@@ -7,7 +7,7 @@ import { Photo } from "@/components/Photo";
 import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
-import Footer from "../components/Footer";
+import SecondaryPageFrame from "../components/SecondaryPageFrame";
 
 const CDN = {
   hub: "/images/techbridge/hub-exterior-Dp9FtPxyv99F7AzXgr44Ue.webp",
@@ -204,7 +204,7 @@ const TIMELINE = [
 
 export default function HostAHub() {
   return (
-    <div style={{ background: "var(--tb-forest)", color: "var(--tb-cream)" }}>
+    <SecondaryPageFrame headingId="techbridge-host-title">
       {/* HERO */}
       <section
         data-editorial-hero
@@ -226,7 +226,10 @@ export default function HostAHub() {
             >
               Partner With Us
             </div>
-            <h1 className="font-display text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.05] mb-6 max-w-4xl">
+            <h1
+              id="techbridge-host-title"
+              className="font-display text-4xl sm:text-5xl md:text-7xl font-bold leading-[1.05] mb-6 max-w-4xl"
+            >
               Host a <span className="text-glow-gold">TechBridge Hub</span>
             </h1>
             <PagePrelude chapter="hub" />
@@ -571,8 +574,6 @@ export default function HostAHub() {
           </Reveal>
         </div>
       </section>
-
-      <Footer />
-    </div>
+    </SecondaryPageFrame>
   );
 }
