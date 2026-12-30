@@ -617,7 +617,141 @@ try {
   console.log(
     "TECHBRIDGE_HOME_MAIN_LANDMARK=PASS (3 viewports; 15 native inputs)"
   );
+  // Start an independent fresh-home portal audit after the original checks.
+  await cdp.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  const companionHome = new URL("/", BASE).href;
+  const companionNavigation = await cdp.send("Page.navigate", {
+    url: companionHome,
+  });
+  if (companionNavigation?.errorText)
+    throw new Error("Companion audit home navigation failed");
+  let companionPortalReady = false;
+  for (let attempt = 0; attempt < 80; attempt++) {
+    try {
+      companionPortalReady = await cdp.eval(`(() => {
+        if (location.href !== ${JSON.stringify(companionHome)}) return false;
+        if (document.querySelector('dialog[open] .trai-v5-companions')) return true;
+        const launcher = document.querySelector('.trai-v5-launcher');
+        if (launcher && !document.querySelector('dialog[open]')) launcher.click();
+        return !!document.querySelector('dialog[open] .trai-v5-companions');
+      })()`);
+    } catch {}
+    if (companionPortalReady) break;
+    await sleep(125);
+  }
+  if (!companionPortalReady)
+    throw new Error("Companion audit portal did not open");
+  // R01 companion links: exercise actual hosted Chromium DOM and native keyboard activation.
+  // Deliberately prevent the final navigation in this audit only, after checking
+  // whether application handlers intercepted it. No production endpoint is invoked.
+  const companionExpected = [
+    {
+      id: "nu-ta-meri",
+      label: "Nu Ta Meri · Meridian arrival",
+      url: "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival",
+    },
+    {
+      id: "trai-coin",
+      label: "TRAI Coin · Decision ledger",
+      url: "https://heruahmose.github.io/trai-portfolio/trai-coin/#decision-ledger",
+    },
+    {
+      id: "aether-public-lab",
+      label: "Aether Genesis · Public resonance lab",
+      url: "https://heruahmose.github.io/trai-portfolio/research/#aether-resonance-lab",
+    },
+    {
+      id: "living-blueprint",
+      label: "The Living Blueprint · Venture directory",
+      url: "https://heruahmose.github.io/trai-portfolio/studio/index.html#ventures",
+    },
+  ];
+  const companionResults = [];
+  await cdp.send("Emulation.setEmulatedMedia", {
+    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
+  });
+  for (const width of [320, 390, 1440]) {
+    await cdp.send("Emulation.setDeviceMetricsOverride", {
+      width,
+      height: width === 320 ? 568 : width === 390 ? 844 : 1000,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
+    const links = await cdp.eval(
+      `Array.from(document.querySelectorAll('dialog[open] .trai-v5-companions a')).map(a => ({id:a.dataset.traiEstateId,label:a.textContent,url:a.getAttribute('href')}))`
+    );
+    if (JSON.stringify(links) !== JSON.stringify(companionExpected))
+      throw new Error(
+        "Estate companion identity mismatch at " +
+          width +
+          ": " +
+          JSON.stringify(links)
+      );
+    for (const item of companionExpected) {
+      const rect = await cdp.eval(`(() => {
+        const a = document.querySelector('dialog[open] .trai-v5-companions a[data-trai-estate-id="' + ${JSON.stringify(item.id)} + '"]');
+        a.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}); a.focus({preventScroll:true});
+        const r = a.getBoundingClientRect();
+        const hit = document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+        window.__companionActivation = null;
+        a.addEventListener('click',event=>{
+          window.__companionActivation={trusted:event.isTrusted,defaultPrevented:event.defaultPrevented,href:a.getAttribute('href')};
+          event.preventDefault();
+        },{once:true});
+        return {focus:document.activeElement===a,hit:hit===a||a.contains(hit),width:r.width,height:r.height,left:r.left,right:r.right,viewport:innerWidth,overflow:document.documentElement.scrollWidth>innerWidth+2};
+      })()`);
+      if (
+        !rect.focus ||
+        !rect.hit ||
+        rect.height < 43 ||
+        rect.width <= 0 ||
+        rect.left < -1 ||
+        rect.right > rect.viewport + 2 ||
+        rect.overflow
+      )
+        throw new Error(
+          "Estate companion focus/reflow failure " +
+            width +
+            " " +
+            item.id +
+            ": " +
+            JSON.stringify(rect)
+        );
+      await cdp.send("Input.dispatchKeyEvent", {
+        type: "keyDown",
+        key: "Enter",
+        code: "Enter",
+        windowsVirtualKeyCode: 13,
+      });
+      await cdp.send("Input.dispatchKeyEvent", {
+        type: "keyUp",
+        key: "Enter",
+        code: "Enter",
+        windowsVirtualKeyCode: 13,
+      });
+      const activation = await cdp.eval(`window.__companionActivation`);
+      if (
+        !activation?.trusted ||
+        activation.defaultPrevented ||
+        activation.href !== item.url
+      )
+        throw new Error(
+          "Estate companion native activation was intercepted: " +
+            JSON.stringify(activation)
+        );
+      companionResults.push({ width, id: item.id, rect, activation });
+    }
+  }
+  await cdp.send("Emulation.clearDeviceMetricsOverride");
+  console.log(
+    "TRAI_COMPANION_NATIVE_LINKS=PASS (12 trusted keyboard activations; 320/390/1440; reduced motion)",
+    JSON.stringify(companionResults)
+  );
+
   const report = {
+    companionResults,
     homeLandmarkChecks,
     scenarioChecks,
     crossingEvidence,
