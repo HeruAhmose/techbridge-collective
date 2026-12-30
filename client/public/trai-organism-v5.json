@@ -12,11 +12,13 @@
       "skin": "lineage",
       "accent": "#D6A33A",
       "secondary": "#7DD3FC",
-      "thesis": "The human story, research practice, work, and lineage behind the wider TRAI organism.",
-      "synopsis": "Peoples Portfolio is the canonical personal portfolio world. It presents Jonathan Peoples as founder, researcher, builder, and community technologist without conflating that human story with the TRAI systems architecture.",
+      "thesis": "Public professional portfolio and documented project index.",
+      "synopsis": "A public professional portfolio presenting the human story, project evidence and lineage; not a live service integration.",
       "transitionLine": "Golden threads converge into the human story that anchors the organism.",
       "index": "GATE",
-      "kind": "gate"
+      "kind": "gate",
+      "websiteAvailability": "public-page",
+      "initiativeStage": "public-portfolio"
     },
     {
       "id": "trai",
@@ -27,11 +29,13 @@
       "skin": "orbit",
       "accent": "#D9AB45",
       "secondary": "#5E86C9",
-      "thesis": "The systems world: ventures, sovereignty architecture, research, and regenerative connections.",
-      "synopsis": "TRAI is the organism map rather than the personal portfolio. It connects materials, cybersecurity, community infrastructure, biological products, identity, mobility, and regenerative return as coordinated sovereign systems.",
+      "thesis": "Public initiative architecture and venture directory.",
+      "synopsis": "A public portfolio connects the initiative’s concepts and research; this directory does not certify active operations for every venture.",
       "transitionLine": "Sovereign orbital fields collapse into a crystalline route, carrying the living architecture between worlds.",
       "index": "ESTATE",
-      "kind": "estate"
+      "kind": "estate",
+      "websiteAvailability": "public-page",
+      "initiativeStage": "public-initiative-portfolio"
     },
     {
       "id": "tamerian",
@@ -42,14 +46,16 @@
       "skin": "crystal",
       "accent": "#D6A33A",
       "secondary": "#39C6C9",
-      "thesis": "Advanced material research where carbon systems meet crystalline structure and energy-harvesting design.",
-      "synopsis": "Tamerian Materials is the materials-science world of the organism. Its native cinematic experience remains intact; the organism adapter adds only a matched carbon-to-crystal gateway around that experience.",
+      "thesis": "Materials research and proposed applications.",
+      "synopsis": "Materials research, proposed structures and explanatory demonstrations; no physical performance qualification asserted.",
       "transitionLine": "Orbital systems fracture into carbon vectors, then lock into a luminous crystalline lattice.",
       "kind": "organ",
       "index": "01",
       "organ": "Skeleton",
       "domain": "Material sovereignty",
-      "status": "U.S. provisional filed"
+      "status": "U.S. provisional filed",
+      "websiteAvailability": "public-page",
+      "initiativeStage": "research-concept"
     },
     {
       "id": "bluegold",
@@ -60,14 +66,16 @@
       "skin": "phi",
       "accent": "#F0C463",
       "secondary": "#5E86C9",
-      "thesis": "A Fibonacci-indexed formulation and cultural world built around the Blue-Gold Daily concept.",
-      "synopsis": "True Mélange Φ combines formulation architecture, evidence boundaries, ritual language, and a sovereignty loop. The Φ layers are presented as a precise system in which mythology, sensory design, and documented function remain clearly distinguished.",
+      "thesis": "Pre-launch True Mélange Φ beverage concept.",
+      "synopsis": "Formulation and cultural design concept; no finished retail product, verified clinical effects or production readiness asserted.",
       "transitionLine": "A phyllotaxis field unfolds at the golden angle, revealing the Φ layer system.",
       "kind": "organ",
       "index": "02",
       "organ": "Heart",
       "domain": "Biological sovereignty",
-      "status": "Formulation set · entity pending"
+      "status": "Formulation set · entity pending",
+      "websiteAvailability": "public-page",
+      "initiativeStage": "pre-launch"
     },
     {
       "id": "califia",
@@ -78,14 +86,16 @@
       "skin": "command",
       "accent": "#D4AF37",
       "secondary": "#7DD3FC",
-      "thesis": "A sovereign CyberAI command world centered on autonomous security, operational awareness, and controlled activation.",
-      "synopsis": "Queen Califia is a dedicated command experience with its own cinematic awakening and Framer Motion handoff into the sovereign dashboard. The organism adapter deliberately wraps that experience rather than replacing its internal command choreography.",
+      "thesis": "Human-authorized public cybersecurity classroom and preview.",
+      "synopsis": "Public replay, synthetic classroom and dashboard preview; no live autonomous security operations, neural-model qualification or backend activation asserted.",
       "transitionLine": "The command core acquires signal, verifies the route, and opens the sovereign interface.",
       "kind": "organ",
       "index": "03",
       "organ": "Brain",
       "domain": "Cognitive sovereignty",
-      "status": "Demo standing"
+      "status": "Demo standing",
+      "websiteAvailability": "public-page",
+      "initiativeStage": "public-demo"
     },
     {
       "id": "mela",
@@ -95,15 +105,17 @@
       "skin": "orbit",
       "accent": "#1f66ad",
       "secondary": "#7DD3FC",
-      "thesis": "The circulatory organ: mobility as sovereign infrastructure rather than a service rented from someone else.",
-      "synopsis": "Mela Nation is the vessels of the organism, carrying people and goods through the network. It is an early-development venture with an EIN filed; the architecture is drawn, the operations are not yet standing.",
+      "thesis": "Proposed mobility and logistics venture; not operating.",
+      "synopsis": "Early-development mobility and logistics concept; operating routes or completed deliveries are not represented.",
       "transitionLine": "Vessels open and the route runs outward through the circulatory network.",
       "kind": "organ",
       "index": "04",
       "organ": "Vessels",
       "domain": "Mobility sovereignty",
       "status": "EIN filed · early development",
-      "role": "Vessels · Mobility sovereignty"
+      "role": "Vessels · Mobility sovereignty",
+      "websiteAvailability": "public-page",
+      "initiativeStage": "early-development"
     },
     {
       "id": "melanina",
@@ -113,15 +125,17 @@
       "skin": "phi",
       "accent": "#d98758",
       "secondary": "#F0C463",
-      "thesis": "The surface organ: identity, skin and self-presentation held as sovereign rather than assigned.",
-      "synopsis": "MeLaNiNa is the skin of the organism, the boundary where the system meets the world and identity is expressed. It is an early-development venture with an EIN filed; the aesthetic and product architecture is defined ahead of operations.",
+      "thesis": "Wearable design studies; no product availability represented.",
+      "synopsis": "Early-stage hemp apparel and cultural design concept; no manufactured products or retail readiness asserted.",
       "transitionLine": "The surface resolves into light and the boundary becomes a doorway.",
       "kind": "organ",
       "index": "05",
       "organ": "Skin",
       "domain": "Identity sovereignty",
       "status": "EIN filed · early development",
-      "role": "Skin · Identity sovereignty"
+      "role": "Skin · Identity sovereignty",
+      "websiteAvailability": "public-page",
+      "initiativeStage": "early-development"
     },
     {
       "id": "techbridge",
@@ -132,14 +146,16 @@
       "skin": "bridge",
       "accent": "#E8B931",
       "secondary": "#00D4AA",
-      "thesis": "Community technology infrastructure built around access, Digital Navigators, hubs, help, and measurable impact.",
-      "synopsis": "TechBridge is the community-facing infrastructure world. Its native visual language already centers bridge construction, progress, forest green, gold, and teal, so v5 uses span-and-node choreography for cross-world arrivals and leaves the existing cinematic intro and route design intact.",
+      "thesis": "Proposed digital-equity pilot and community navigation model.",
+      "synopsis": "The current site presents planned hubs, fictional learning scenarios and a measurement model; no staffed hub, active Navigator service, real intake or measured outcomes asserted.",
       "transitionLine": "Connected nodes become a bridge span, carrying the organism into community action.",
       "kind": "organ",
       "index": "06",
       "organ": "Hands",
       "domain": "Community reach",
-      "status": "Designed · not yet operating"
+      "status": "Designed · not yet operating",
+      "websiteAvailability": "public-page",
+      "initiativeStage": "pre-pilot"
     },
     {
       "id": "foundation",
@@ -149,15 +165,41 @@
       "skin": "lineage",
       "accent": "#f0cc79",
       "secondary": "#D6A33A",
-      "thesis": "The return organ: surplus routed back into the community that produced it.",
-      "synopsis": "The Peoples Foundation is the lymphatic system of the organism, the channel through which value returns rather than accumulates. An EIN has been obtained and tax-exempt status is pending.",
+      "thesis": "Separate community-return affiliate; tax-exempt status pending.",
+      "synopsis": "EIN obtained; tax-exempt status pending counsel confirmation. No IRS determination or recognition is represented.",
       "transitionLine": "The circuit closes and what was carried outward returns.",
       "kind": "organ",
       "index": "07",
       "organ": "Lymphatic",
       "domain": "Regenerative return",
       "status": "EIN obtained · exemption pending",
-      "role": "Lymphatic · Regenerative return"
+      "role": "Lymphatic · Regenerative return",
+      "websiteAvailability": "public-page",
+      "initiativeStage": "entity-formed"
+    }
+  ],
+  "registryRevision": "TRAI-public-connectivity-r01",
+  "registrySha256": "9a0696f9220419d2a2fa313a4dad9b1c8092a495292f66fc340f0e539ab497c3",
+  "companions": [
+    {
+      "id": "nu-ta-meri",
+      "label": "Nu Ta Meri · Meridian arrival",
+      "url": "https://heruahmose.github.io/trai-portfolio/nu-ta-meri/#meridian-arrival"
+    },
+    {
+      "id": "trai-coin",
+      "label": "TRAI Coin · Decision ledger",
+      "url": "https://heruahmose.github.io/trai-portfolio/trai-coin/#decision-ledger"
+    },
+    {
+      "id": "aether-public-lab",
+      "label": "Aether Genesis · Public resonance lab",
+      "url": "https://heruahmose.github.io/trai-portfolio/research/#aether-resonance-lab"
+    },
+    {
+      "id": "living-blueprint",
+      "label": "The Living Blueprint · Venture directory",
+      "url": "https://heruahmose.github.io/trai-portfolio/studio/index.html#ventures"
     }
   ]
 }
