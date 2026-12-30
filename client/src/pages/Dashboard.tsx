@@ -6,7 +6,7 @@ import PagePrelude from "../components/PagePrelude";
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { tbSoundEngine } from "../lib/TBSoundEngine";
-import Footer from "../components/Footer";
+import SecondaryPageFrame from "../components/SecondaryPageFrame";
 
 // ── Data Generators ──
 function genOverviewData() {
@@ -203,7 +203,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div style={{ background: "var(--tb-forest)", color: "var(--tb-cream)" }}>
+    <SecondaryPageFrame headingId="techbridge-dashboard-title">
       <div className="container pt-28 pb-16">
         {/* SIMULATED DATA BANNER */}
         <div
@@ -239,7 +239,10 @@ export default function Dashboard() {
             <p className="text-sm font-mono tracking-widest uppercase mb-2 text-glow-gold">
               TechMinutes® Dashboard
             </p>
-            <h1 className="font-display text-3xl md:text-4xl font-bold">
+            <h1
+              id="techbridge-dashboard-title"
+              className="font-display text-3xl md:text-4xl font-bold"
+            >
               Impact Command <span className="text-glow-teal">Center</span>
             </h1>
             <PagePrelude chapter="dashboard" />
@@ -914,8 +917,6 @@ export default function Dashboard() {
           </motion.div>
         </AnimatePresence>
       </div>
-
-      <Footer />
-    </div>
+    </SecondaryPageFrame>
   );
 }
